@@ -72,3 +72,6 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] Local backend startup check: added the missing Actuator starter for the already-configured health endpoint, permitted the status-only health route, and made the local SMTP health check opt-in. With XAMPP MySQL running, Flyway validated/applied through V11; `/actuator/health` returned 200/UP, `/api/auth/csrf` returned 200, and unauthenticated `/api/auth/me` remained 401.
 - [x] Re-run backend persistence/context tests with MySQL available; all passed. Frontend tests remain blocked because Chrome is absent and the Edge headless fallback cannot start in this environment.
 - [ ] Audit all 37 stories end-to-end; current story statuses remain pending and none is considered complete solely from source presence or the passing frontend build.
+
+## Additional requested scope (outside the 37-story V1 matrix)
+- [-] US45 day/week/month timetable views: integrated into student, teacher, and admin frontends; month data loads through the existing weekly APIs; today is highlighted. Angular production build passes. Manual browser review remains pending.

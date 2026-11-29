@@ -1,7 +1,18 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { forkJoin, Subscription } from 'rxjs';
+import {
+  TimetableDay,
+  TimetableView,
+  localDateKey,
+  parseLocalDate,
+  shiftTimetableDate,
+  startOfTimetableWeek,
+  timetableDays,
+  weeksToLoad
+} from '../../../shared/timetable/timetable-calendar';
 
 import {
   AdminTimetableOptions,
@@ -10,10 +21,7 @@ import {
   TimetableSessionPayload
 } from './admin-timetable.service';
 
-interface DayGroup {
-  date: Date;
-  sessions: AdminTimetableSession[];
-}
+type DayGroup = TimetableDay<AdminTimetableSession>;
 
 interface SessionDraft {
   courseId: number | null;
@@ -68,13 +76,20 @@ function emptyDraft(): SessionDraft {
         <section class="agenda panel" aria-labelledby="agenda-title">
           <div class="agenda-heading">
             <div>
-              <p class="eyebrow">VUE HEBDOMADAIRE</p>
+              <p class="eyebrow">VUE {{ viewLabel() }}</p>
               <h2 id="agenda-title">Agenda · {{ selectedFiliereName() }}</h2>
             </div>
-            <div class="week-controls" aria-label="Navigation dans l’agenda">
-              <button type="button" class="icon-button" aria-label="Semaine précédente" (click)="moveWeek(-7)">←</button>
-              <button type="button" class="today-button" (click)="goToday()">Cette semaine</button>
-              <button type="button" class="icon-button" aria-label="Semaine suivante" (click)="moveWeek(7)">→</button>
+            <div class="agenda-toolbar-controls">
+              <div class="view-switch" role="group" aria-label="Choisir la vue de l’emploi du temps">
+                <button type="button" [attr.aria-pressed]="viewMode() === 'day'" (click)="setView('day')">Jour</button>
+                <button type="button" [attr.aria-pressed]="viewMode() === 'week'" (click)="setView('week')">Semaine</button>
+                <button type="button" [attr.aria-pressed]="viewMode() === 'month'" (click)="setView('month')">Mois</button>
+              </div>
+              <div class="week-controls" aria-label="Navigation dans l’agenda">
+                <button type="button" class="icon-button" aria-label="Période précédente" (click)="movePeriod(-1)">←</button>
+                <button type="button" class="today-button" (click)="goToday()">Aujourd’hui</button>
+                <button type="button" class="icon-button" aria-label="Période suivante" (click)="movePeriod(1)">→</button>
+              </div>
             </div>
           </div>
           <div class="week-range">{{ formatRange() }} <strong class="selected-date">Date choisie · {{ formatSelectedDate() }}</strong></div>
@@ -86,8 +101,46 @@ function emptyDraft(): SessionDraft {
               <span>{{ weekError() }}</span>
               <button type="button" class="text-button" (click)="loadWeek()">Réessayer</button>
             </div>
+          } @else if (viewMode() === 'month') {
+            <div class="month-calendar">
+              <div class="weekday-headings" aria-hidden="true">
+                @for (weekday of weekdays; track weekday) { <span>{{ weekday }}</span> }
+              </div>
+              <div class="month-grid" role="group" aria-label="Emploi du temps du mois">
+                @for (group of days(); track dayKey(group.date)) {
+                  <section class="month-day" [class.outside-month]="!group.inCurrentMonth"
+                    [class.today]="isToday(group.date)" [attr.aria-current]="isToday(group.date) ? 'date' : null">
+                    <button type="button" class="month-date" [class.today-date]="isToday(group.date)"
+                      [attr.aria-label]="formatDay(group.date) + (isToday(group.date) ? ', aujourd’hui' : '')"
+                      (click)="openDay(group.date)">
+                      <span>{{ group.date | date:'d' }}</span>
+                      @if (isToday(group.date)) { <small>Aujourd’hui</small> }
+                    </button>
+                    <div class="month-events">
+                      @for (session of group.visibleSessions; track session.id) {
+                        <button type="button" class="month-event" [class.cancelled]="session.cancelled"
+                          [title]="formatTime(session.startsAt) + ' · ' + session.courseTitle"
+                          (click)="editSession(session)">
+                          <time>{{ formatTime(session.startsAt) }}</time><span>{{ session.courseTitle }}</span>
+                        </button>
+                      }
+                      @if (group.additionalCount > 0) {
+                        <button type="button" class="more-events" (click)="openDay(group.date)">
+                          +{{ group.additionalCount }} autre{{ group.additionalCount > 1 ? 's' : '' }}
+                        </button>
+                      }
+                    </div>
+                  </section>
+                }
+              </div>
+            </div>
           } @else if (!sessions().length) {
             <div class="empty-state">
+              <div class="empty-date-strip" aria-label="Jours de la période">
+                @for (group of days(); track dayKey(group.date)) {
+                  <span [class.today]="isToday(group.date)">{{ formatWeekday(group.date) }} {{ group.date | date:'d' }}</span>
+                }
+              </div>
               <span class="empty-mark" aria-hidden="true">▦</span>
               <h3>Aucune séance cette semaine</h3>
               <p>Les nouvelles séances apparaîtront ici après leur enregistrement.</p>
@@ -302,8 +355,9 @@ function emptyDraft(): SessionDraft {
     @media(max-width:760px){.timetable-page{padding-top:24px}.page-header{align-items:flex-start;flex-direction:column;gap:14px}.back-link{margin-bottom:14px}.publication-note{max-width:none}.calendar-context{align-items:stretch;flex-direction:column;gap:8px}.calendar-context label{min-width:0}.calendar-context p{margin:0}.workspace{grid-template-columns:1fr}.editor{grid-row:1}.agenda{grid-row:2}}
   `]
 })
-export class AdminTimetableComponent implements OnInit {
+export class AdminTimetableComponent implements OnInit, OnDestroy {
   private readonly api = inject(AdminTimetableService);
+  private activeRequest?: Subscription;
   readonly options = signal<AdminTimetableOptions | null>(null);
   readonly sessions = signal<AdminTimetableSession[]>([]);
   readonly optionsLoading = signal(true);
@@ -315,7 +369,10 @@ export class AdminTimetableComponent implements OnInit {
   readonly saving = signal(false);
   readonly deletingId = signal<number | null>(null);
   readonly editingId = signal<number | null>(null);
-  readonly weekStart = signal(AdminTimetableComponent.monday(new Date()));
+  readonly viewMode = signal<TimetableView>('week');
+  readonly anchorDate = signal(AdminTimetableComponent.today());
+  readonly weekdays = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'];
+  readonly weekStart = signal(startOfTimetableWeek(new Date()));
   filiereId: number | null = null;
   selectedDate = AdminTimetableComponent.localDateKey(new Date());
   readonly weekEnd = computed(() => {
@@ -323,30 +380,17 @@ export class AdminTimetableComponent implements OnInit {
     end.setDate(end.getDate() + 6);
     return end;
   });
-  readonly days = computed<DayGroup[]>(() => {
-    const groups = new Map<string, DayGroup>();
-    for (const session of this.sessions()) {
-      const date = new Date(session.startsAt);
-      const key = AdminTimetableComponent.localDateKey(date);
-      let group = groups.get(key);
-      if (!group) {
-        group = { date, sessions: [] };
-        groups.set(key, group);
-      }
-      group.sessions.push(session);
-    }
-    const week = this.weekStart();
-    return Array.from({ length: 7 }, (_, index) => {
-      const date = new Date(week);
-      date.setDate(date.getDate() + index);
-      return groups.get(AdminTimetableComponent.localDateKey(date)) ?? { date, sessions: [] };
-    });
-  });
+  readonly days = computed<DayGroup[]>(() => timetableDays(
+    this.anchorDate(), this.viewMode(), this.sessions()
+  ));
+  readonly viewLabel = computed(() => ({ day: 'JOUR', week: 'SEMAINE', month: 'MOIS' }[this.viewMode()]));
   draft = emptyDraft();
 
   ngOnInit(): void {
     this.loadOptions();
   }
+
+  ngOnDestroy(): void { this.activeRequest?.unsubscribe(); }
 
   loadOptions(): void {
     this.optionsLoading.set(true);
@@ -366,6 +410,7 @@ export class AdminTimetableComponent implements OnInit {
   }
 
   loadWeek(): void {
+    this.activeRequest?.unsubscribe();
     if (this.filiereId === null) {
       this.sessions.set([]);
       this.weekLoading.set(false);
@@ -373,10 +418,17 @@ export class AdminTimetableComponent implements OnInit {
     }
     this.weekLoading.set(true);
     this.weekError.set('');
-    this.api.week(AdminTimetableComponent.localDateKey(this.weekStart()), this.filiereId).subscribe({
-      next: value => this.sessions.set([...value.sessions].sort(
-        (a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime()
-      )),
+    const requests = weeksToLoad(this.anchorDate(), this.viewMode()).map(week =>
+      this.api.week(localDateKey(week), this.filiereId!)
+    );
+    this.activeRequest = forkJoin(requests).subscribe({
+      next: responses => {
+        const sessions = new Map<number, AdminTimetableSession>();
+        for (const response of responses) for (const session of response.sessions) sessions.set(session.id, session);
+        this.sessions.set([...sessions.values()].sort(
+          (a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime()
+        ));
+      },
       error: error => {
         this.weekError.set(this.errorMessage(error, 'Impossible de charger l’emploi du temps.'));
         this.weekLoading.set(false);
@@ -385,17 +437,33 @@ export class AdminTimetableComponent implements OnInit {
     });
   }
 
-  moveWeek(days: number): void {
-    const next = new Date(this.weekStart());
-    next.setDate(next.getDate() + days);
-    this.weekStart.set(next);
-    this.selectedDate = AdminTimetableComponent.localDateKey(next);
+  setView(view: TimetableView): void {
+    if (this.viewMode() === view) return;
+    this.viewMode.set(view);
+    this.loadWeek();
+  }
+
+  movePeriod(direction: -1 | 1): void {
+    const next = shiftTimetableDate(this.anchorDate(), this.viewMode(), direction);
+    this.anchorDate.set(next);
+    this.weekStart.set(startOfTimetableWeek(next));
+    this.selectedDate = localDateKey(next);
     this.loadWeek();
   }
 
   goToday(): void {
-    this.weekStart.set(AdminTimetableComponent.monday(new Date()));
-    this.selectedDate = AdminTimetableComponent.localDateKey(new Date());
+    const today = AdminTimetableComponent.today();
+    this.anchorDate.set(today);
+    this.weekStart.set(startOfTimetableWeek(today));
+    this.selectedDate = localDateKey(today);
+    this.loadWeek();
+  }
+
+  openDay(date: Date): void {
+    this.anchorDate.set(date);
+    this.weekStart.set(startOfTimetableWeek(date));
+    this.selectedDate = localDateKey(date);
+    this.viewMode.set('day');
     this.loadWeek();
   }
 
@@ -411,7 +479,9 @@ export class AdminTimetableComponent implements OnInit {
   selectDate(value: string): void {
     if (!value) return;
     this.selectedDate = value;
-    this.weekStart.set(AdminTimetableComponent.monday(new Date(`${value}T12:00:00`)));
+    const date = parseLocalDate(value);
+    this.anchorDate.set(date);
+    this.weekStart.set(startOfTimetableWeek(date));
     this.loadWeek();
   }
 
@@ -539,8 +609,10 @@ export class AdminTimetableComponent implements OnInit {
   }
 
   isToday(date: Date): boolean {
-    return this.dayKey(date) === AdminTimetableComponent.localDateKey(new Date());
+    return this.dayKey(date) === localDateKey(new Date());
   }
+
+  parseSelectedDate(): Date { return parseLocalDate(this.selectedDate); }
 
   isSelected(date: Date): boolean {
     return this.dayKey(date) === this.selectedDate;
@@ -549,7 +621,7 @@ export class AdminTimetableComponent implements OnInit {
   formatSelectedDate(): string {
     return new Intl.DateTimeFormat('fr-FR', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    }).format(new Date(`${this.selectedDate}T12:00:00`));
+    }).format(this.parseSelectedDate());
   }
 
   formatDay(date: Date): string {
@@ -557,6 +629,10 @@ export class AdminTimetableComponent implements OnInit {
   }
 
   formatRange(): string {
+    if (this.viewMode() === 'day') return this.formatSelectedDate();
+    if (this.viewMode() === 'month') {
+      return new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(this.anchorDate());
+    }
     const format = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
     const year = new Intl.DateTimeFormat('fr-FR', { year: 'numeric' });
     return `${format.format(this.weekStart())} — ${format.format(this.weekEnd())} ${year.format(this.weekEnd())}`;
@@ -592,10 +668,9 @@ export class AdminTimetableComponent implements OnInit {
     return message;
   }
 
-  private static monday(date: Date): Date {
-    const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
-    return monday;
+  private static today(): Date {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
   }
 
   private static localDateKey(date: Date): string {

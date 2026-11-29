@@ -1051,10 +1051,10 @@
     "semantic_hash": "efe65abb4a05ad5036b992db05e7eb5f"
   },
   "frontend-angular/src/app/features/admin/timetable/admin-timetable.component.ts": {
-    "mtime": 1794940395.0728254,
-    "seen": 1795966231.9864914,
-    "ast_hash": "62a668d4fad3a0a50c547ca07979e03f",
-    "semantic_hash": "62a668d4fad3a0a50c547ca07979e03f"
+    "mtime": 1795984331.3877375,
+    "seen": 1795984480.1485028,
+    "ast_hash": "ec4b51ea0d2cf335daaff5a296768d01",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/admin/timetable/admin-timetable.service.ts": {
     "mtime": 1794940395.0738308,
@@ -1219,10 +1219,10 @@
     "semantic_hash": "7e92a0609e470ab530c6611d89b5ef24"
   },
   "frontend-angular/src/app/features/student/timetable/timetable.component.ts": {
-    "mtime": 1794940395.1443775,
-    "seen": 1795966232.0092554,
-    "ast_hash": "cd304a40d849fb1cbe58924579d23327",
-    "semantic_hash": "cd304a40d849fb1cbe58924579d23327"
+    "mtime": 1795984369.4886584,
+    "seen": 1795984480.166982,
+    "ast_hash": "7032295003cf1d1b0bbef35a3199e190",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/teacher/assignments/teacher-assignments.component.ts": {
     "mtime": 1794940395.147375,
@@ -1273,10 +1273,10 @@
     "semantic_hash": "13c7ae0f946bf1cc22b71cf99476136e"
   },
   "frontend-angular/src/app/features/teacher/timetable/teacher-timetable.component.ts": {
-    "mtime": 1794940395.162375,
-    "seen": 1795966232.0179725,
-    "ast_hash": "67261f2807705a524a1d70e3648b3d17",
-    "semantic_hash": "67261f2807705a524a1d70e3648b3d17"
+    "mtime": 1795984369.4944756,
+    "seen": 1795984480.1773498,
+    "ast_hash": "1e013129febec7d67bdabb76d0575ec5",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/layouts/student-layout/student-layout.component.ts": {
     "mtime": 1794940395.1653774,
@@ -1408,9 +1408,9 @@
     "semantic_hash": ""
   },
   "docs/USER_STORIES_V1.md": {
-    "mtime": 1795980872.8874457,
-    "seen": 1795980895.6098268,
-    "ast_hash": "0ff771be3f7fd392548eab84d925dbf5",
+    "mtime": 1795981676.8486562,
+    "seen": 1795984286.8459089,
+    "ast_hash": "9782a2bb7f9b74fa5cc0c71be4595ba9",
     "semantic_hash": ""
   },
   "frontend-angular/README.md": {
@@ -1480,9 +1480,9 @@
     "semantic_hash": ""
   },
   "tasks.md": {
-    "mtime": 1795980871.0950096,
-    "seen": 1795980895.6240196,
-    "ast_hash": "8e7308577c1c49bd64e8904d2e386ac3",
+    "mtime": 1795984269.408873,
+    "seen": 1795984286.8506076,
+    "ast_hash": "5d8b17522e37213fe188bbbeef3d3cee",
     "semantic_hash": ""
   },
   "frontend-angular/public/logos/FST_logo.png": {
@@ -1513,6 +1513,12 @@
     "mtime": 1794940395.2003875,
     "seen": 1795978125.5086637,
     "ast_hash": "e0efef07790ced455c155a45306ec62b",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/shared/timetable/timetable-calendar.ts": {
+    "mtime": 1795983281.0006318,
+    "seen": 1795984286.8406055,
+    "ast_hash": "0d54a3cdfd50bbd1e4b2e2a4834146df",
     "semantic_hash": ""
   },
   "frontend-angular/package-lock.json": {
