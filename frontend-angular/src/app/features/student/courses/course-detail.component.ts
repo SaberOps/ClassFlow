@@ -11,6 +11,21 @@ import { CourseDetail } from '../../../shared/models/student.model';
   template: `
     @if (loading()) { <p role="status">Chargement du cours…</p> }\n    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }\n    @if (course(); as c) {
       <h1>{{ c.title }}</h1>
+      <h2>Tâches du cours</h2>
+      @if (c.tasks.length === 0) { <p>Aucune tâche pour ce cours.</p> }
+      <ul>
+        @for (task of c.tasks; track task.id) {
+          <li>
+            <label>
+              <input type="checkbox" [checked]="task.completed" [disabled]="savingTaskId() === task.id"
+                     (change)="toggleTask(c.id, task, $event)" />
+              {{ task.title }} — {{ task.completed ? 'Fait' : 'À faire' }}
+            </label>
+            @if (task.description) { <p>{{ task.description }}</p> }
+            <p>Échéance : {{ task.dueAt | date:'short' }}</p>
+          </li>
+        }
+      </ul>
       <p>{{ c.teacher.firstName }} {{ c.teacher.lastName }} · {{ c.teacher.email }}</p>
       <p>{{ c.description }}</p>
       <p>{{ c.objectives }}</p>
@@ -27,6 +42,28 @@ export class CourseDetailComponent implements OnInit {
   readonly course = signal<CourseDetail | null>(null);
   readonly loading = signal(true);
   readonly error = signal('');
+  readonly savingTaskId = signal<number | null>(null);
+
+  toggleTask(courseId: number, task: CourseDetail['tasks'][number], event: Event) {
+    const checkbox = event.target as HTMLInputElement;
+    const completed = checkbox.checked;
+    this.savingTaskId.set(task.id);
+    this.api.setCourseTaskCompletion(courseId, task.id, completed).subscribe({
+      next: result => {
+        this.course.update(course => course ? {
+          ...course,
+          tasks: course.tasks.map(item => item.id === result.taskId
+            ? { ...item, completed: result.completed } : item),
+        } : course);
+        this.savingTaskId.set(null);
+      },
+      error: () => {
+        checkbox.checked = task.completed;
+        this.error.set('Impossible de mettre à jour cette tâche.');
+        this.savingTaskId.set(null);
+      },
+    });
+  }
 
   ngOnInit() {
     this.api.course(Number(this.route.snapshot.paramMap.get('id'))).subscribe({

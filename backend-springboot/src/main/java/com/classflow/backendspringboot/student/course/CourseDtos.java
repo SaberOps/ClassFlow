@@ -14,6 +14,8 @@ public final class CourseDtos {
 
     public record AssignmentBrief(Long id, String title, Instant dueAt) {}
 
+    public record TaskBrief(Long id, String title, String description, Instant dueAt, boolean completed) {}
+
     public record CourseDetail(
             Long id,
             String code,
@@ -22,6 +24,7 @@ public final class CourseDtos {
             String objectives,
             TeacherInfo teacher,
             List<ResourceBrief> resources,
-            List<AssignmentBrief> assignments
+            List<AssignmentBrief> assignments,
+            List<TaskBrief> tasks
     ) {}
 }

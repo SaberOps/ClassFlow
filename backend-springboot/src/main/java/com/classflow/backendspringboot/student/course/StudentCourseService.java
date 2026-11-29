@@ -4,6 +4,8 @@ import com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository;
 import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.student.assignment.AssignmentRepository;
 import com.classflow.backendspringboot.student.resource.ResourceRepository;
+import com.classflow.backendspringboot.student.course.task.CourseTaskRepository;
+import com.classflow.backendspringboot.student.course.task.StudentCourseTaskCompletionRepository;
 import com.classflow.backendspringboot.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,16 +20,22 @@ public class StudentCourseService {
     private final CourseRepository courses;
     private final ResourceRepository resources;
     private final AssignmentRepository assignments;
+    private final CourseTaskRepository tasks;
+    private final StudentCourseTaskCompletionRepository taskCompletions;
 
     public StudentCourseService(
             EnrollmentRepository enrollments,
             CourseRepository courses,
             ResourceRepository resources,
-            AssignmentRepository assignments) {
+            AssignmentRepository assignments,
+            CourseTaskRepository tasks,
+            StudentCourseTaskCompletionRepository taskCompletions) {
         this.enrollments = enrollments;
         this.courses = courses;
         this.resources = resources;
         this.assignments = assignments;
+        this.tasks = tasks;
+        this.taskCompletions = taskCompletions;
     }
 
     @Transactional(readOnly = true)
@@ -61,6 +69,11 @@ public class StudentCourseService {
         var assignmentBriefs = assignments.findByCourseIdOrderByDueAtAsc(courseId).stream()
                 .map(a -> new CourseDtos.AssignmentBrief(a.getId(), a.getTitle(), a.getDueAt()))
                 .toList();
+        var completedTaskIds = taskCompletions.findCompletedTaskIdsByStudentIdAndCourseId(student.getId(), courseId);
+        var taskBriefs = tasks.findByCourseIdOrderByCreatedAtAscIdAsc(courseId).stream()
+                .map(task -> new CourseDtos.TaskBrief(task.getId(), task.getTitle(), task.getDescription(), task.getDueAt(),
+                        completedTaskIds.contains(task.getId())))
+                .toList();
 
         return new CourseDtos.CourseDetail(
                 c.getId(),
@@ -71,6 +84,7 @@ public class StudentCourseService {
                 new CourseDtos.TeacherInfo(
                         teacher.getId(), teacher.getFirstName(), teacher.getLastName(), teacher.getEmail()),
                 resourceBriefs,
-                assignmentBriefs);
+                assignmentBriefs,
+                taskBriefs);
     }
 }
