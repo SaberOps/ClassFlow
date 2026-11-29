@@ -21,7 +21,7 @@ public class CourseTask {
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "due_at")
+    @Column(name = "due_at", nullable = false)
     private Instant dueAt;
 
     @Column(name = "created_at", nullable = false, updatable = false)

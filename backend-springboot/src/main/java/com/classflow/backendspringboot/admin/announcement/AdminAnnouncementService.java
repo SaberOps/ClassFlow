@@ -1,60 +1,110 @@
 package com.classflow.backendspringboot.admin.announcement;
 
-import com.classflow.backendspringboot.user.Role;
+import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.user.User;
-import com.classflow.backendspringboot.user.UserRepository;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import org.springframework.http.HttpStatus;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 
-@RestController
-@RequestMapping("/api/admin")
-public class AdminAnnouncementController {
-    private final AdminAnnouncementService service;
-    private final UserRepository users;
+@Service
+public class AdminAnnouncementService {
+    private final JdbcTemplate jdbc;
 
-    public AdminAnnouncementController(AdminAnnouncementService service, UserRepository users) {
-        this.service = service;
-        this.users = users;
+    public AdminAnnouncementService(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+
+    @Transactional(readOnly = true)
+    public List<AnnouncementSummary> list() {
+        return jdbc.query("""
+                SELECT a.id, a.title, a.body, a.target_type, a.target_id, a.published_at,
+                       u.first_name, u.last_name
+                FROM announcements a JOIN users u ON u.id = a.author_id
+                ORDER BY a.published_at DESC, a.id DESC
+                """, (rs, row) -> map(rs));
     }
 
-    @GetMapping("/announcements")
-    public List<AdminAnnouncementService.AnnouncementSummary> list(Authentication authentication) {
-        requireAdmin(authentication);
-        return service.list();
-    }
-
-    @PostMapping("/announcements")
-    @ResponseStatus(HttpStatus.CREATED)
-    public AdminAnnouncementService.AnnouncementSummary create(
-            Authentication authentication,
-            @Valid @RequestBody AnnouncementRequest request) {
-        User admin = requireAdmin(authentication);
-        return service.create(admin, request);
-    }
-
-    private User requireAdmin(Authentication authentication) {
-        if (authentication == null || !authentication.isAuthenticated()) {
-            throw new AccessDeniedException("Not authenticated");
+    @Transactional
+    public AnnouncementSummary create(User author, AdminAnnouncementController.AnnouncementRequest request) {
+        String title = request.title().trim();
+        String body = request.body().trim();
+        String targetType = request.targetType().trim().toUpperCase(Locale.ROOT);
+        if (!StringUtils.hasText(title) || title.length() > 200 || !StringUtils.hasText(body)) {
+            throw new IllegalArgumentException("Announcement title and body are required");
         }
-        User user = users.findByEmailIgnoreCaseAndDeletedAtIsNull(authentication.getName())
-                .orElseThrow(() -> new AccessDeniedException("Admin account not found"));
-        if (user.getRole() != Role.ADMIN) {
-            throw new AccessDeniedException("Admin role required");
+        Long targetId = request.targetId();
+        if ("ALL".equals(targetType)) {
+            targetId = null;
+        } else if (targetId == null || targetId <= 0) {
+            throw new IllegalArgumentException("A target is required for this audience");
+        } else if ("CLASS".equals(targetType)) {
+            requireTarget("SELECT COUNT(*) FROM classes WHERE id=?", targetId);
+        } else if ("DEPARTMENT".equals(targetType)) {
+            requireTarget("SELECT COUNT(*) FROM filieres WHERE id=?", targetId);
+        } else {
+            throw new IllegalArgumentException("Unsupported announcement audience");
         }
-        return user;
+
+        jdbc.update("INSERT INTO announcements(author_id,title,body,target_type,target_id) VALUES(?,?,?,?,?)",
+                author.getId(), title, body, targetType, targetId);
+        Long id = jdbc.queryForObject("SELECT LAST_INSERT_ID()", Long.class);
+        return jdbc.queryForObject("""
+                SELECT a.id, a.title, a.body, a.target_type, a.target_id, a.published_at,
+                       u.first_name, u.last_name
+                FROM announcements a JOIN users u ON u.id = a.author_id WHERE a.id=?
+                """, (rs, row) -> map(rs), id);
     }
 
-    public record AnnouncementRequest(
-            @NotBlank(message = "Title is required") String title,
-            @NotBlank(message = "Body is required") String body,
-            @Pattern(regexp = "ALL|DEPARTMENT|CLASS", flags = Pattern.Flag.CASE_INSENSITIVE,
-                    message = "Target type must be ALL, DEPARTMENT, or CLASS") String targetType,
-            Long targetId) {}
+    @Transactional
+    public AnnouncementSummary update(long id, AdminAnnouncementController.AnnouncementRequest request) {
+        Integer exists = jdbc.queryForObject("SELECT COUNT(*) FROM announcements WHERE id=?", Integer.class, id);
+        if (exists == null || exists == 0) throw new NotFoundException("Announcement not found");
+        String title = request.title().trim();
+        String body = request.body().trim();
+        String targetType = request.targetType().trim().toUpperCase(Locale.ROOT);
+        if (!StringUtils.hasText(title) || title.length() > 200 || !StringUtils.hasText(body)) {
+            throw new IllegalArgumentException("Announcement title and body are required");
+        }
+        Long targetId = request.targetId();
+        if ("ALL".equals(targetType)) targetId = null;
+        else if (targetId == null || targetId <= 0) throw new IllegalArgumentException("A target is required for this audience");
+        else if ("CLASS".equals(targetType)) requireTarget("SELECT COUNT(*) FROM classes WHERE id=?", targetId);
+        else if ("DEPARTMENT".equals(targetType)) requireTarget("SELECT COUNT(*) FROM filieres WHERE id=?", targetId);
+        else throw new IllegalArgumentException("Unsupported announcement audience");
+
+        jdbc.update("UPDATE announcements SET title=?, body=?, target_type=?, target_id=? WHERE id=?",
+                title, body, targetType, targetId, id);
+        return jdbc.queryForObject("""
+                SELECT a.id, a.title, a.body, a.target_type, a.target_id, a.published_at,
+                       u.first_name, u.last_name
+                FROM announcements a JOIN users u ON u.id = a.author_id WHERE a.id=?
+                """, (rs, row) -> map(rs), id);
+    }
+
+    @Transactional
+    public void delete(long id) {
+        if (jdbc.update("DELETE FROM announcements WHERE id=?", id) == 0) {
+            throw new NotFoundException("Announcement not found");
+        }
+    }
+
+    private void requireTarget(String sql, long id) {
+        Integer count = jdbc.queryForObject(sql, Integer.class, id);
+        if (count == null || count == 0) throw new NotFoundException("Announcement target not found");
+    }
+
+    private static AnnouncementSummary map(ResultSet rs) throws SQLException {
+        return new AnnouncementSummary(rs.getLong("id"), rs.getString("title"), rs.getString("body"),
+                rs.getString("target_type"), (Long) rs.getObject("target_id"),
+                rs.getString("first_name") + " " + rs.getString("last_name"),
+                rs.getTimestamp("published_at").toInstant());
+    }
+
+    public record AnnouncementSummary(Long id, String title, String body, String targetType, Long targetId,
+                                      String authorName, Instant publishedAt) {}
 }

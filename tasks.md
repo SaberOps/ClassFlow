@@ -1,0 +1,74 @@
+# V1 Audit and Implementation Tasks
+
+Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified.
+
+## Discovery and project setup
+- [x] Confirm repository identity, frameworks, database, migrations, and existing worktree changes from README and repository tree.
+- [x] Read the root `AGENTS.md` instructions and existing `tasks.md`; preserve the existing audit and worktree changes.
+- [x] Install/configure Graphify for Codex and build a local code graph (2,140 nodes / 6,275 edges). SQL graph extraction is incomplete without Graphify's optional `sql` extra; community naming fell back because its optional Claude CLI provider is not authenticated.
+- [-] Create V1 requirements matrix in `docs/USER_STORIES_V1.md`; use supplied acceptance criteria as source of truth.
+- [x] Add persistent project instructions in `AGENTS.md`.
+- [-] Baseline all 37 V1 stories across UI, API, persistence, authorization, validation, error handling, and tests.
+- [x] Fix committed frontend route/feed files that prevented Angular compilation (restored the prior valid Angular sources).
+- [x] Restore the student portal Java controller/service split after finding Angular routing code and a duplicate controller under the service path.
+- [-] Repair and complete US47 admin announcement frontend CRUD and backend endpoints; admin-role API access now has a targeted passing 403 test; verify audience rules, persistence, and full CRUD behavior.
+- [x] Align the course-task entity's `due_at` mapping with the NOT NULL migration.
+- [-] Repair stale backend authentication test constructor and finish test execution; app-context test needs a reachable MySQL database.
+
+## V1 user story audit and implementation
+- [-] US01 Login: real institutional credentials, generic failures, password hashing; validate authentication behavior.
+- [ ] US02 Roles/sessions: role workspaces, frontend route denial, backend 403, inactivity expiry.
+- [ ] US03 Logout: invalidate server session; protected API denied after logout.
+- [ ] US04 Password reset: unique hashed single-use expiring token; neutral unknown-email response; expiry/reuse checks.
+- [ ] US05 Temporary password: required change server-side; visible and enforced strength rules; bypass checks.
+- [ ] US06 Login lockout: configurable threshold/duration, event logging, server enforcement.
+- [ ] US09 Add student: required identity/class, unique institutional email, secure temporary credential, persistence.
+- [ ] US10 Add teacher: required identity/subject assignments, unique email, temporary credential, access.
+- [ ] US11 Account lifecycle: edit/disable/delete confirmation; disabled login rejection; preserve history and referential integrity.
+- [ ] US12 Programs/classes/student assignment: relationships, at least one student constraint, single class, confirmed transfer.
+- [ ] US13 Assign teachers to classes: multi-class assignment, persisted workspace visibility and authorization.
+- [ ] US14 Course catalog/enrollment: admin CRUD, individual/class enrollment, multiple courses, empty courses, teacher assignment, duplicate prevention.
+- [ ] US20 Course content publish: text/files/links, format/size constraints, immediate enrolled-student visibility and access control.
+- [ ] US19 View content: enrolled-only, ordered publication, backend authorization.
+- [ ] US18 My courses: own enrollments, course and teacher accuracy.
+- [ ] US22 Download course documents: enrolled-only file access and filename behavior.
+- [ ] US21 Edit/delete content: course teacher ownership, confirmation, modification timestamp.
+- [ ] US26 Assignments: create/edit with title/instructions/attachment/required deadline and persistence.
+- [ ] US27 Student assignments: relevant work only, deadline/status, deadline order.
+- [ ] US28 Submissions: before-deadline upload/replacement, format/size, confirmation, documented configurable late policy.
+- [ ] US29 Teacher grading: submissions and missing work, grade/comment scale, ownership, persistence.
+- [ ] US30 Grade privacy: own grades/comments organized by subject, student isolation.
+- [ ] US35 Attendance: session roster, status and timestamp persistence.
+- [ ] US36 Attendance correction: ownership and modification timestamp.
+- [ ] US37 Student attendance: own history, subject/date/status grouping and isolation.
+- [ ] US41 Timetable admin CRUD: required fields, conflict checks (teacher/room/class), publication/persistence.
+- [ ] US42 Student timetable: weekly class schedule, course/room/teacher.
+- [ ] US43 Teacher timetable: all assigned sessions/classes and authorization.
+- [ ] US47 Announcements: admin CRUD, target audience (all/program/class), date and recipient visibility.
+- [ ] US48 Notifications generation: relevant assignment deadlines/announcements/new or changed content, deduplication and configurable horizon.
+- [ ] US49 Notification center: per-user unread count, read/read-all, date order.
+- [ ] US52 Admin request documents: create/edit/delete/replace files with persistence and immediate availability.
+- [ ] US53 Student request documents: descriptions and authorized downloads.
+- [ ] US56 Own profile: role-relevant identity, class/program/subjects, own-data access.
+- [ ] US57 Profile edits: permitted fields, immutable identity server-side, field/file validation and persistence.
+- [ ] US58 Teacher contacts: only teachers associated through student's courses, name/email/subjects.
+- [ ] US61 Responsive 360px+: navigation, forms, tables, timetable, alerts, submissions and profile usability.
+
+## Cross-cutting verification
+- [ ] Review authentication, role access, ownership, student data privacy, validation, safe errors, file access and database constraints.
+- [ ] Add/fix backend unit and integration tests for audited workflows.
+- [ ] Add/fix frontend tests for routes, forms, error states and workflows.
+- [ ] Run database migration validation and check existing data compatibility.
+- [ ] Run backend tests/build, frontend tests/build/lint/type checks where configured; record actual outcomes.
+- [ ] Verify core integration workflows and 360px responsive behavior where environment supports it.
+- [ ] Reassess each V1 criterion, update story statuses/evidence in `docs/USER_STORIES_V1.md` and this file.
+- [ ] Confirm V2 stories were not implemented except unavoidable shared preparation; summarize remaining issues and verified completion rate.
+
+## Current verification checkpoint (2026-11-29)
+- [x] Angular production build: passed; Angular reports component-style budget warnings (no build errors).
+- [ ] Angular unit tests: Karma bundling succeeded, but Chrome is absent at the configured path. An Edge headless fallback was also attempted; Edge failed to start under the runner because its GPU process exited in this environment. No frontend test cases were verified.
+- [x] Backend tests: the checked-in wrapper failed before Maven startup (`icm` / `NullArray`), so the cached Maven distribution was run directly. With XAMPP MySQL available, all 74 tests passed (0 failures, 0 errors, 0 skipped).
+- [x] US47 authorization gap: added class-level `@PreAuthorize("hasRole('ADMIN')")` to the admin announcement controller and a MockMvc check; targeted test passed (1 test, 0 failures/errors).
+- [x] Local backend startup check: added the missing Actuator starter for the already-configured health endpoint, permitted the status-only health route, and made the local SMTP health check opt-in. With XAMPP MySQL running, Flyway validated/applied through V11; `/actuator/health` returned 200/UP, `/api/auth/csrf` returned 200, and unauthenticated `/api/auth/me` remained 401.
+- [x] Re-run backend persistence/context tests with MySQL available; all passed. Frontend tests remain blocked because Chrome is absent and the Edge headless fallback cannot start in this environment.
+- [ ] Audit all 37 stories end-to-end; current story statuses remain pending and none is considered complete solely from source presence or the passing frontend build.
