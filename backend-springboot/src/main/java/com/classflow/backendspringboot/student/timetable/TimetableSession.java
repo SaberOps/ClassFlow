@@ -50,6 +50,9 @@ public class TimetableSession {
     @Column(name = "change_note", length = 500)
     private String changeNote;
 
+    @Column(name = "change_version", nullable = false)
+    private int changeVersion;
+
     public Long getId() { return id; }
     public Course getCourse() { return course; }
     public void setCourse(Course course) { this.course = course; }
@@ -73,4 +76,6 @@ public class TimetableSession {
     public void setLastMinuteChange(boolean lastMinuteChange) { this.lastMinuteChange = lastMinuteChange; }
     public String getChangeNote() { return changeNote; }
     public void setChangeNote(String changeNote) { this.changeNote = changeNote; }
+    public int getChangeVersion() { return changeVersion; }
+    public void setChangeVersion(int changeVersion) { this.changeVersion = changeVersion; }
 }

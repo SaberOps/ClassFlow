@@ -68,12 +68,14 @@ public class StudentNotificationScheduler {
 
         jdbc.update("""
             INSERT INTO notifications(user_id,type,title,body,link,reference_key,read_flag)
-            SELECT e.student_id,'TIMETABLE_CHANGE','Modification de séance',
+            SELECT e.student_id,'SCHEDULE_CHANGE','Modification de séance',
                    CONCAT('La séance « ',COALESCE(t.title,c.title),' » a été modifiée.'),
-                   '/student/timetable',CONCAT('session-change:',t.id,':',e.student_id),FALSE
+                   '/student/timetable',CONCAT('session-change:',t.id,':',t.change_version,':',e.student_id),FALSE
             FROM timetable_sessions t
             JOIN courses c ON c.id=t.course_id
             JOIN enrollments e ON e.course_id=t.course_id
+            JOIN students s ON s.user_id=e.student_id AND s.class_id=t.class_id
+            JOIN users u ON u.id=e.student_id AND u.role='STUDENT' AND u.enabled=TRUE AND u.deleted_at IS NULL
             WHERE t.last_minute_change=TRUE
               AND t.starts_at BETWEEN CURRENT_TIMESTAMP(6) AND DATE_ADD(CURRENT_TIMESTAMP(6),INTERVAL 48 HOUR)
             ON DUPLICATE KEY UPDATE reference_key=VALUES(reference_key)

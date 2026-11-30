@@ -156,16 +156,16 @@
     "semantic_hash": "d56dcc8782c8e143d8599db71521e04c"
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableDtos.java": {
-    "mtime": 1794940394.718756,
-    "seen": 1795966231.8457026,
-    "ast_hash": "4118821af24bca616d7ce6bf4c61d29e",
-    "semantic_hash": "4118821af24bca616d7ce6bf4c61d29e"
+    "mtime": 1795985716.220724,
+    "seen": 1795985996.9683888,
+    "ast_hash": "5e5b524dc32fcc197f2eb0f0ff9dd982",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableService.java": {
-    "mtime": 1794940394.721764,
-    "seen": 1795966231.846695,
-    "ast_hash": "b443c3a8d6b7b812d173546a1062bec6",
-    "semantic_hash": "b443c3a8d6b7b812d173546a1062bec6"
+    "mtime": 1795985737.6864147,
+    "seen": 1795985996.9684012,
+    "ast_hash": "1c0fa45b49001bda3e595f3a93ef8ccb",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/controller/AuthController.java": {
     "mtime": 1794940394.7277563,
@@ -456,9 +456,9 @@
     "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/student/portal/StudentNotificationScheduler.java": {
-    "mtime": 1795967595.4303174,
-    "seen": 1795978125.3742054,
-    "ast_hash": "955c411021645a02fab4cd1fabd09fcf",
+    "mtime": 1795985785.0246859,
+    "seen": 1795985996.9914203,
+    "ast_hash": "3f7ac4a3cc39b53b584ffaaa4861eff4",
     "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/student/portal/StudentPortalController.java": {
@@ -546,10 +546,10 @@
     "semantic_hash": "9eeca394b4eb4f2daf14f334c23237b6"
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/TimetableSession.java": {
-    "mtime": 1794940394.822858,
-    "seen": 1795966231.905637,
-    "ast_hash": "d3bd9d883077ebf8392d5e0c055b752f",
-    "semantic_hash": "d3bd9d883077ebf8392d5e0c055b752f"
+    "mtime": 1795985674.2293398,
+    "seen": 1795985996.9972024,
+    "ast_hash": "4ffdbd3e783b6e6376e6b511f4a07c2c",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/TimetableSessionRepository.java": {
     "mtime": 1794940394.8248582,
@@ -810,10 +810,10 @@
     "semantic_hash": "ac6a7f17caada96101a1062e68624453"
   },
   "backend-springboot/src/test/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableServiceTest.java": {
-    "mtime": 1794940394.9582677,
-    "seen": 1795966231.946474,
-    "ast_hash": "07ef5cc52287ae9150227caae39e1dd2",
-    "semantic_hash": "07ef5cc52287ae9150227caae39e1dd2"
+    "mtime": 1795985803.8866735,
+    "seen": 1795985997.0151658,
+    "ast_hash": "f131eb0316fd07571564bc9ae61dfa6b",
+    "semantic_hash": ""
   },
   "backend-springboot/src/test/java/com/classflow/backendspringboot/auth/passwordreset/service/PasswordResetServiceTest.java": {
     "mtime": 1794940394.9632688,
@@ -1480,9 +1480,9 @@
     "semantic_hash": ""
   },
   "tasks.md": {
-    "mtime": 1795984269.408873,
-    "seen": 1795984286.8506076,
-    "ast_hash": "5d8b17522e37213fe188bbbeef3d3cee",
+    "mtime": 1795985777.6549363,
+    "seen": 1795985997.0594394,
+    "ast_hash": "ab609918eb277d1aa24e1e1d68807306",
     "semantic_hash": ""
   },
   "frontend-angular/public/logos/FST_logo.png": {
@@ -1519,6 +1519,12 @@
     "mtime": 1795983281.0006318,
     "seen": 1795984286.8406055,
     "ast_hash": "0d54a3cdfd50bbd1e4b2e2a4834146df",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/ScheduleChangeNotificationService.java": {
+    "mtime": 1795985833.5058935,
+    "seen": 1795985996.96841,
+    "ast_hash": "436986e313c06d1aa660ef8f0d981e93",
     "semantic_hash": ""
   },
   "frontend-angular/package-lock.json": {

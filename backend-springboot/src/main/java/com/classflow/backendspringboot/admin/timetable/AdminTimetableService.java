@@ -30,18 +30,21 @@ public class AdminTimetableService {
     private final FiliereRepository filieres;
     private final CourseRepository courses;
     private final AdminUserRepository users;
+    private final ScheduleChangeNotificationService notifications;
 
     public AdminTimetableService(
             TimetableSessionRepository sessions,
             AcademicClassRepository classes,
             FiliereRepository filieres,
             CourseRepository courses,
-            AdminUserRepository users) {
+            AdminUserRepository users,
+            ScheduleChangeNotificationService notifications) {
         this.sessions = sessions;
         this.classes = classes;
         this.filieres = filieres;
         this.courses = courses;
         this.users = users;
+        this.notifications = notifications;
     }
 
     @Transactional(readOnly = true)
@@ -92,22 +95,42 @@ public class AdminTimetableService {
     public AdminTimetableDtos.SessionItem create(AdminTimetableDtos.SessionRequest request) {
         TimetableSession session = new TimetableSession();
         apply(session, request, null);
-        return toItem(sessions.save(session));
+        session.setChangeVersion(1);
+        TimetableSession saved = sessions.save(session);
+        notifications.publish(saved, null, null, null, false, true);
+        return toItem(saved);
     }
 
     @Transactional
     public AdminTimetableDtos.SessionItem update(long id, AdminTimetableDtos.SessionRequest request) {
         TimetableSession session = sessions.findById(id)
                 .orElseThrow(() -> new NotFoundException("Timetable session not found"));
+        Long previousCourseId = session.getCourse().getId();
+        Long previousClassId = session.getAcademicClass() == null ? null : session.getAcademicClass().getId();
+        Long previousTeacherId = session.getTeacher() == null
+                ? session.getCourse().getTeacher().getId() : session.getTeacher().getId();
         apply(session, request, id);
-        return toItem(sessions.save(session));
+        session.setChangeVersion(session.getChangeVersion() + 1);
+        session.setLastMinuteChange(true);
+        TimetableSession saved = sessions.save(session);
+        notifications.publish(saved, previousCourseId, previousClassId, previousTeacherId, false, false);
+        return toItem(saved);
     }
 
     @Transactional
     public void delete(long id) {
         TimetableSession session = sessions.findById(id)
                 .orElseThrow(() -> new NotFoundException("Timetable session not found"));
-        sessions.delete(session);
+        if (session.isCancelled()) return;
+        Long previousCourseId = session.getCourse().getId();
+        Long previousClassId = session.getAcademicClass() == null ? null : session.getAcademicClass().getId();
+        Long previousTeacherId = session.getTeacher() == null
+                ? session.getCourse().getTeacher().getId() : session.getTeacher().getId();
+        session.setCancelled(true);
+        session.setLastMinuteChange(true);
+        session.setChangeVersion(session.getChangeVersion() + 1);
+        TimetableSession saved = sessions.save(session);
+        notifications.publish(saved, previousCourseId, previousClassId, previousTeacherId, true, false);
     }
 
     private void apply(TimetableSession session, AdminTimetableDtos.SessionRequest request, Long excludeId) {
@@ -147,6 +170,8 @@ public class AdminTimetableService {
         session.setEndsAt(request.endsAt());
         session.setRoom(room);
         session.setCancelled(false);
+        session.setChangeNote(request.changeNote() == null || request.changeNote().isBlank()
+                ? null : request.changeNote().trim());
     }
 
     private static Set<String> conflictDimensions(

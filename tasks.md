@@ -75,3 +75,4 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 
 ## Additional requested scope (outside the 37-story V1 matrix)
 - [-] US45 day/week/month timetable views: integrated into student, teacher, and admin frontends; month data loads through the existing weekly APIs; today is highlighted. Angular production build passes. Manual browser review remains pending.
+- [-] US44 one-off timetable changes and cancellations: admin updates affect a single session row; delete now marks that occurrence cancelled; immediate notifications target enrolled students in the affected class and the assigned teacher. `AdminTimetableServiceTest` passed (7 tests); the full backend suite had 2 database connection errors (`BackendSpringbootApplicationTests`, `AdminTeacherPersistenceTest`) because MySQL was unavailable. Database-backed notification verification remains pending.
