@@ -53,7 +53,14 @@
     <div class="alert alert-success">
       <h2>Compte étudiant créé</h2>
       <p><strong>{{ student.firstName }} {{ student.lastName }}</strong> est inscrit à la classe choisie.</p>
-      <p>Le numéro national fourni sert de mot de passe initial.</p>
+      <div class="temporary-password">
+        <span>Mot de passe temporaire</span>
+        <strong>{{ student.temporaryPassword }}</strong>
+      </div>
+      <p class="password-warning">
+        Communiquez ce mot de passe temporaire à l’étudiant.
+        Il devra le modifier lors de sa première connexion.
+      </p>
     </div>
   }
 
@@ -190,7 +197,7 @@
           <div class="form-group">
             <label for="nationalId">Numéro national</label>
             <input id="nationalId" type="text" formControlName="nationalId" required maxlength="40" autocomplete="off" />
-            <small class="field-hint">Ce numéro sera également le mot de passe initial.</small>
+            <small class="field-hint">Un mot de passe temporaire sécurisé sera généré et devra être changé à la première connexion.</small>
           </div>
           <div class="form-group">
             <label for="studentClass">Classe</label>

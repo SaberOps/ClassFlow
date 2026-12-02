@@ -3,7 +3,8 @@ package com.classflow.backendspringboot.academic;
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
 import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
-import com.classflow.backendspringboot.academic.dto.ClassResponse;
+import com.classflow.backendspringboot.academic.dto.ClassCreatedResponse;
+import com.classflow.backendspringboot.academic.dto.StudentCreatedResponse;
 import com.classflow.backendspringboot.academic.dto.StudentResponse;
 import com.classflow.backendspringboot.academic.dto.UpdateStudentLoginRequest;
 import com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository;
@@ -27,6 +28,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -90,7 +92,7 @@ class AdminAcademicServiceTest {
         when(classes.save(any(AcademicClass.class))).thenReturn(academicClass);
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com")).thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
-        when(passwordEncoder.encode("ab123456")).thenReturn("bcrypt-hash");
+        when(passwordEncoder.encode(anyString())).thenReturn("bcrypt-hash");
         when(users.save(any(User.class))).thenAnswer(invocation -> {
             User saved = invocation.getArgument(0);
             saved.setId(20L);
@@ -98,29 +100,37 @@ class AdminAcademicServiceTest {
         });
         when(students.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        ClassResponse response = service.createClass(1L, new CreateClassRequest(
+        ClassCreatedResponse response = service.createClass(1L, new CreateClassRequest(
                 "Year 1",
                 new CreateStudentRequest("Sam", "Student", "student@example.com", "ab123456")));
 
         assertEquals(2L, response.id());
-        assertEquals(1, response.students().size());
-        assertEquals("Sam", response.students().getFirst().firstName());
+        assertEquals("Sam", response.initialStudent().firstName());
+        assertNotEquals("ab123456", response.initialStudent().temporaryPassword());
+        assertTrue(response.initialStudent().mustChangePassword());
+        var savedUser = org.mockito.ArgumentCaptor.forClass(User.class);
+        verify(users).save(savedUser.capture());
+        assertEquals("bcrypt-hash", savedUser.getValue().getPasswordHash());
+        assertTrue(savedUser.getValue().isMustChangePassword());
+        var encodedPassword = org.mockito.ArgumentCaptor.forClass(String.class);
+        verify(passwordEncoder).encode(encodedPassword.capture());
+        assertEquals(response.initialStudent().temporaryPassword(), encodedPassword.getValue());
         verify(classes).save(any(AcademicClass.class));
         verify(students).save(any(Student.class));
     }
 
     @Test
-    void creatingStudentUsesNationalIdAsHashedStudentPassword() {
+    void creatingStudentReturnsGeneratedTemporaryPasswordAndRequiresChange() {
         when(classes.findByIdForUpdate(2L))
                 .thenReturn(Optional.of(new AcademicClass(new Filiere("IT"), "Year 1")));
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com"))
                 .thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
-        when(passwordEncoder.encode("ab123456")).thenReturn("bcrypt-hash");
+        when(passwordEncoder.encode(anyString())).thenReturn("bcrypt-hash");
         when(users.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(students.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        StudentResponse response = service.createStudent(
+        StudentCreatedResponse response = service.createStudent(
                 2L,
                 new CreateStudentRequest("Sam", "Student", "STUDENT@example.com", "ab123456"));
 
@@ -130,8 +140,15 @@ class AdminAcademicServiceTest {
         assertEquals("student@example.com", savedUser.getValue().getEmail());
         assertEquals("bcrypt-hash", savedUser.getValue().getPasswordHash());
         assertEquals("student@example.com", response.email());
-        assertEquals("ab123456", response.nationalId());
-        verify(passwordEncoder).encode("ab123456");
+        assertEquals(16, response.temporaryPassword().length());
+        assertNotEquals("ab123456", response.temporaryPassword());
+        assertTrue(response.temporaryPassword().chars().anyMatch(Character::isUpperCase));
+        assertTrue(response.temporaryPassword().chars().anyMatch(Character::isLowerCase));
+        assertTrue(response.temporaryPassword().chars().anyMatch(Character::isDigit));
+        assertTrue(response.temporaryPassword().chars().anyMatch(character -> !Character.isLetterOrDigit(character)));
+        assertTrue(response.mustChangePassword());
+        assertTrue(savedUser.getValue().isMustChangePassword());
+        verify(passwordEncoder).encode(response.temporaryPassword());
     }
 
     @Test
@@ -180,18 +197,20 @@ class AdminAcademicServiceTest {
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com"))
                 .thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCaseAndIdNot("12345678", 3L)).thenReturn(false);
-        when(passwordEncoder.encode("12345678")).thenReturn("bcrypt-hash");
+        when(passwordEncoder.encode(anyString())).thenReturn("bcrypt-hash");
         when(users.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         when(students.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-        StudentResponse response = service.updateStudentAccount(
+        StudentCreatedResponse response = service.updateStudentAccount(
                 3L,
                 new UpdateStudentLoginRequest("STUDENT@example.com", "12345678"));
 
         assertEquals("student@example.com", response.email());
-        assertEquals("12345678", response.nationalId());
+        assertNotEquals("12345678", response.temporaryPassword());
+        assertTrue(response.mustChangePassword());
         assertEquals(Role.STUDENT, student.getUser().getRole());
         assertEquals("bcrypt-hash", student.getUser().getPasswordHash());
+        assertTrue(student.getUser().isMustChangePassword());
         assertEquals("12345678", student.getNationalId());
     }
 
@@ -277,7 +296,7 @@ class AdminAcademicServiceTest {
         when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(academicClass));
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com")).thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
-        when(passwordEncoder.encode("ab123456")).thenReturn("bcrypt-hash");
+        when(passwordEncoder.encode(anyString())).thenReturn("bcrypt-hash");
         when(users.save(any(User.class))).thenAnswer(invocation -> {
             User saved = invocation.getArgument(0);
             saved.setId(20L);

@@ -4,7 +4,9 @@ import com.classflow.backendspringboot.academic.dto.ClassResponse;
 import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
+import com.classflow.backendspringboot.academic.dto.ClassCreatedResponse;
 import com.classflow.backendspringboot.academic.dto.FiliereResponse;
+import com.classflow.backendspringboot.academic.dto.StudentCreatedResponse;
 import com.classflow.backendspringboot.academic.dto.StudentResponse;
 import com.classflow.backendspringboot.academic.dto.UpdateStudentLoginRequest;
 import com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository;
@@ -15,6 +17,7 @@ import com.classflow.backendspringboot.student.course.CourseRepository;
 import com.classflow.backendspringboot.user.Role;
 import com.classflow.backendspringboot.user.User;
 import com.classflow.backendspringboot.user.admin.AdminUserRepository;
+import com.classflow.backendspringboot.user.admin.TemporaryPasswordGenerator;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -88,21 +91,21 @@ public class AdminAcademicService {
     }
 
     @Transactional
-    public ClassResponse createClass(Long filiereId, CreateClassRequest request) {
+    public ClassCreatedResponse createClass(Long filiereId, CreateClassRequest request) {
         Filiere filiere = findFiliere(filiereId);
         AcademicClass saved = classes.save(new AcademicClass(filiere, request.name().trim()));
-        StudentResponse initialStudent = createStudent(saved, request.initialStudent());
-        return new ClassResponse(saved.getId(), saved.getName(), List.of(initialStudent));
+        StudentCreatedResponse initialStudent = createStudent(saved, request.initialStudent());
+        return new ClassCreatedResponse(saved.getId(), saved.getName(), initialStudent);
     }
 
     @Transactional
-    public StudentResponse createStudent(Long classId, CreateStudentRequest request) {
+    public StudentCreatedResponse createStudent(Long classId, CreateStudentRequest request) {
         AcademicClass academicClass = classes.findByIdForUpdate(classId)
                 .orElseThrow(() -> new NotFoundException("Class not found"));
         return createStudent(academicClass, request);
     }
 
-    private StudentResponse createStudent(AcademicClass academicClass, CreateStudentRequest request) {
+    private StudentCreatedResponse createStudent(AcademicClass academicClass, CreateStudentRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         String nationalId = request.nationalId().trim();
 
@@ -113,13 +116,15 @@ public class AdminAcademicService {
             throw new ConflictException("This national ID is already registered");
         }
 
+        String temporaryPassword = TemporaryPasswordGenerator.generate();
         User user = new User();
         user.setFirstName(request.firstName().trim());
         user.setLastName(request.lastName().trim());
         user.setEmail(email);
-        user.setPasswordHash(passwordEncoder.encode(nationalId));
+        user.setPasswordHash(passwordEncoder.encode(temporaryPassword));
         user.setRole(Role.STUDENT);
         user.setEnabled(true);
+        user.setMustChangePassword(true);
         User savedUser = users.save(user);
 
         Student saved = students.save(new Student(
@@ -129,11 +134,17 @@ public class AdminAcademicService {
                 nationalId,
                 savedUser));
         enrollInClassCourses(academicClass, savedUser);
-        return toResponse(saved);
+        return new StudentCreatedResponse(
+                saved.getId(),
+                saved.getFirstName(),
+                saved.getLastName(),
+                email,
+                temporaryPassword,
+                true);
     }
 
     @Transactional
-    public StudentResponse updateStudentAccount(Long studentId, UpdateStudentLoginRequest request) {
+    public StudentCreatedResponse updateStudentAccount(Long studentId, UpdateStudentLoginRequest request) {
         Student student = students.findWithUserById(studentId)
                 .orElseThrow(() -> new NotFoundException("Student not found"));
         String email = request.email().trim().toLowerCase(Locale.ROOT);
@@ -152,12 +163,14 @@ public class AdminAcademicService {
         if (user == null) {
             user = new User();
         }
+        String temporaryPassword = TemporaryPasswordGenerator.generate();
         user.setFirstName(student.getFirstName());
         user.setLastName(student.getLastName());
         user.setEmail(email);
-        user.setPasswordHash(passwordEncoder.encode(nationalId));
+        user.setPasswordHash(passwordEncoder.encode(temporaryPassword));
         user.setRole(Role.STUDENT);
         user.setEnabled(true);
+        user.setMustChangePassword(true);
         user.setDeactivatedAt(null);
         user.setDeletedAt(null);
         User savedUser = users.save(user);
@@ -165,7 +178,14 @@ public class AdminAcademicService {
         student.setNationalId(nationalId);
         student.setUser(savedUser);
         enrollInClassCourses(student.getAcademicClass(), savedUser);
-        return toResponse(students.save(student));
+        Student saved = students.save(student);
+        return new StudentCreatedResponse(
+                saved.getId(),
+                saved.getFirstName(),
+                saved.getLastName(),
+                email,
+                temporaryPassword,
+                true);
     }
 
     @Transactional(readOnly = true)

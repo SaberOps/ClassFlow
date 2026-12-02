@@ -22,7 +22,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] US04 Password reset: unique hashed single-use expiring token; neutral unknown-email response; expiry/reuse checks.
 - [ ] US05 Temporary password: required change server-side; visible and enforced strength rules; bypass checks.
 - [ ] US06 Login lockout: configurable threshold/duration, event logging, server enforcement.
-- [ ] US09 Add student: required identity/class, unique institutional email, secure temporary credential, persistence.
+- [x] US09 Add student: generate and hash a secure one-time password, enforce first-login change, and reveal it only in the protected creation/reset response; admin screens display it. Backend suite (93 tests), focused Angular test, and production build passed; live manual E2E remains pending.
 - [ ] US10 Add teacher: required identity/subject assignments, unique email, temporary credential, access.
 - [ ] US11 Account lifecycle: edit/disable/delete confirmation; disabled login rejection; preserve history and referential integrity.
 - [-] US12 Programs/classes/student assignment: backend now creates classes with an initial student atomically, preserves non-empty classes on student deletion/transfer, and exposes a confirmed transfer endpoint. Full backend suite passed (92 tests); Angular build and 360px class-form check passed. Admin transfer UI and manual end-to-end verification remain pending.
@@ -65,6 +65,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] Confirm V2 stories were not implemented except unavoidable shared preparation; summarize remaining issues and verified completion rate.
 
 ## Current verification checkpoint (2026-11-29)
+- [x] Fixed the student-account creation HTTP 500 root cause: MariaDB rejected Hibernate-generated `FOR UPDATE OF` SQL. Locking repository queries now use explicit `FOR UPDATE`; the database-backed class-lock test and academic service/controller tests pass (21 total). Restart the already-running backend and verify the form manually before considering the live issue closed.
 - [x] US14 implementation (2026-12-02): admins can manage the catalog, assign teachers, enroll individual students idempotently, and use the existing class-based enrollment flow. Targeted backend tests passed (17 tests); Angular production build and focused service tests passed (2 tests). Live database/manual end-to-end verification remains outstanding.
 - [x] Angular production build: passed; Angular reports component-style budget warnings (no build errors).
 - [ ] Angular unit tests: Karma bundling succeeded, but Chrome is absent at the configured path. An Edge headless fallback was also attempted; Edge failed to start under the runner because its GPU process exited in this environment. No frontend test cases were verified.
@@ -72,7 +73,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] US47 authorization gap: added class-level `@PreAuthorize("hasRole('ADMIN')")` to the admin announcement controller and a MockMvc check; targeted test passed (1 test, 0 failures/errors).
 - [x] Local backend startup check: added the missing Actuator starter for the already-configured health endpoint, permitted the status-only health route, and made the local SMTP health check opt-in. With XAMPP MySQL running, Flyway validated/applied through V11; `/actuator/health` returned 200/UP, `/api/auth/csrf` returned 200, and unauthenticated `/api/auth/me` remained 401.
 - [x] Re-run backend persistence/context tests with MySQL available; all passed. Frontend tests remain blocked because Chrome is absent and the Edge headless fallback cannot start in this environment.
-- [-] Source-level V1 review (2026-12-02): documented confirmed gaps/partial stories in `docs/USER_STORIES_V1.md` (US09, US12–13, US28, US52, US57, US61); US14 implementation has targeted verification, while live database/manual end-to-end verification remains outstanding. Graphify CLI was unavailable in this session.
+- [-] Source-level V1 review (2026-12-02): documented confirmed gaps/partial stories in `docs/USER_STORIES_V1.md` (US12–13, US28, US52, US57, US61); US09 credential flow and US14 implementation have targeted verification, while live database/manual end-to-end verification remains outstanding. Graphify CLI was unavailable in this session.
 - [ ] Audit all 37 stories end-to-end; current story statuses remain pending and none is considered complete solely from source presence or the passing frontend build.
 
 ## Additional requested scope (outside the 37-story V1 matrix)

@@ -12,6 +12,21 @@ export interface AcademicClass {
   students: AcademicStudent[];
 }
 
+export interface StudentCreatedResponse {
+  id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  temporaryPassword: string;
+  mustChangePassword: boolean;
+}
+
+export interface ClassCreatedResponse {
+  id: number;
+  name: string;
+  initialStudent: StudentCreatedResponse;
+}
+
 export interface Filiere {
   id: number;
   name: string;

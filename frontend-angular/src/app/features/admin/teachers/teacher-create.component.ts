@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 
 import { AcademicAdminService } from '../academic/academic-admin.service';
-import { AcademicClass, AcademicStudent } from '../academic/academic.model';
+import { AcademicClass, StudentCreatedResponse } from '../academic/academic.model';
 import { AdminTeacherService } from './admin-teacher.service';
 import { TeacherCreatedResponse } from './teacher.model';
 import { teacherApiErrorMessage } from './admin-teacher.service';
@@ -24,7 +24,7 @@ export class TeacherCreateComponent implements OnInit {
   readonly saving = signal(false);
   readonly errorMessage = signal('');
   readonly createdTeacher = signal<TeacherCreatedResponse | null>(null);
-  readonly createdStudent = signal<AcademicStudent | null>(null);
+  readonly createdStudent = signal<StudentCreatedResponse | null>(null);
   readonly role = signal<'TEACHER' | 'STUDENT'>('TEACHER');
   readonly classes = signal<Array<AcademicClass & { filiereName: string }>>([]);
 

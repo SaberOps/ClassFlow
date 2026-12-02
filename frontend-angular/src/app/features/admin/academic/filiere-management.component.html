@@ -14,6 +14,17 @@
     </div>
   }
 
+  @if (temporaryCredential(); as credential) {
+    <div class="banner banner-success" role="status">
+      <span>
+        Mot de passe temporaire pour {{ credential.firstName }} {{ credential.lastName }} :
+        <code>{{ credential.temporaryPassword }}</code>.
+        Changement obligatoire à la première connexion.
+      </span>
+      <button type="button" class="link" (click)="dismissTemporaryCredential()" aria-label="Masquer le mot de passe temporaire">&times;</button>
+    </div>
+  }
+
   <section class="create-panel" aria-labelledby="assign-course-title">
     <div class="create-copy">
       <p class="panel-kicker">INSCRIPTIONS PAR CLASSE</p>

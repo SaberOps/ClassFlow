@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { ConfirmDialogComponent } from '../../../shared/confirm-dialog/confirm-dialog.component';
 import { AcademicAdminService, apiErrorMessage } from './academic-admin.service';
-import { AcademicClass, Filiere } from './academic.model';
+import { AcademicClass, Filiere, StudentCreatedResponse } from './academic.model';
 import { CourseAssignmentClass, CourseAssignmentCourse, CourseAssignmentTeacher } from './academic-admin.service';
 
 type DeleteAction =
@@ -40,6 +40,7 @@ export class FiliereManagementComponent implements OnInit {
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly message = signal<{ type: 'success' | 'error'; text: string } | null>(null);
+  protected readonly temporaryCredential = signal<StudentCreatedResponse | null>(null);
   protected readonly pending = signal<DeleteAction | null>(null);
   protected readonly assignmentTeachers = signal<CourseAssignmentTeacher[]>([]);
   protected readonly assignmentClasses = signal<CourseAssignmentClass[]>([]);
@@ -151,13 +152,14 @@ export class FiliereManagementComponent implements OnInit {
     if (!name || !firstName || !lastName || !email || !nationalId || this.saving()) return;
     this.runMutation(
       this.api.createClass(filiereId, name, { firstName, lastName, email, nationalId }),
-      'Class created with its first student.',
-      () => {
+      'Class created with its first student. Share the temporary password securely.',
+      (response) => {
         nameInput.value = '';
         firstNameInput.value = '';
         lastNameInput.value = '';
         emailInput.value = '';
         nationalIdInput.value = '';
+        this.temporaryCredential.set(response.initialStudent);
       },
     );
   }
@@ -176,12 +178,13 @@ export class FiliereManagementComponent implements OnInit {
     if (!firstName || !lastName || !email || !nationalId || this.saving()) return;
     this.runMutation(
       this.api.createStudent(classId, firstName, lastName, email, nationalId),
-      'Student account created. The student can sign in with their email and national ID.',
-      () => {
+      'Student account created. Share the temporary password securely.',
+      (response) => {
         firstNameInput.value = '';
         lastNameInput.value = '';
         emailInput.value = '';
         nationalIdInput.value = '';
+        this.temporaryCredential.set(response);
       },
     );
   }
@@ -197,10 +200,11 @@ export class FiliereManagementComponent implements OnInit {
 
     this.runMutation(
       this.api.updateStudentAccount(studentId, email, nationalId),
-      'Student login details saved. The national ID is the password.',
-      () => {
+      'Student login details saved. Share the new temporary password securely.',
+      (response) => {
         emailInput.value = '';
         nationalIdInput.value = '';
+        this.temporaryCredential.set(response);
       },
     );
   }
@@ -273,23 +277,28 @@ export class FiliereManagementComponent implements OnInit {
     this.message.set(null);
   }
 
+  protected dismissTemporaryCredential(): void {
+    this.temporaryCredential.set(null);
+  }
+
   private deleteLabel(action: DeleteAction): string {
     if (action.kind === 'filiere') return 'Filiere';
     if (action.kind === 'class') return 'Class';
     return 'Student';
   }
 
-  private runMutation(
-    request: Observable<unknown>,
+  private runMutation<T>(
+    request: Observable<T>,
     successText: string,
-    onSuccess?: () => void,
+    onSuccess?: (result: T) => void,
   ): void {
     this.saving.set(true);
+    this.temporaryCredential.set(null);
     request.subscribe({
-      next: () => {
+      next: (result) => {
         this.saving.set(false);
         this.pending.set(null);
-        onSuccess?.();
+        onSuccess?.(result);
         this.message.set({ type: 'success', text: successText });
         this.load();
       },

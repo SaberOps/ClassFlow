@@ -1,11 +1,13 @@
 package com.classflow.backendspringboot.academic;
 
 import com.classflow.backendspringboot.academic.dto.ClassResponse;
+import com.classflow.backendspringboot.academic.dto.ClassCreatedResponse;
 import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
 import com.classflow.backendspringboot.academic.dto.FiliereResponse;
 import com.classflow.backendspringboot.academic.dto.StudentResponse;
+import com.classflow.backendspringboot.academic.dto.StudentCreatedResponse;
 import com.classflow.backendspringboot.academic.dto.TransferStudentRequest;
 import com.classflow.backendspringboot.academic.dto.UpdateStudentLoginRequest;
 import jakarta.validation.Valid;
@@ -74,7 +76,7 @@ public class AdminAcademicController {
 
     @PostMapping("/{filiereId}/classes")
     @ResponseStatus(HttpStatus.CREATED)
-    public ClassResponse createClass(
+    public ClassCreatedResponse createClass(
             @PathVariable Long filiereId,
             @Valid @RequestBody CreateClassRequest request) {
         return service.createClass(filiereId, request);
@@ -88,7 +90,7 @@ public class AdminAcademicController {
 
     @PostMapping("/classes/{classId}/students")
     @ResponseStatus(HttpStatus.CREATED)
-    public StudentResponse createStudent(
+    public StudentCreatedResponse createStudent(
             @PathVariable Long classId,
             @Valid @RequestBody CreateStudentRequest request) {
         return service.createStudent(classId, request);
@@ -102,7 +104,7 @@ public class AdminAcademicController {
     }
 
     @PutMapping("/students/{id}/account")
-    public StudentResponse updateStudentAccount(
+    public StudentCreatedResponse updateStudentAccount(
             @PathVariable Long id,
             @Valid @RequestBody UpdateStudentLoginRequest request) {
         return service.updateStudentAccount(id, request);

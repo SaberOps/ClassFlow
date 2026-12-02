@@ -1,12 +1,17 @@
 package com.classflow.backendspringboot.academic;
 
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.classflow.backendspringboot.academic.dto.StudentCreatedResponse;
 import com.classflow.backendspringboot.config.MethodSecurityConfig;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,5 +82,27 @@ class AdminAcademicControllerTest {
                 .andExpect(status().isOk());
 
         verify(service).transferStudent(4L, 2L);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void studentCreationReturnsOneTimePasswordAndForcedChangeFlag() throws Exception {
+        when(service.createStudent(eq(2L), any()))
+                .thenReturn(new StudentCreatedResponse(
+                        20L, "Ada", "Lovelace", "ada@example.test", "temporary-secret", true));
+
+        mockMvc.perform(post("/api/admin/filieres/classes/2/students").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "firstName": "Ada",
+                                  "lastName": "Lovelace",
+                                  "email": "ada@example.test",
+                                  "nationalId": "ID-42"
+                                }
+                                """))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.temporaryPassword").value("temporary-secret"))
+                .andExpect(jsonPath("$.mustChangePassword").value(true));
     }
 }

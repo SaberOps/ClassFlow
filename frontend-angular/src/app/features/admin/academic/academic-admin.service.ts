@@ -3,7 +3,13 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { apiErrorMessage } from '../users/admin-user.service';
-import { AcademicClass, AcademicStudent, Filiere } from './academic.model';
+import {
+  AcademicClass,
+  AcademicStudent,
+  ClassCreatedResponse,
+  Filiere,
+  StudentCreatedResponse,
+} from './academic.model';
 
 export interface CourseAssignmentCourse {
   id: number;
@@ -66,8 +72,8 @@ export class AcademicAdminService {
     filiereId: number,
     name: string,
     initialStudent: { firstName: string; lastName: string; email: string; nationalId: string },
-  ): Observable<AcademicClass> {
-    return this.http.post<AcademicClass>(`${this.baseUrl}/${filiereId}/classes`, { name, initialStudent });
+  ): Observable<ClassCreatedResponse> {
+    return this.http.post<ClassCreatedResponse>(`${this.baseUrl}/${filiereId}/classes`, { name, initialStudent });
   }
 
   deleteClass(id: number): Observable<void> {
@@ -80,8 +86,8 @@ export class AcademicAdminService {
     lastName: string,
     email: string,
     nationalId: string,
-  ): Observable<AcademicStudent> {
-    return this.http.post<AcademicStudent>(`${this.baseUrl}/classes/${classId}/students`, {
+  ): Observable<StudentCreatedResponse> {
+    return this.http.post<StudentCreatedResponse>(`${this.baseUrl}/classes/${classId}/students`, {
       firstName,
       lastName,
       email,
@@ -89,8 +95,8 @@ export class AcademicAdminService {
     });
   }
 
-  updateStudentAccount(id: number, email: string, nationalId: string): Observable<AcademicStudent> {
-    return this.http.put<AcademicStudent>(`${this.baseUrl}/students/${id}/account`, {
+  updateStudentAccount(id: number, email: string, nationalId: string): Observable<StudentCreatedResponse> {
+    return this.http.put<StudentCreatedResponse>(`${this.baseUrl}/students/${id}/account`, {
       email,
       nationalId,
     });

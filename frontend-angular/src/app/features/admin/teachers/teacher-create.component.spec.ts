@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
 import { AcademicAdminService } from '../academic/academic-admin.service';
@@ -6,6 +6,7 @@ import { AdminTeacherService } from './admin-teacher.service';
 import { TeacherCreateComponent } from './teacher-create.component';
 
 describe('TeacherCreateComponent', () => {
+  let fixture: ComponentFixture<TeacherCreateComponent>;
   let component: TeacherCreateComponent;
   let teachers: jasmine.SpyObj<AdminTeacherService>;
   let academic: jasmine.SpyObj<AcademicAdminService>;
@@ -23,7 +24,8 @@ describe('TeacherCreateComponent', () => {
       firstName: 'Ada',
       lastName: 'Lovelace',
       email: 'ada@example.test',
-      nationalId: 'ID-42',
+      temporaryPassword: 'a-temporary-password',
+      mustChangePassword: true,
     }));
 
     TestBed.configureTestingModule({
@@ -33,7 +35,8 @@ describe('TeacherCreateComponent', () => {
         { provide: AcademicAdminService, useValue: academic },
       ],
     });
-    component = TestBed.createComponent(TeacherCreateComponent).componentInstance;
+    fixture = TestBed.createComponent(TeacherCreateComponent);
+    component = fixture.componentInstance;
     component.ngOnInit();
   });
 
@@ -48,8 +51,13 @@ describe('TeacherCreateComponent', () => {
     });
 
     component.createStudent();
+    fixture.detectChanges();
 
     expect(academic.createStudent).toHaveBeenCalledWith(42, 'Ada', 'Lovelace', 'ada@example.test', 'ID-42');
+    expect(component.createdStudent()?.temporaryPassword).toBe('a-temporary-password');
+    expect(component.createdStudent()?.mustChangePassword).toBeTrue();
+    expect(fixture.nativeElement.querySelector('.temporary-password strong').textContent.trim())
+      .toBe('a-temporary-password');
     expect(teachers.createTeacher).not.toHaveBeenCalled();
   });
 
