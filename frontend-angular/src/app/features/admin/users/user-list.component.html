@@ -1,31 +1,34 @@
 <section class="page">
   <header class="page-header">
     <div>
-      <h1>Accounts</h1>
-      <p class="subtitle">{{ totalElements() }} account(s)</p>
+      <div>
+        <p class="eyebrow">GESTION DES ACCÈS</p>
+        <h1>Comptes utilisateurs</h1>
+        <p class="subtitle">{{ totalElements() }} compte{{ totalElements() === 1 ? '' : 's' }}</p>
+      </div>
     </div>
-    <a class="btn" routerLink="/admin/users/new">Create student or teacher</a>
+    <a class="btn btn-primary" routerLink="/admin/users/new">+ Créer un compte</a>
   </header>
 
   @if (message(); as m) {
     <div class="banner" [class.banner-error]="m.type === 'error'" [class.banner-success]="m.type === 'success'" role="status">
       <span>{{ m.text }}</span>
-      <button type="button" class="link" (click)="dismissMessage()" aria-label="Dismiss message">&times;</button>
+      <button type="button" class="link" (click)="dismissMessage()" aria-label="Fermer le message">&times;</button>
     </div>
   }
 
   <form class="filters" [formGroup]="filters" (ngSubmit)="load()">
-    <input type="search" formControlName="q" placeholder="Search name or email" aria-label="Search accounts" />
-    <select formControlName="role" aria-label="Filter by role">
-      <option value="">All roles</option>
-      <option value="STUDENT">Students</option>
-      <option value="TEACHER">Teachers</option>
+    <input type="search" formControlName="q" placeholder="Nom ou courriel" aria-label="Rechercher des comptes" />
+    <select formControlName="role" aria-label="Filtrer par rôle">
+      <option value="">Tous les rôles</option>
+      <option value="STUDENT">Étudiants</option>
+      <option value="TEACHER">Enseignants</option>
       <option value="ADMIN">Administration</option>
     </select>
-    <select formControlName="status" aria-label="Filter by status">
-      <option value="all">All statuses</option>
-      <option value="active">Active</option>
-      <option value="inactive">Deactivated</option>
+    <select formControlName="status" aria-label="Filtrer par statut">
+      <option value="all">Tous les statuts</option>
+      <option value="active">Actifs</option>
+      <option value="inactive">Désactivés</option>
     </select>
   </form>
 
@@ -33,10 +36,10 @@
     <table>
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
+          <th>Nom</th>
+          <th>Courriel</th>
+          <th>Rôle</th>
+          <th>Statut</th>
           <th class="col-actions">Actions</th>
         </tr>
       </thead>
@@ -48,27 +51,27 @@
             <td>{{ roleLabels[u.role] }}</td>
             <td>
               <span class="badge" [class.badge-active]="u.enabled" [class.badge-inactive]="!u.enabled">
-                {{ u.enabled ? 'Active' : 'Deactivated' }}
+                {{ u.enabled ? 'Actif' : 'Désactivé' }}
               </span>
             </td>
             <td class="col-actions">
-              <button type="button" class="btn" (click)="openProfile(u)">Profile</button>
-              <button type="button" class="btn" (click)="openEdit(u)">Edit</button>
+              <button type="button" class="btn" (click)="openProfile(u)">Profil</button>
+              <button type="button" class="btn" (click)="openEdit(u)">Modifier</button>
               @if (u.role !== 'ADMIN') {
                 <button type="button" class="btn" (click)="requestTemporaryPassword(u)" [disabled]="busy()">
-                  Reset password
+                  Réinitialiser le mot de passe
                 </button>
               }
               <button type="button" class="btn" (click)="toggleStatus(u)">
-                {{ u.enabled ? 'Deactivate' : 'Reactivate' }}
+                {{ u.enabled ? 'Désactiver' : 'Réactiver' }}
               </button>
-              <button type="button" class="btn btn-danger-outline" (click)="askDelete(u)">Delete</button>
+              <button type="button" class="btn btn-danger-outline" (click)="askDelete(u)">Supprimer</button>
             </td>
           </tr>
         } @empty {
           <tr>
             <td colspan="5" class="empty">
-              {{ loading() ? 'Loading...' : 'No account matches your filters.' }}
+              {{ loading() ? 'Chargement…' : 'Aucun compte ne correspond à ces filtres.' }}
             </td>
           </tr>
         }
@@ -78,9 +81,9 @@
 
   @if (totalPages() > 1) {
     <nav class="pager" aria-label="Pagination">
-      <button type="button" class="btn" (click)="goTo(page() - 1)" [disabled]="page() === 0">Previous</button>
-      <span>Page {{ page() + 1 }} of {{ totalPages() }}</span>
-      <button type="button" class="btn" (click)="goTo(page() + 1)" [disabled]="page() + 1 >= totalPages()">Next</button>
+      <button type="button" class="btn" (click)="goTo(page() - 1)" [disabled]="page() === 0">Précédent</button>
+      <span>Page {{ page() + 1 }} sur {{ totalPages() }}</span>
+      <button type="button" class="btn" (click)="goTo(page() + 1)" [disabled]="page() + 1 >= totalPages()">Suivant</button>
     </nav>
   }
 </section>
@@ -96,14 +99,14 @@
 @if (temporaryPassword(); as result) {
   <div class="password-backdrop">
     <section class="password-dialog" role="dialog" aria-modal="true" aria-labelledby="temporary-password-title">
-      <p class="password-eyebrow">ONE-TIME CREDENTIAL</p>
-      <h2 id="temporary-password-title">Temporary password generated</h2>
+      <p class="password-eyebrow">IDENTIFIANT TEMPORAIRE</p>
+      <h2 id="temporary-password-title">Mot de passe temporaire généré</h2>
       <p class="password-email">{{ result.email }}</p>
       <code class="temporary-password" tabindex="0">{{ result.temporaryPassword }}</code>
       <p class="password-warning">
-        Copy this password and give it to the user securely. It will not be available again, and the user must change it at next sign-in.
+        Copiez ce mot de passe et transmettez-le à l’utilisateur de manière sécurisée. Il ne sera plus affiché et devra être changé à la prochaine connexion.
       </p>
-      <button type="button" class="password-close" (click)="dismissTemporaryPassword()">I saved the password</button>
+      <button type="button" class="password-close" (click)="dismissTemporaryPassword()">J’ai enregistré le mot de passe</button>
     </section>
   </div>
 }

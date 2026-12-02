@@ -1,0 +1,176 @@
+<main class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">CATALOGUE ACADÉMIQUE</p>
+      <h1>Catalogue des cours</h1>
+      <p class="subtitle">Créez les cours, affectez un enseignant et gérez les inscriptions individuelles.</p>
+      <a routerLink="/admin/filieres" class="secondary-link">Gérer aussi les affectations par classe →</a>
+    </div>
+  </header>
+
+  @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
+  @if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
+
+  <div class="form-toggle-actions">
+    <button
+      type="button"
+      class="primary"
+      aria-controls="course-form-panel"
+      [attr.aria-expanded]="courseFormOpen()"
+      [disabled]="saving()"
+      (click)="toggleCourseForm()"
+    >
+      {{ courseFormOpen() ? (editingId() == null ? 'Fermer le formulaire' : 'Annuler la modification') : 'Créer un cours' }}
+    </button>
+    <button
+      type="button"
+      class="secondary"
+      aria-controls="enrollment-form-panel"
+      [attr.aria-expanded]="enrollmentFormOpen()"
+      [disabled]="saving()"
+      (click)="toggleEnrollmentForm()"
+    >
+      {{ enrollmentFormOpen() ? 'Fermer le formulaire d’inscription' : 'Inscrire un étudiant individuellement' }}
+    </button>
+  </div>
+
+  <div id="course-form-panel">
+    @if (courseFormOpen()) {
+      <section class="panel" aria-labelledby="course-form-title">
+        <h2 id="course-form-title">{{ editingId() == null ? 'Créer un cours' : 'Modifier le cours' }}</h2>
+        <form class="course-form" (ngSubmit)="save()">
+          <label>
+            Intitulé
+            <input name="title" [(ngModel)]="title" required maxlength="200" />
+          </label>
+          <label>
+            Enseignant responsable
+            <select name="teacherId" [(ngModel)]="teacherId" required>
+              <option [ngValue]="null" disabled>Choisir un enseignant</option>
+              @for (teacher of teachers(); track teacher.id) {
+                <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+              }
+            </select>
+          </label>
+          <label class="wide">
+            Description
+            <textarea name="description" [(ngModel)]="description" maxlength="5000" rows="3"></textarea>
+          </label>
+          <label class="wide">
+            Objectifs
+            <textarea name="objectives" [(ngModel)]="objectives" maxlength="5000" rows="3"></textarea>
+          </label>
+          @if (editingId() != null) {
+            <label class="active-toggle">
+              <input type="checkbox" name="active" [(ngModel)]="active" />
+              Cours actif
+            </label>
+          }
+          <div class="form-actions">
+            <button type="submit" class="primary" [disabled]="saving() || !title.trim() || teacherId == null">
+              {{ editingId() == null ? 'Ajouter au catalogue' : 'Enregistrer' }}
+            </button>
+            @if (editingId() != null) {
+              <button type="button" class="secondary" (click)="cancelEdit()" [disabled]="saving()">Annuler</button>
+            }
+          </div>
+        </form>
+      </section>
+    }
+  </div>
+
+  <div id="enrollment-form-panel">
+    @if (enrollmentFormOpen()) {
+      <section class="panel enrollment-panel" aria-labelledby="enrollment-title">
+        <div>
+          <h2 id="enrollment-title">Inscrire un étudiant individuellement</h2>
+          <p>Les affectations par classe inscrivent automatiquement les étudiants actuels et futurs de la classe.</p>
+        </div>
+        <form class="enrollment-form" (ngSubmit)="enroll()">
+          <label>
+            Cours actif
+            <select name="enrollmentCourse" [(ngModel)]="enrollmentCourseId" required>
+              <option [ngValue]="null" disabled>Choisir un cours</option>
+              @for (course of courses(); track course.id) {
+                @if (course.active) { <option [ngValue]="course.id">{{ course.title }} · {{ course.code }}</option> }
+              }
+            </select>
+          </label>
+          <label>
+            Étudiant
+            <select name="enrollmentStudent" [(ngModel)]="enrollmentStudentId" required>
+              <option [ngValue]="null" disabled>Choisir un étudiant</option>
+              @for (student of students(); track student.id) {
+                <option [ngValue]="student.id">{{ student.firstName }} {{ student.lastName }} · {{ student.classLabel }}</option>
+              }
+            </select>
+          </label>
+          <button type="submit" class="primary" [disabled]="saving() || enrollmentCourseId == null || enrollmentStudentId == null">
+            Inscrire
+          </button>
+        </form>
+      </section>
+    }
+  </div>
+
+  <section aria-labelledby="catalog-title">
+    <div class="list-heading">
+      <div><p class="eyebrow">GESTION</p><h2 id="catalog-title">Cours du catalogue</h2></div>
+      <span>{{ visibleCourses().length }} / {{ courses().length }} cours</span>
+    </div>
+
+    <label class="catalog-search">
+      <span>Rechercher un cours, un enseignant ou une classe</span>
+      <input
+        type="search"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+        [ngModelOptions]="{standalone:true}"
+        placeholder="Nom, code, enseignant, filière ou classe"
+      />
+    </label>
+
+    @if (loading()) {
+      <p role="status">Chargement du catalogue…</p>
+    } @else if (courses().length === 0) {
+      <p class="empty">Aucun cours dans le catalogue. Créez le premier cours ci-dessus.</p>
+    } @else if (visibleCourses().length === 0) {
+      <p class="empty">Aucun cours ne correspond à cette recherche.</p>
+    } @else {
+      <div class="course-list">
+        @for (course of visibleCourses(); track course.id) {
+          <article class="course-card">
+            <header>
+              <div>
+                <p class="code">{{ course.code }} · {{ course.active ? 'Actif' : 'Archivé' }}</p>
+                <h3>{{ course.title }}</h3>
+                <p class="teacher">{{ course.teacherFirstName }} {{ course.teacherLastName }}</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="secondary" (click)="edit(course)" [disabled]="saving()">Modifier</button>
+                <button type="button" class="secondary" (click)="toggleActive(course)" [disabled]="saving()">
+                  {{ course.active ? 'Archiver' : 'Réactiver' }}
+                </button>
+              </div>
+            </header>
+            @if (course.description) { <p>{{ course.description }}</p> }
+            @if (course.objectives) { <p><strong>Objectifs :</strong> {{ course.objectives }}</p> }
+            <p class="classes"><strong>Classes :</strong> {{ classNames(course) }}</p>
+            <div class="enrolled">
+              <strong>Étudiants inscrits ({{ course.enrolledStudents.length }})</strong>
+              @if (course.enrolledStudents.length) {
+                <ul>
+                  @for (student of course.enrolledStudents; track student.userId) {
+                    <li>{{ student.firstName }} {{ student.lastName }} · {{ student.email }}</li>
+                  }
+                </ul>
+              } @else {
+                <p class="empty-course">Aucun étudiant inscrit — le cours peut rester vide.</p>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>

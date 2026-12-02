@@ -20,33 +20,33 @@ import { AdminUser, ROLE_LABELS } from './user.model';
         (ngSubmit)="save()"
         (click)="$event.stopPropagation()"
       >
-        <h2 id="edit-title">Edit account</h2>
-        <p class="role">Role: <strong>{{ roleLabel() }}</strong> (cannot be changed here)</p>
+        <h2 id="edit-title">Modifier le compte</h2>
+        <p class="role">Rôle : <strong>{{ roleLabel() }}</strong> (non modifiable ici)</p>
 
         <label>
-          First name
+          Prénom
           <input formControlName="firstName" autocomplete="off" />
-          @if (invalid('firstName')) { <small class="err">First name is required.</small> }
+          @if (invalid('firstName')) { <small class="err">Le prénom est obligatoire.</small> }
         </label>
 
         <label>
-          Last name
+          Nom
           <input formControlName="lastName" autocomplete="off" />
-          @if (invalid('lastName')) { <small class="err">Last name is required.</small> }
+          @if (invalid('lastName')) { <small class="err">Le nom est obligatoire.</small> }
         </label>
 
         <label>
-          Institutional email
+          Courriel institutionnel
           <input type="email" formControlName="email" autocomplete="off" />
-          @if (invalid('email')) { <small class="err">Enter a valid email address.</small> }
+          @if (invalid('email')) { <small class="err">Saisissez une adresse courriel valide.</small> }
         </label>
 
         @if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
 
         <div class="actions">
-          <button type="button" class="btn" (click)="cancelled.emit()" [disabled]="saving()">Cancel</button>
+          <button type="button" class="btn" (click)="cancelled.emit()" [disabled]="saving()">Annuler</button>
           <button type="submit" class="btn btn-primary" [disabled]="saving()">
-            {{ saving() ? 'Saving...' : 'Save changes' }}
+            {{ saving() ? 'Enregistrement…' : 'Enregistrer' }}
           </button>
         </div>
       </form>

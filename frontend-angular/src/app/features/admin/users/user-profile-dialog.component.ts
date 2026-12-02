@@ -17,14 +17,14 @@ import { AdminUserProfile, ROLE_LABELS } from './user.model';
       >
         <header>
           <div>
-            <p class="eyebrow">ACCOUNT DETAILS</p>
-            <h2 id="profile-title">User profile</h2>
+            <p class="eyebrow">DÉTAILS DU COMPTE</p>
+            <h2 id="profile-title">Profil utilisateur</h2>
           </div>
-          <button type="button" class="close" (click)="closed.emit()" aria-label="Close profile">&times;</button>
+          <button type="button" class="close" (click)="closed.emit()" aria-label="Fermer le profil">&times;</button>
         </header>
 
         @if (loading()) {
-          <p role="status">Loading profile…</p>
+          <p role="status">Chargement du profil…</p>
         } @else if (error()) {
           <p class="error" role="alert">{{ error() }}</p>
         } @else {
@@ -37,44 +37,44 @@ import { AdminUserProfile, ROLE_LABELS } from './user.model';
               }
               <div>
                 <h3>{{ user.firstName }} {{ user.lastName }}</h3>
-                <p>{{ roleLabels[user.role] }} · {{ user.enabled ? 'Active' : 'Deactivated' }}</p>
+                <p>{{ roleLabels[user.role] }} · {{ user.enabled ? 'Actif' : 'Désactivé' }}</p>
               </div>
             </div>
 
             <dl>
-              <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
-              <div><dt>Phone</dt><dd>{{ user.phone || '—' }}</dd></div>
+              <div><dt>Courriel</dt><dd>{{ user.email }}</dd></div>
+              <div><dt>Téléphone</dt><dd>{{ user.phone || '—' }}</dd></div>
               @if (user.role === 'STUDENT') {
-                <div><dt>Student number</dt><dd>{{ user.studentNumber || '—' }}</dd></div>
-                <div><dt>Department</dt><dd>{{ user.departmentName || '—' }}</dd></div>
-                <div><dt>Class</dt><dd>{{ user.className || '—' }}</dd></div>
+                <div><dt>Numéro étudiant</dt><dd>{{ user.studentNumber || '—' }}</dd></div>
+                <div><dt>Filière</dt><dd>{{ user.departmentName || '—' }}</dd></div>
+                <div><dt>Classe</dt><dd>{{ user.className || '—' }}</dd></div>
               }
               @if (user.role === 'TEACHER') {
                 <div class="wide">
-                  <dt>Subjects</dt>
+                  <dt>Matières</dt>
                   <dd>{{ user.subjects.length ? user.subjects.join(', ') : '—' }}</dd>
                 </div>
               }
               @if (user.courses.length) {
                 <div class="wide">
-                  <dt>Courses</dt>
+                  <dt>Cours</dt>
                   <dd>{{ user.courses.join(', ') }}</dd>
                 </div>
               }
               <div class="wide">
-                <dt>Temporary password change</dt>
-                <dd>{{ user.mustChangePassword ? 'Required at next sign-in' : 'Not required' }}</dd>
+                <dt>Changement du mot de passe temporaire</dt>
+                <dd>{{ user.mustChangePassword ? 'Obligatoire à la prochaine connexion' : 'Non requis' }}</dd>
               </div>
             </dl>
 
             @if (user.photoUrl) {
-              <a class="photo-link" [href]="user.photoUrl" target="_blank" rel="noopener noreferrer">Open profile photo</a>
+              <a class="photo-link" [href]="user.photoUrl" target="_blank" rel="noopener noreferrer">Ouvrir la photo de profil</a>
             }
           }
         }
 
         <footer>
-          <button type="button" class="primary" (click)="closed.emit()">Close</button>
+          <button type="button" class="primary" (click)="closed.emit()">Fermer</button>
         </footer>
       </section>
     </div>

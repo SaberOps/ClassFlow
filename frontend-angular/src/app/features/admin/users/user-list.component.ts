@@ -107,7 +107,7 @@ export class UserListComponent implements OnInit {
   protected onSaved(updated: AdminUser): void {
     this.editing.set(null);
     this.users.update((list) => list.map((u) => (u.id === updated.id ? updated : u)));
-    this.showSuccess('Account updated.');
+    this.showSuccess('Compte modifié.');
   }
 
   // ---- Deactivate / reactivate ----------------------------------------
@@ -126,7 +126,7 @@ export class UserListComponent implements OnInit {
         this.busy.set(false);
         this.pending.set(null);
         this.users.update((list) => list.map((u) => (u.id === updated.id ? updated : u)));
-        this.showSuccess(enabled ? 'Account reactivated.' : 'Account deactivated. The user can no longer sign in.');
+        this.showSuccess(enabled ? 'Compte réactivé.' : 'Compte désactivé. L’utilisateur ne peut plus se connecter.');
         if (this.filters.controls.status.value !== 'all') this.load(); // it may leave the filtered view
       },
       error: (err) => {
@@ -156,7 +156,7 @@ export class UserListComponent implements OnInit {
           this.busy.set(false);
           this.pending.set(null);
           this.temporaryPassword.set(result);
-          this.showSuccess('Temporary password generated. Copy it now; it will not be shown again.');
+          this.showSuccess('Mot de passe temporaire généré. Copiez-le maintenant : il ne sera plus affiché.');
         },
         error: (err) => {
           this.busy.set(false);
@@ -171,7 +171,7 @@ export class UserListComponent implements OnInit {
       next: () => {
         this.busy.set(false);
         this.pending.set(null);
-        this.showSuccess('Account deleted.');
+        this.showSuccess('Compte supprimé.');
         // If it was the last row of the last page, go back one page.
         if (this.users().length === 1 && this.page() > 0) this.page.update((p) => p - 1);
         this.load();
@@ -190,9 +190,9 @@ export class UserListComponent implements OnInit {
 
   protected pendingTitle(): string {
     const a = this.pending();
-    if (a?.kind === 'delete') return 'Delete this account?';
-    if (a?.kind === 'temporary-password') return 'Reset this user password?';
-    return 'Deactivate this account?';
+    if (a?.kind === 'delete') return 'Supprimer ce compte ?';
+    if (a?.kind === 'temporary-password') return 'Réinitialiser le mot de passe ?';
+    return 'Désactiver ce compte ?';
   }
 
   protected pendingMessage(): string {
@@ -200,18 +200,18 @@ export class UserListComponent implements OnInit {
     if (!a) return '';
     const name = `${a.user.firstName} ${a.user.lastName}`;
     if (a.kind === 'temporary-password') {
-      return `${name} will receive a new temporary password. Their current password will stop working, and they must choose a new password at their next sign-in. The generated password will be shown once.`;
+      return `${name} recevra un nouveau mot de passe temporaire. Son mot de passe actuel ne fonctionnera plus et devra être changé à la prochaine connexion. Le nouveau mot de passe ne sera affiché qu’une fois.`;
     }
     return a.kind === 'delete'
-      ? `${name} will no longer be able to sign in and will disappear from all lists. Their history (courses, attendance, grades) is kept.`
-      : `${name} will no longer be able to sign in. Their history is kept, and you can reactivate the account at any time.`;
+      ? `${name} ne pourra plus se connecter et sera retiré des listes. Son historique (cours, présences et notes) sera conservé.`
+      : `${name} ne pourra plus se connecter. Son historique sera conservé et vous pourrez réactiver le compte à tout moment.`;
   }
 
   protected pendingLabel(): string {
     const kind = this.pending()?.kind;
-    if (kind === 'delete') return 'Delete account';
-    if (kind === 'temporary-password') return 'Generate temporary password';
-    return 'Deactivate';
+    if (kind === 'delete') return 'Supprimer le compte';
+    if (kind === 'temporary-password') return 'Générer le mot de passe temporaire';
+    return 'Désactiver';
   }
 
   protected pendingIsDangerous(): boolean {

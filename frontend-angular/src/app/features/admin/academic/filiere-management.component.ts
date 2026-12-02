@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import { ConfirmDialogComponent } from '../../../shared/confirm-dialog/confirm-dialog.component';
@@ -15,7 +14,7 @@ type DeleteAction =
 
 @Component({
   selector: 'app-filiere-management',
-  imports: [FormsModule, RouterLink, ConfirmDialogComponent],
+  imports: [FormsModule, ConfirmDialogComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './filiere-management.component.html',
   styleUrl: './filiere-management.component.scss',
@@ -24,6 +23,20 @@ export class FiliereManagementComponent implements OnInit {
   private readonly api = inject(AcademicAdminService);
 
   protected readonly filieres = signal<Filiere[]>([]);
+  protected readonly search = signal('');
+  protected readonly visibleFilieres = computed(() => {
+    const query = this.search().trim().toLocaleLowerCase();
+    if (!query) return this.filieres();
+    return this.filieres().filter(filiere =>
+      filiere.name.toLocaleLowerCase().includes(query)
+      || filiere.classes.some(academicClass =>
+        academicClass.name.toLocaleLowerCase().includes(query)
+        || academicClass.students.some(student =>
+          `${student.firstName} ${student.lastName} ${student.email ?? ''}`.toLocaleLowerCase().includes(query),
+        ),
+      ),
+    );
+  });
   protected readonly loading = signal(false);
   protected readonly saving = signal(false);
   protected readonly message = signal<{ type: 'success' | 'error'; text: string } | null>(null);

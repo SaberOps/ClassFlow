@@ -35,6 +35,9 @@ h2{margin:0;font-size:1.2rem}
 .list-header h2{margin-top:4px}
 .total-pill,.class-count,.student-count{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
 .total-pill{background:#efedff;color:#5145a8}
+.directory-search{display:grid;max-width:540px;gap:6px;margin:0 0 12px;color:#4b4967;font-size:.76rem;font-weight:700}
+.directory-search input{width:100%;padding:10px 11px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-weight:400}
+.directory-search input:focus{outline:2px solid #5145a833;border-color:#8176cc}
 .filiere-list{display:grid;gap:14px}
 .filiere-card{padding:19px;border:1px solid #e5e7eb;border-top:4px solid #7569c4;border-radius:14px;background:#fff;box-shadow:0 5px 18px #2828500a}
 .filiere-header,.class-header{display:flex;justify-content:space-between;align-items:center;gap:10px}

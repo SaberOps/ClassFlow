@@ -3,6 +3,7 @@ import { studentGuard } from './student.guard';
 import { teacherGuard } from './core/guards/teacher.guard';
 import { StudentLayoutComponent } from './layouts/student-layout/student-layout.component';
 import { adminGuard } from './core/guards/admin.guard';
+import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
 
 export const routes: Routes = [
   { path: 'login', loadComponent: () => import('./login/login').then(m => m.Login) },
@@ -18,10 +19,53 @@ export const routes: Routes = [
   },
   { path: 'home', loadComponent: () => import('./role-home/role-home').then(m => m.RoleHome) },
   {
-    path: 'admin/home',
+    path: 'admin',
+    component: AdminLayoutComponent,
     canActivate: [adminGuard],
-    loadComponent: () => import('./role-home/role-dashboard').then(m => m.RoleDashboard),
-    data: { role: 'ADMIN' }
+    canActivateChild: [adminGuard],
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'home' },
+      {
+        path: 'home',
+        loadComponent: () => import('./role-home/role-dashboard').then(m => m.RoleDashboard),
+        data: { role: 'ADMIN' }
+      },
+      {
+        path: 'users/new',
+        loadComponent: () => import('./features/admin/teachers/teacher-create.component')
+          .then(m => m.TeacherCreateComponent)
+      },
+      {
+        path: 'users',
+        loadChildren: () => import('./features/admin/users/admin-users.routes').then(m => m.ADMIN_USERS_ROUTES)
+      },
+      {
+        path: 'filieres',
+        loadComponent: () =>
+          import('./features/admin/academic/filiere-management.component').then(
+            (m) => m.FiliereManagementComponent
+          ),
+      },
+      {
+        path: 'courses',
+        loadComponent: () =>
+          import('./features/admin/courses/course-catalog.component').then(
+            (m) => m.CourseCatalogComponent
+          ),
+      },
+      {
+        path: 'announcements',
+        loadComponent: () => import('./features/admin/announcements/admin-announcements.component')
+          .then(m => m.AdminAnnouncementsComponent)
+      },
+      {
+        path: 'timetable',
+        loadComponent: () =>
+          import('./features/admin/timetable/admin-timetable.component')
+            .then(m => m.AdminTimetableComponent)
+      },
+      { path: 'teachers/new', pathMatch: 'full', redirectTo: '/admin/users/new' },
+    ]
   },
   {
     path: 'teacher/home',
@@ -32,44 +76,6 @@ export const routes: Routes = [
     path: 'student/home',
     pathMatch: 'full',
     redirectTo: 'student/dashboard'
-  },
-  {
-    path: 'admin/users/new',
-    canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin/teachers/teacher-create.component')
-      .then(m => m.TeacherCreateComponent)
-  },
-  {
-    path: 'admin/users',
-    canActivate: [adminGuard],
-    canActivateChild: [adminGuard],
-    loadChildren: () => import('./features/admin/users/admin-users.routes').then(m => m.ADMIN_USERS_ROUTES)
-  },
-  {
-    path: 'admin/filieres',
-    canActivate: [adminGuard],
-    loadComponent: () =>
-      import('./features/admin/academic/filiere-management.component').then(
-        (m) => m.FiliereManagementComponent
-      ),
-  },
-  {
-    path: 'admin/announcements',
-    canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin/announcements/admin-announcements.component')
-      .then(m => m.AdminAnnouncementsComponent)
-  },
-  {
-    path: 'admin/timetable',
-    canActivate: [adminGuard],
-    loadComponent: () =>
-      import('./features/admin/timetable/admin-timetable.component')
-        .then(m => m.AdminTimetableComponent)
-  },
-  {
-    path: 'admin/teachers/new',
-    pathMatch: 'full',
-    redirectTo: 'admin/users/new'
   },
   {
     path: 'student/change-password',

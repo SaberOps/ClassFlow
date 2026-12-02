@@ -1,7 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import {
   TimetableDay,
@@ -42,12 +41,11 @@ function emptyDraft(): SessionDraft {
 @Component({
   selector: 'app-admin-timetable',
   standalone: true,
-  imports: [DatePipe, FormsModule, RouterLink],
+  imports: [DatePipe, FormsModule],
   template: `
     <main class="timetable-page">
       <header class="page-header">
         <div>
-          <a class="back-link" routerLink="/admin/home">← Tableau de bord</a>
           <p class="eyebrow">ORGANISATION ACADÉMIQUE</p>
           <h1>Emploi du temps</h1>
           <p class="intro">Planifiez les séances et coordonnez les classes, les enseignants et les salles.</p>
@@ -270,8 +268,6 @@ function emptyDraft(): SessionDraft {
     *{box-sizing:border-box}
     .timetable-page{width:min(1440px,100%);margin:0 auto;padding:34px clamp(18px,4vw,58px) 56px}
     .page-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
-    .back-link{display:inline-block;margin-bottom:20px;color:#625ba5;font-size:.76rem;font-weight:750;text-decoration:none}
-    .back-link:hover{text-decoration:underline}
     .eyebrow{margin:0 0 7px;color:#7771b4;font-size:.7rem;font-weight:850;letter-spacing:.14em}
     h1{margin:0;color:#292a4d;font-size:clamp(1.75rem,3vw,2.25rem);letter-spacing:-.045em}
     .intro{margin:8px 0 0;color:#77758d;font-size:.88rem}
@@ -355,7 +351,7 @@ function emptyDraft(): SessionDraft {
     .status.error{display:flex;justify-content:space-between;align-items:center;gap:10px}
     .editor .status{margin:10px 0}
     @media(max-width:980px){.workspace{grid-template-columns:minmax(0,1.25fr) minmax(290px,.85fr);gap:14px}.day-list{padding-right:16px;padding-left:16px}.agenda-heading{padding-right:16px;padding-left:16px}.week-range{padding-left:16px}.day-group{grid-template-columns:48px minmax(0,1fr);gap:10px}.day-group::before{left:22px}.day-marker{width:45px}.session-row{grid-template-columns:62px minmax(0,1fr);gap:9px}.session-actions{grid-column:2;justify-self:start;margin-top:-3px}}
-    @media(max-width:760px){.timetable-page{padding-top:24px}.page-header{align-items:flex-start;flex-direction:column;gap:14px}.back-link{margin-bottom:14px}.publication-note{max-width:none}.calendar-context{align-items:stretch;flex-direction:column;gap:8px}.calendar-context label{min-width:0}.calendar-context p{margin:0}.workspace{grid-template-columns:1fr}.editor{grid-row:1}.agenda{grid-row:2}}
+    @media(max-width:760px){.timetable-page{padding-top:24px}.page-header{align-items:flex-start;flex-direction:column;gap:14px}.publication-note{max-width:none}.calendar-context{align-items:stretch;flex-direction:column;gap:8px}.calendar-context label{min-width:0}.calendar-context p{margin:0}.workspace{grid-template-columns:1fr}.editor{grid-row:1}.agenda{grid-row:2}}
   `]
 })
 export class AdminTimetableComponent implements OnInit, OnDestroy {

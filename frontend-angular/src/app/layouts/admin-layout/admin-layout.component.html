@@ -1,0 +1,58 @@
+<div class="admin-shell">
+  @if (menuOpen()) {
+    <button class="sidebar-backdrop" type="button" aria-label="Fermer le menu" (click)="closeMenu()"></button>
+  }
+
+  <aside id="admin-navigation" class="sidebar" [class.sidebar-open]="menuOpen()" aria-label="Navigation administration">
+    <a class="brand" routerLink="/admin/home" (click)="closeMenu()">
+      <span class="brand-mark">CF</span>
+      <span><strong>ClassFlow</strong><small>ESPACE ADMIN</small></span>
+    </a>
+
+    <p class="nav-caption">GESTION</p>
+    <nav>
+      @for (item of navigation; track item.path) {
+        <a
+          class="nav-link"
+          [routerLink]="item.path"
+          routerLinkActive="nav-link-active"
+          [routerLinkActiveOptions]="{ exact: item.path === '/admin/home' }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMenu()"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      @if (logoutError()) { <p class="logout-error" role="alert">{{ logoutError() }}</p> }
+      <button type="button" class="logout-button" (click)="logout()" [disabled]="loggingOut()">
+        <span aria-hidden="true">↪</span>
+        {{ loggingOut() ? 'Déconnexion…' : 'Se déconnecter' }}
+      </button>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <header class="topbar">
+      <button
+        class="menu-button"
+        type="button"
+        [attr.aria-label]="menuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+        aria-controls="admin-navigation"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >☰</button>
+      <div>
+        <p>ADMINISTRATION <span aria-hidden="true">/</span> CLASSFLOW</p>
+        <h1>{{ pageTitle() }}</h1>
+      </div>
+      <span class="admin-badge"><span aria-hidden="true"></span> Administrateur</span>
+    </header>
+    <div class="page-outlet">
+      <router-outlet />
+    </div>
+  </div>
+</div>

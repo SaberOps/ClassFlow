@@ -27,7 +27,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] US11 Account lifecycle: edit/disable/delete confirmation; disabled login rejection; preserve history and referential integrity.
 - [ ] US12 Programs/classes/student assignment: relationships, at least one student constraint, single class, confirmed transfer.
 - [ ] US13 Assign teachers to classes: multi-class assignment, persisted workspace visibility and authorization.
-- [ ] US14 Course catalog/enrollment: admin CRUD, individual/class enrollment, multiple courses, empty courses, teacher assignment, duplicate prevention.
+- [x] US14 Course catalog/enrollment: admin catalog CRUD/archiving, individual enrollment, teacher assignment, existing class enrollment, empty courses, and duplicate prevention implemented; targeted backend tests and Angular checks passed.
 - [ ] US20 Course content publish: text/files/links, format/size constraints, immediate enrolled-student visibility and access control.
 - [ ] US19 View content: enrolled-only, ordered publication, backend authorization.
 - [ ] US18 My courses: own enrollments, course and teacher accuracy.
@@ -65,14 +65,18 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] Confirm V2 stories were not implemented except unavoidable shared preparation; summarize remaining issues and verified completion rate.
 
 ## Current verification checkpoint (2026-11-29)
+- [x] US14 implementation (2026-12-02): admins can manage the catalog, assign teachers, enroll individual students idempotently, and use the existing class-based enrollment flow. Targeted backend tests passed (17 tests); Angular production build and focused service tests passed (2 tests). Live database/manual end-to-end verification remains outstanding.
 - [x] Angular production build: passed; Angular reports component-style budget warnings (no build errors).
 - [ ] Angular unit tests: Karma bundling succeeded, but Chrome is absent at the configured path. An Edge headless fallback was also attempted; Edge failed to start under the runner because its GPU process exited in this environment. No frontend test cases were verified.
 - [x] Backend tests: the checked-in wrapper failed before Maven startup (`icm` / `NullArray`), so the cached Maven distribution was run directly. With XAMPP MySQL available, all 74 tests passed (0 failures, 0 errors, 0 skipped).
 - [x] US47 authorization gap: added class-level `@PreAuthorize("hasRole('ADMIN')")` to the admin announcement controller and a MockMvc check; targeted test passed (1 test, 0 failures/errors).
 - [x] Local backend startup check: added the missing Actuator starter for the already-configured health endpoint, permitted the status-only health route, and made the local SMTP health check opt-in. With XAMPP MySQL running, Flyway validated/applied through V11; `/actuator/health` returned 200/UP, `/api/auth/csrf` returned 200, and unauthenticated `/api/auth/me` remained 401.
 - [x] Re-run backend persistence/context tests with MySQL available; all passed. Frontend tests remain blocked because Chrome is absent and the Edge headless fallback cannot start in this environment.
+- [-] Source-level V1 review (2026-12-02): documented confirmed gaps/partial stories in `docs/USER_STORIES_V1.md` (US09, US12–13, US28, US52, US57, US61); US14 implementation has targeted verification, while live database/manual end-to-end verification remains outstanding. Graphify CLI was unavailable in this session.
 - [ ] Audit all 37 stories end-to-end; current story statuses remain pending and none is considered complete solely from source presence or the passing frontend build.
 
 ## Additional requested scope (outside the 37-story V1 matrix)
+- [x] Improving the admin interface across the dashboard, course catalog, academic directory, users, announcements, and timetable: added shared responsive navigation, translated/polished screen content, and searchable course/class directories. Angular production build passed; all six admin routes were smoke-tested and checked at 360px with no horizontal page overflow.
+- [x] Hiding the course-creation and individual-enrollment forms until their respective catalog buttons are pressed; verified both toggles in the browser, including collapsed initial state and independent open/close behavior. Angular production build passed.
 - [-] US45 day/week/month timetable views: integrated into student, teacher, and admin frontends; month data loads through the existing weekly APIs; today is highlighted. Angular production build passes. Manual browser review remains pending.
 - [-] US44 one-off timetable changes and cancellations: admin updates affect a single session row; delete now marks that occurrence cancelled; immediate notifications target enrolled students in the affected class and the assigned teacher. `AdminTimetableServiceTest` passed (7 tests); the full backend suite had 2 database connection errors (`BackendSpringbootApplicationTests`, `AdminTeacherPersistenceTest`) because MySQL was unavailable. Database-backed notification verification remains pending.

@@ -1,25 +1,24 @@
 <section class="page">
   <header class="page-header">
     <div>
-      <a routerLink="/admin/home" class="back-link"><span aria-hidden="true">←</span> Admin dashboard</a>
-      <p class="eyebrow">ACADEMIC DIRECTORY</p>
-      <h1>Filières, classes &amp; students</h1>
-      <p class="subtitle">A clear, organized home for every study program and its students.</p>
+      <p class="eyebrow">ORGANISATION ACADÉMIQUE</p>
+      <h1>Filières, classes et étudiants</h1>
+      <p class="subtitle">Organisez les parcours et retrouvez rapidement une classe ou un étudiant.</p>
     </div>
   </header>
 
   @if (message(); as m) {
     <div class="banner" [class.banner-error]="m.type === 'error'" [class.banner-success]="m.type === 'success'" role="status">
       <span>{{ m.text }}</span>
-      <button type="button" class="link" (click)="dismissMessage()" aria-label="Dismiss message">&times;</button>
+      <button type="button" class="link" (click)="dismissMessage()" aria-label="Fermer le message">&times;</button>
     </div>
   }
 
   <section class="create-panel" aria-labelledby="assign-course-title">
     <div class="create-copy">
-      <p class="panel-kicker">ATTRIBUTION DES COURS</p>
-      <h2 id="assign-course-title">Attribuer un cours à une classe</h2>
-      <p>Un même cours peut être attribué à plusieurs classes. Les étudiants actuels et futurs de chaque classe seront inscrits.</p>
+      <p class="panel-kicker">INSCRIPTIONS PAR CLASSE</p>
+      <h2 id="assign-course-title">Affecter un cours à une classe</h2>
+      <p>Les étudiants actuels et futurs de la classe seront inscrits au cours.</p>
     </div>
     <form class="inline-form" (ngSubmit)="assignCourse()">
       <select
@@ -58,11 +57,11 @@
         }
       </select>
       <button class="btn btn-primary" type="submit" [disabled]="saving() || !assignmentTeacherId || !assignmentCourseId || !assignmentClassId">
-        Attribuer le cours
+        Affecter le cours
       </button>
     </form>
     <div class="assigned-list">
-      <h3>Classes actuellement inscrites</h3>
+      <h3>Affectations actuelles</h3>
       @for (teacher of assignmentTeachers(); track teacher.id) {
         @for (course of teacher.courses; track course.id) {
           @for (assignedClass of course.assignedClasses; track assignedClass.id) {
@@ -79,29 +78,40 @@
 
   <section class="create-panel" aria-labelledby="create-filiere-title">
     <div class="create-copy">
-      <p class="panel-kicker">GET STARTED</p>
-      <h2 id="create-filiere-title">Create a study program</h2>
-      <p>Start with a filière, then add its classes and students.</p>
+      <p class="panel-kicker">NOUVEAU PARCOURS</p>
+      <h2 id="create-filiere-title">Créer une filière</h2>
+      <p>Ajoutez ensuite des classes et inscrivez-y les étudiants.</p>
     </div>
     <form class="inline-form" (ngSubmit)="createFiliere(filiereName)">
-      <input #filiereName name="filiereName" required maxlength="120" placeholder="Filière name" aria-label="Filière name" />
-      <button class="btn btn-primary" type="submit" [disabled]="saving()">Add filière</button>
+      <input #filiereName name="filiereName" required maxlength="120" placeholder="Nom de la filière" aria-label="Nom de la filière" />
+      <button class="btn btn-primary" type="submit" [disabled]="saving()">Créer la filière</button>
     </form>
   </section>
 
   <div class="list-header">
     <div>
-      <p class="panel-kicker">YOUR CATALOG</p>
+      <p class="panel-kicker">ANNUAIRE</p>
       <h2>Filières</h2>
     </div>
-    <span class="total-pill"><strong>{{ filieres().length }}</strong> total</span>
+    <span class="total-pill"><strong>{{ filieres().length }}</strong> au total</span>
   </div>
 
+  <label class="directory-search">
+    <span>Rechercher une filière, une classe ou un étudiant</span>
+    <input
+      type="search"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+      [ngModelOptions]="{standalone:true}"
+      placeholder="Ex. Informatique, L2, nom ou courriel"
+    />
+  </label>
+
   @if (loading() && filieres().length === 0) {
-    <p class="empty" role="status">Loading filières...</p>
+    <p class="empty" role="status">Chargement des filières…</p>
   } @else {
     <div class="filiere-list" [attr.aria-busy]="loading()">
-      @for (filiere of filieres(); track filiere.id; let index = $index) {
+      @for (filiere of visibleFilieres(); track filiere.id; let index = $index) {
         <article class="filiere-card">
           <header class="filiere-header">
             <div class="filiere-heading">
@@ -111,15 +121,15 @@
                 <h3>{{ filiere.name }}</h3>
               </div>
             </div>
-            <span class="class-count">{{ filiere.classes.length }} classes</span>
+            <span class="class-count">{{ filiere.classes.length }} classe{{ filiere.classes.length === 1 ? '' : 's' }}</span>
             <button type="button" class="btn btn-danger-outline" (click)="askDeleteFiliere(filiere)" [disabled]="saving()">
-              Delete filière
+              Supprimer la filière
             </button>
           </header>
 
           <form class="inline-form nested-form" (ngSubmit)="createClass(filiere.id, className)">
-            <input #className name="className" required maxlength="120" placeholder="New class name" [attr.aria-label]="'New class in ' + filiere.name" />
-            <button class="btn" type="submit" [disabled]="saving()">Add class</button>
+            <input #className name="className" required maxlength="120" placeholder="Nom de la nouvelle classe" [attr.aria-label]="'Nouvelle classe dans ' + filiere.name" />
+            <button class="btn" type="submit" [disabled]="saving()">Ajouter la classe</button>
           </form>
 
           @for (academicClass of filiere.classes; track academicClass.id) {
@@ -127,19 +137,19 @@
               <header class="class-header">
                 <div class="class-heading">
                   <h4>{{ academicClass.name }}</h4>
-                  <span class="student-count">{{ academicClass.students.length }} students</span>
+                  <span class="student-count">{{ academicClass.students.length }} étudiant{{ academicClass.students.length === 1 ? '' : 's' }}</span>
                 </div>
                 <button type="button" class="btn btn-danger-outline" (click)="askDeleteClass(academicClass)" [disabled]="saving()">
-                  Delete class
+                  Supprimer la classe
                 </button>
               </header>
 
               <form class="inline-form student-form" (ngSubmit)="createStudent(academicClass.id, firstName, lastName, email, nationalId)">
-                <input #firstName name="firstName" required maxlength="100" placeholder="First name" [attr.aria-label]="'Student first name in ' + academicClass.name" />
-                <input #lastName name="lastName" required maxlength="100" placeholder="Last name" [attr.aria-label]="'Student last name in ' + academicClass.name" />
-                <input #email name="email" type="email" required maxlength="255" autocomplete="email" placeholder="Student email" [attr.aria-label]="'Student email in ' + academicClass.name" />
-                <input #nationalId name="nationalId" type="text" required maxlength="40" autocomplete="off" placeholder="National ID" [attr.aria-label]="'Student national ID in ' + academicClass.name" />
-                <button class="btn" type="submit" [disabled]="saving()">Add student</button>
+                <input #firstName name="firstName" required maxlength="100" placeholder="Prénom" [attr.aria-label]="'Prénom de l’étudiant dans ' + academicClass.name" />
+                <input #lastName name="lastName" required maxlength="100" placeholder="Nom" [attr.aria-label]="'Nom de l’étudiant dans ' + academicClass.name" />
+                <input #email name="email" type="email" required maxlength="255" autocomplete="email" placeholder="Courriel étudiant" [attr.aria-label]="'Courriel de l’étudiant dans ' + academicClass.name" />
+                <input #nationalId name="nationalId" type="text" required maxlength="40" autocomplete="off" placeholder="Identifiant national" [attr.aria-label]="'Identifiant national de l’étudiant dans ' + academicClass.name" />
+                <button class="btn" type="submit" [disabled]="saving()">Ajouter l’étudiant</button>
               </form>
 
               <ul class="student-list">
@@ -147,26 +157,26 @@
                   <li>
                     <span>
                       <strong> {{ student.firstName }} {{ student.lastName }}</strong>
-                      <small>  Email : {{ student.email ?? 'No login account' }}</small>
+                      <small>Courriel : {{ student.email ?? 'Aucun compte de connexion' }}</small>
                     </span>
                     <button
                       type="button"
                       class="text-danger"
                       (click)="askDeleteStudent(student.id, student.firstName + ' ' + student.lastName)"
                       [disabled]="saving()"
-                    >Delete</button>
+                    >Supprimer</button>
                   </li>
                 } @empty {
-                  <li class="muted">No students in this class.</li>
+                  <li class="muted">Aucun étudiant dans cette classe.</li>
                 }
               </ul>
             </section>
           } @empty {
-            <p class="muted empty-classes">No classes in this filière yet.</p>
+            <p class="muted empty-classes">Aucune classe dans cette filière.</p>
           }
         </article>
       } @empty {
-        <p class="empty">No filières yet. Add one above to get started.</p>
+        <p class="empty">{{ search() ? 'Aucun résultat pour cette recherche.' : 'Aucune filière. Créez votre premier parcours ci-dessus.' }}</p>
       }
     </div>
   }
@@ -176,7 +186,7 @@
   <app-confirm-dialog
     [title]="deleteTitle()"
     [message]="deleteMessage()"
-    confirmLabel="Delete"
+    confirmLabel="Supprimer"
     [danger]="true"
     [busy]="saving()"
     (confirmed)="confirmDelete()"

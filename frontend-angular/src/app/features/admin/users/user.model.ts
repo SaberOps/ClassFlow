@@ -59,6 +59,6 @@ export interface UserFilters {
 
 export const ROLE_LABELS: Record<Role, string> = {
   ADMIN: 'Administration',
-  TEACHER: 'Teacher',
-  STUDENT: 'Student',
+  TEACHER: 'Enseignant',
+  STUDENT: 'Étudiant',
 };

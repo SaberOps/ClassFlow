@@ -7,72 +7,69 @@
     @switch (requiredRole) {
 
       @case ('ADMIN') {
-        <header class="dashboard-header">
-          <div class="brand">
-            <span class="brand-icon">CF</span>
-            <span>ClassFlow</span>
-          </div>
-          <button type="button" class="logout-btn"
-            (click)="logout()" [disabled]="isLoggingOut">
-            {{ isLoggingOut ? 'Déconnexion...' : 'Se déconnecter' }}
-          </button>
-        </header>
+        <section class="admin-overview">
+          <section class="welcome">
+            <div>
+              <p class="eyebrow">ESPACE ADMINISTRATION</p>
+              <h1>Bonjour, Administrateur</h1>
+              <p>Pilotez les cours, les comptes et l’organisation de votre établissement.</p>
+              <span class="user-email">{{ user.email }}</span>
+            </div>
+            <a routerLink="/admin/users/new" class="action-link">+ Créer un compte</a>
+          </section>
 
-        <section class="welcome">
-          <p class="eyebrow">ESPACE ADMINISTRATION</p>
-          <h1>Bienvenue, Administrateur !</h1>
-          <p>Gérez les utilisateurs et les enseignants de votre plateforme ClassFlow.</p>
-          <p class="user-email">{{ user.email }}</p>
-        </section>
+          <section class="dashboard-content">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ACCÈS RAPIDES</p>
+                <h2>Gestion de la plateforme</h2>
+              </div>
+              <p class="section-description">Choisissez un espace pour continuer.</p>
+            </div>
 
-        <section class="dashboard-content">
-          <h2>Gestion de la plateforme</h2>
-          <p class="section-description">Accédez rapidement aux fonctionnalités administratives.</p>
-
-          <div class="dashboard-grid">
-
+            <div class="dashboard-grid">
             <article class="dashboard-card">
-              <div class="card-icon">👨‍🏫</div>
-              <h3>Créer un compte utilisateur</h3>
-              <p>Choisissez le rôle d’un nouveau compte étudiant ou enseignant.</p>
-              <a routerLink="/admin/users/new" class="action-link">
-                + Créer un compte
-              </a>
+              <div class="card-icon">▤</div>
+              <p class="card-kicker">PÉDAGOGIE</p>
+              <h3>Catalogue des cours</h3>
+              <p>Créez les cours, choisissez leurs enseignants et gérez les inscriptions.</p>
+              <a routerLink="/admin/courses" class="card-link">Ouvrir le catalogue <span aria-hidden="true">→</span></a>
             </article>
 
             <article class="dashboard-card">
-              <div class="card-icon">👥</div>
-              <h3>Gestion des utilisateurs</h3>
-              <p>Consultez et gérez les comptes des utilisateurs de la plateforme.</p>
-              <a routerLink="/admin/users" class="action-link">
-                Gérer les utilisateurs →
-              </a>
+              <div class="card-icon">⌘</div>
+              <p class="card-kicker">STRUCTURE</p>
+              <h3>Filières et classes</h3>
+              <p>Organisez les parcours, les classes et les étudiants associés.</p>
+              <a routerLink="/admin/filieres" class="card-link">Gérer la structure <span aria-hidden="true">→</span></a>
             </article>
 
             <article class="dashboard-card">
-              <div class="card-icon">🎓</div>
-              <h3>Gestion des filières</h3>
-              <p>Gérez les filières, les classes et les étudiants associés.</p>
-              <a routerLink="/admin/filieres" class="action-link">
-                Gérer les filières →
-              </a>
+              <div class="card-icon">♙</div>
+              <p class="card-kicker">COMPTES</p>
+              <h3>Utilisateurs</h3>
+              <p>Recherchez les comptes, modifiez leur profil ou gérez leur accès.</p>
+              <a routerLink="/admin/users" class="card-link">Gérer les comptes <span aria-hidden="true">→</span></a>
             </article>
 
             <article class="dashboard-card">
-              <div class="card-icon">🗓️</div>
+              <div class="card-icon">▱</div>
+              <p class="card-kicker">COMMUNICATION</p>
+              <h3>Annonces</h3>
+              <p>Diffusez les informations aux étudiants et aux classes concernées.</p>
+              <a routerLink="/admin/announcements" class="card-link">Gérer les annonces <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="dashboard-card">
+              <div class="card-icon">▦</div>
+              <p class="card-kicker">PLANIFICATION</p>
               <h3>Emploi du temps</h3>
-              <p>Planifiez les séances et publiez-les auprès des classes et des enseignants.</p>
-              <a routerLink="/admin/timetable" class="action-link">
-                Gérer l’emploi du temps →
-              </a>
+              <p>Planifiez les séances et coordonnez les salles, cours et enseignants.</p>
+              <a routerLink="/admin/timetable" class="card-link">Ouvrir le calendrier <span aria-hidden="true">→</span></a>
             </article>
-
-          </div>
+            </div>
+          </section>
         </section>
-
-        <footer class="dashboard-footer">
-          ClassFlow · Administration
-        </footer>
       }
 
       @case ('TEACHER') {

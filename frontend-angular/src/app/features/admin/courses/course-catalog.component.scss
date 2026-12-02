@@ -1,0 +1,49 @@
+:host{display:block;min-height:100vh;background:#f7f8fc;color:#29284c;font-family:Arial,sans-serif}
+.page{max-width:1100px;margin:auto;padding:28px 20px 48px}
+.page-header{padding:27px 30px;margin-bottom:20px;border:1px solid #e6e2fb;border-radius:20px;background:linear-gradient(115deg,#eeecff,#f8f5ff 60%,#f2f7ff)}
+.back-link,.secondary-link{color:#5145a8;font-size:.82rem;font-weight:700;text-decoration:none}
+.secondary-link{display:inline-block;margin-top:8px}
+.eyebrow{margin:18px 0 0;color:#7165bd;font-size:.68rem;font-weight:800;letter-spacing:.13em}
+h1{margin:7px 0 5px;font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.03em}
+h2{margin:0;font-size:1.15rem}
+.subtitle,.panel p,.course-card>p{color:#77788b;line-height:1.5}
+.panel{padding:20px 22px;margin-bottom:20px;border:1px solid #e8e8f0;border-radius:15px;background:#fff;box-shadow:0 6px 20px #2828500b}
+.course-form,.enrollment-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+label{display:grid;gap:6px;color:#4b4967;font-size:.78rem;font-weight:700}
+input:not([type=checkbox]),select,textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-weight:400}
+input:focus,select:focus,textarea:focus{outline:2px solid #5145a833;border-color:#8176cc}
+.wide{grid-column:1/-1}
+.active-toggle{display:flex;align-items:center;gap:8px}
+.form-actions{display:flex;gap:8px;align-items:center}
+button{padding:9px 12px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{border-color:#5145a8;background:#5145a8;color:#fff}
+button.primary:hover:not(:disabled){background:#3e348a}
+.form-toggle-actions{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.enrollment-panel{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.2fr);align-items:center;gap:20px}
+.enrollment-panel p{margin-bottom:0;font-size:.82rem}
+.enrollment-form{align-items:end;margin:0}
+.message{padding:11px 14px;margin:0 0 15px;border-radius:9px}
+.error{border:1px solid #fecaca;background:#fef2f2;color:#991b1b}
+.success{border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46}
+.list-heading{display:flex;justify-content:space-between;align-items:end;margin:28px 0 12px}
+.list-heading .eyebrow{margin:0}
+.list-heading h2{margin-top:4px}
+.list-heading>span{padding:6px 10px;border-radius:99px;background:#efedff;color:#5145a8;font-size:.78rem;font-weight:700}
+.catalog-search{display:grid;max-width:520px;gap:6px;margin:0 0 12px;color:#4b4967;font-size:.76rem;font-weight:700}
+.catalog-search input{width:100%;padding:10px 11px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-weight:400}
+.catalog-search input:focus{outline:2px solid #5145a833;border-color:#8176cc}
+.course-list{display:grid;gap:12px}
+.course-card{padding:18px;border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 5px 18px #2828500a}
+.course-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.course-card h3{margin:4px 0;font-size:1.05rem}
+.code,.teacher{margin:0;color:#7165bd;font-size:.75rem;font-weight:700}
+.teacher{color:#77788b;font-weight:400}
+.card-actions{display:flex;flex-wrap:wrap;gap:7px}
+.course-card>p{font-size:.84rem}
+.classes{margin:12px 0}
+.enrolled{padding-top:12px;border-top:1px solid #efedf5;font-size:.82rem}
+.enrolled ul{display:flex;flex-wrap:wrap;gap:6px 20px;padding-left:18px;color:#625e83}
+.empty,.empty-course{color:#77788b}
+.empty-course{margin:7px 0 0;font-size:.8rem}
+@media(max-width:700px){.page{padding:20px 14px}.page-header{padding:22px}.form-toggle-actions{align-items:stretch;flex-direction:column}.enrollment-panel{grid-template-columns:1fr}.course-form,.enrollment-form{grid-template-columns:1fr}.wide{grid-column:auto}.course-card header{flex-direction:column}.card-actions{width:100%}.card-actions button{flex:1}}
