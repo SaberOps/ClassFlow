@@ -1,8 +1,10 @@
 package com.classflow.backendspringboot.academic;
 
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verify;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.classflow.backendspringboot.config.MethodSecurityConfig;
@@ -36,5 +38,44 @@ class AdminAcademicControllerTest {
                 .andExpect(status().isForbidden());
 
         verifyNoInteractions(service);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void classCreationRequiresAnInitialStudent() throws Exception {
+        mockMvc.perform(post("/api/admin/filieres/1/classes").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "Year 1"}
+                                """))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(service);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void studentTransferRequiresExplicitConfirmation() throws Exception {
+        mockMvc.perform(put("/api/admin/filieres/students/4/class").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"targetClassId": 2, "confirmed": false}
+                                """))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(service);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void confirmedStudentTransferDelegatesToService() throws Exception {
+        mockMvc.perform(put("/api/admin/filieres/students/4/class").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"targetClassId": 2, "confirmed": true}
+                                """))
+                .andExpect(status().isOk());
+
+        verify(service).transferStudent(4L, 2L);
     }
 }

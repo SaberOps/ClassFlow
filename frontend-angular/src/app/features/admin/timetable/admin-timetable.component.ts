@@ -145,7 +145,7 @@ function emptyDraft(): SessionDraft {
               <span class="empty-mark" aria-hidden="true">▦</span>
               <h3>Aucune séance cette semaine</h3>
               <p>Les nouvelles séances apparaîtront ici après leur enregistrement.</p>
-              <button type="button" class="text-button" (click)="startNewSession()">Créer une séance</button>
+              <button type="button" class="text-button" (click)="openNewSession()">Créer une séance</button>
             </div>
           } @else {
             <div class="day-list">
@@ -197,6 +197,18 @@ function emptyDraft(): SessionDraft {
             </div>
           </div>
           <p class="editor-intro">Renseignez les informations de cours et son créneau.</p>
+          <button
+            type="button"
+            class="save-button editor-toggle"
+            aria-controls="timetable-session-form"
+            [attr.aria-expanded]="sessionFormOpen()"
+            [disabled]="saving() || optionsLoading() || !!optionsError()"
+            (click)="toggleSessionForm()"
+          >
+            {{ sessionFormOpen() ? (editingId() ? 'Annuler la modification' : 'Fermer le formulaire') : 'Planifier une séance' }}
+          </button>
+          @if (formError()) { <p class="form-error" role="alert">{{ formError() }}</p> }
+          @if (notice()) { <p class="form-success" role="status">{{ notice() }}</p> }
 
           @if (optionsLoading()) {
             <p class="status loading" role="status">Chargement des options…</p>
@@ -206,58 +218,59 @@ function emptyDraft(): SessionDraft {
               <button type="button" class="text-button" (click)="loadOptions()">Réessayer</button>
             </div>
           } @else if (options()) {
-            <form (ngSubmit)="save()" #sessionForm="ngForm">
-              <label for="class">Classe <span aria-hidden="true">*</span></label>
-              <select id="class" name="classId" required [(ngModel)]="draft.classId" (ngModelChange)="onClassChange()">
-                <option [ngValue]="null" disabled>Choisir une classe</option>
-                @for (classItem of classesForFiliere(); track classItem.id) {
-                  <option [ngValue]="classItem.id">{{ classItem.name }}</option>
-                }
-              </select>
+            <div id="timetable-session-form">
+              @if (sessionFormOpen()) {
+                <form (ngSubmit)="save()" #sessionForm="ngForm">
+                  <label for="class">Classe <span aria-hidden="true">*</span></label>
+                  <select id="class" name="classId" required [(ngModel)]="draft.classId" (ngModelChange)="onClassChange()">
+                    <option [ngValue]="null" disabled>Choisir une classe</option>
+                    @for (classItem of classesForFiliere(); track classItem.id) {
+                      <option [ngValue]="classItem.id">{{ classItem.name }}</option>
+                    }
+                  </select>
 
-              <label for="course">Cours <span aria-hidden="true">*</span></label>
-              <select id="course" name="courseId" required [(ngModel)]="draft.courseId" (ngModelChange)="onCourseChange()">
-                <option [ngValue]="null" disabled>Choisir un cours attribué à cette classe</option>
-                @for (course of coursesForClass(); track course.id) {
-                  <option [ngValue]="course.id">{{ course.code }} · {{ course.title }}</option>
-                }
-              </select>
+                  <label for="course">Cours <span aria-hidden="true">*</span></label>
+                  <select id="course" name="courseId" required [(ngModel)]="draft.courseId" (ngModelChange)="onCourseChange()">
+                    <option [ngValue]="null" disabled>Choisir un cours attribué à cette classe</option>
+                    @for (course of coursesForClass(); track course.id) {
+                      <option [ngValue]="course.id">{{ course.code }} · {{ course.title }}</option>
+                    }
+                  </select>
 
-              <label for="teacher">Enseignant <span aria-hidden="true">*</span></label>
-              <select id="teacher" name="teacherId" required [(ngModel)]="draft.teacherId" disabled>
-                <option [ngValue]="null" disabled>Choisir un enseignant</option>
-                @for (teacher of options()!.teachers; track teacher.id) {
-                  <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
-                }
-              </select>
-              <p class="field-hint">L’enseignant responsable du cours est sélectionné automatiquement.</p>
+                  <label for="teacher">Enseignant <span aria-hidden="true">*</span></label>
+                  <select id="teacher" name="teacherId" required [(ngModel)]="draft.teacherId" disabled>
+                    <option [ngValue]="null" disabled>Choisir un enseignant</option>
+                    @for (teacher of options()!.teachers; track teacher.id) {
+                      <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+                    }
+                  </select>
+                  <p class="field-hint">L’enseignant responsable du cours est sélectionné automatiquement.</p>
 
-              <div class="time-fields">
-                <div>
-                  <label for="startsAt">Début <span aria-hidden="true">*</span></label>
-                  <input id="startsAt" name="startsAt" type="datetime-local" required [(ngModel)]="draft.startsAt">
-                </div>
-                <div>
-                  <label for="endsAt">Fin <span aria-hidden="true">*</span></label>
-                  <input id="endsAt" name="endsAt" type="datetime-local" required [(ngModel)]="draft.endsAt">
-                </div>
-              </div>
+                  <div class="time-fields">
+                    <div>
+                      <label for="startsAt">Début <span aria-hidden="true">*</span></label>
+                      <input id="startsAt" name="startsAt" type="datetime-local" required [(ngModel)]="draft.startsAt">
+                    </div>
+                    <div>
+                      <label for="endsAt">Fin <span aria-hidden="true">*</span></label>
+                      <input id="endsAt" name="endsAt" type="datetime-local" required [(ngModel)]="draft.endsAt">
+                    </div>
+                  </div>
 
-              <label for="room">Salle</label>
-              <input id="room" name="room" type="text" maxlength="80" placeholder="Ex. Bâtiment A · Salle 204" [(ngModel)]="draft.room">
+                  <label for="room">Salle</label>
+                  <input id="room" name="room" type="text" maxlength="80" placeholder="Ex. Bâtiment A · Salle 204" [(ngModel)]="draft.room">
 
-              @if (formError()) { <p class="form-error" role="alert">{{ formError() }}</p> }
-              @if (notice()) { <p class="form-success" role="status">{{ notice() }}</p> }
-
-              <div class="form-actions">
-                @if (editingId()) {
-                  <button type="button" class="secondary-button" [disabled]="saving()" (click)="startNewSession()">Annuler</button>
-                }
-                <button type="submit" class="save-button" [disabled]="saving() || sessionForm.invalid">
-                  {{ saving() ? 'Enregistrement…' : (editingId() ? 'Enregistrer les modifications' : 'Créer la séance') }}
-                </button>
-              </div>
-            </form>
+                  <div class="form-actions">
+                    @if (editingId()) {
+                      <button type="button" class="secondary-button" [disabled]="saving()" (click)="startNewSession()">Annuler</button>
+                    }
+                    <button type="submit" class="save-button" [disabled]="saving() || sessionForm.invalid">
+                      {{ saving() ? 'Enregistrement…' : (editingId() ? 'Enregistrer les modifications' : 'Créer la séance') }}
+                    </button>
+                  </div>
+                </form>
+              }
+            </div>
           }
         </aside>
       </div>
@@ -329,6 +342,7 @@ function emptyDraft(): SessionDraft {
     .editor-heading h2{font-size:.98rem}
     .editor-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:11px;background:#efedfc;color:#615ba5;font-size:1.25rem;font-weight:700}
     .editor-intro{margin:13px 0 18px;color:#77758d;font-size:.78rem;line-height:1.5}
+    .editor-toggle{width:100%;margin-bottom:12px}
     form{display:grid}
     label{margin:12px 0 6px;color:#4e4b66;font-size:.78rem;font-weight:750}
     label span{color:#8b63ac}
@@ -366,6 +380,7 @@ export class AdminTimetableComponent implements OnInit, OnDestroy {
   readonly formError = signal('');
   readonly notice = signal('');
   readonly saving = signal(false);
+  readonly sessionFormOpen = signal(false);
   readonly deletingId = signal<number | null>(null);
   readonly editingId = signal<number | null>(null);
   readonly viewMode = signal<TimetableView>('week');
@@ -508,8 +523,22 @@ export class AdminTimetableComponent implements OnInit, OnDestroy {
     this.draft.teacherId = selected?.teacherId ?? null;
   }
 
+  toggleSessionForm(): void {
+    if (this.sessionFormOpen()) {
+      this.startNewSession();
+      return;
+    }
+    this.openNewSession();
+  }
+
+  openNewSession(): void {
+    this.startNewSession();
+    this.sessionFormOpen.set(true);
+  }
+
   startNewSession(): void {
     this.editingId.set(null);
+    this.sessionFormOpen.set(false);
     this.draft = emptyDraft();
     this.formError.set('');
     this.notice.set('');
@@ -539,6 +568,7 @@ export class AdminTimetableComponent implements OnInit, OnDestroy {
       };
       this.editingId.set(session.id);
     }
+    this.sessionFormOpen.set(true);
   }
 
   save(): void {

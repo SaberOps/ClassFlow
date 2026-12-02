@@ -12,6 +12,9 @@ h2{margin:0;font-size:1.2rem}
 .create-panel{display:grid;grid-template-columns:minmax(200px,.9fr) minmax(280px,1.1fr);align-items:center;gap:18px;padding:20px 22px;margin-bottom:28px;border:1px solid #e8e8f0;border-radius:15px;background:#fff;box-shadow:0 6px 20px #2828500b}
 .create-copy{min-width:190px}
 .create-copy h2{margin:5px 0;font-size:1.1rem}
+.create-copy .btn{margin-top:8px}
+.form-content{min-width:0}
+.form-content .inline-form{width:100%}
 .inline-form{display:flex;flex-wrap:wrap;gap:8px}
 .create-panel .inline-form{flex:1}
 .assigned-list{grid-column:1/-1;padding-top:12px;border-top:1px solid #efedf5}

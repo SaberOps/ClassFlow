@@ -29,6 +29,7 @@ interface Announcement {
     input:focus,textarea:focus,select:focus{outline:2px solid #5145a833;border-color:#8176cc}
     .wide{grid-column:1/-1}
     .form-actions{display:flex;align-items:center;gap:8px}
+    .form-toggle{margin:0 0 16px}
     button{padding:9px 12px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
     button:disabled{opacity:.55;cursor:not-allowed}
     button.primary{border-color:#5145a8;background:#5145a8;color:#fff}
@@ -59,28 +60,42 @@ interface Announcement {
       </header>
       @if (error()) { <p class="message error" role="alert">{{ error() }}</p> }
       @if (notice()) { <p class="message success" role="status">{{ notice() }}</p> }
-      <section class="panel" aria-labelledby="announcement-form-title">
-        <p class="eyebrow">{{ editingId() ? 'MISE À JOUR' : 'NOUVELLE PUBLICATION' }}</p>
-        <h2 id="announcement-form-title">{{ editingId() ? 'Modifier l’annonce' : 'Rédiger une annonce' }}</h2>
-        <form (ngSubmit)="save()">
-          <label class="wide">Titre <input name="title" [(ngModel)]="title" required maxlength="200" /></label>
-          <label class="wide">Contenu <textarea name="body" [(ngModel)]="body" required maxlength="10000" rows="5"></textarea></label>
-          <label>Audience
-            <select name="targetType" [(ngModel)]="targetType">
-              <option value="ALL">Tout l’établissement</option><option value="DEPARTMENT">Une filière</option><option value="CLASS">Une classe</option>
-            </select>
-          </label>
-          @if (targetType !== 'ALL') {
-            <label>Identifiant de la cible <input name="targetId" type="number" [(ngModel)]="targetId" required min="1" /></label>
-          }
-          <div class="form-actions wide">
-            <button class="primary" type="submit" [disabled]="saving() || !title.trim() || !body.trim()">
-              {{ saving() ? 'Publication…' : (editingId() ? 'Enregistrer' : 'Publier l’annonce') }}
-            </button>
-            @if (editingId()) { <button type="button" (click)="cancelEdit()" [disabled]="saving()">Annuler</button> }
-          </div>
-        </form>
-      </section>
+      <button
+        type="button"
+        class="primary form-toggle"
+        aria-controls="announcement-form-panel"
+        [attr.aria-expanded]="formOpen()"
+        [disabled]="saving()"
+        (click)="toggleForm()"
+      >
+        {{ formOpen() ? (editingId() ? 'Annuler la modification' : 'Fermer le formulaire') : 'Rédiger une annonce' }}
+      </button>
+      <div id="announcement-form-panel">
+        @if (formOpen()) {
+          <section class="panel" aria-labelledby="announcement-form-title">
+            <p class="eyebrow">{{ editingId() ? 'MISE À JOUR' : 'NOUVELLE PUBLICATION' }}</p>
+            <h2 id="announcement-form-title">{{ editingId() ? 'Modifier l’annonce' : 'Rédiger une annonce' }}</h2>
+            <form (ngSubmit)="save()">
+              <label class="wide">Titre <input name="title" [(ngModel)]="title" required maxlength="200" /></label>
+              <label class="wide">Contenu <textarea name="body" [(ngModel)]="body" required maxlength="10000" rows="5"></textarea></label>
+              <label>Audience
+                <select name="targetType" [(ngModel)]="targetType">
+                  <option value="ALL">Tout l’établissement</option><option value="DEPARTMENT">Une filière</option><option value="CLASS">Une classe</option>
+                </select>
+              </label>
+              @if (targetType !== 'ALL') {
+                <label>Identifiant de la cible <input name="targetId" type="number" [(ngModel)]="targetId" required min="1" /></label>
+              }
+              <div class="form-actions wide">
+                <button class="primary" type="submit" [disabled]="saving() || !title.trim() || !body.trim()">
+                  {{ saving() ? 'Publication…' : (editingId() ? 'Enregistrer' : 'Publier l’annonce') }}
+                </button>
+                @if (editingId()) { <button type="button" (click)="cancelEdit()" [disabled]="saving()">Annuler</button> }
+              </div>
+            </form>
+          </section>
+        }
+      </div>
       <section aria-labelledby="announcement-list-title">
         <div class="list-heading">
           <div><p class="eyebrow">PUBLICATIONS</p><h2 id="announcement-list-title">Annonces récentes</h2></div>
@@ -117,9 +132,19 @@ export class AdminAnnouncementsComponent implements OnInit {
   readonly error = signal('');
   readonly notice = signal('');
   readonly editingId = signal<number | null>(null);
+  readonly formOpen = signal(false);
   title = ''; body = ''; targetType: Announcement['targetType'] = 'ALL'; targetId: number | null = null;
 
   ngOnInit() { this.load(); }
+  toggleForm() {
+    if (this.formOpen()) {
+      this.reset();
+      this.formOpen.set(false);
+    } else {
+      this.formOpen.set(true);
+    }
+  }
+
   load() {
     this.loading.set(true);
     this.error.set('');
@@ -139,12 +164,13 @@ export class AdminAnnouncementsComponent implements OnInit {
     operation.subscribe({
       next: () => {
         this.notice.set(id == null ? 'Annonce publiée.' : 'Annonce mise à jour.');
-        this.reset(); this.saving.set(false); this.load();
+        this.reset(); this.formOpen.set(false); this.saving.set(false); this.load();
       },
       error: () => { this.error.set('Échec de l’enregistrement de l’annonce.'); this.saving.set(false); },
     });
   }
   edit(item: Announcement) {
+    this.formOpen.set(true);
     this.editingId.set(item.id); this.title = item.title; this.body = item.body;
     this.targetType = item.targetType; this.targetId = item.targetId;
   }
@@ -159,6 +185,6 @@ export class AdminAnnouncementsComponent implements OnInit {
       error: () => this.error.set('Échec de la suppression de l’annonce.'),
     });
   }
-  cancelEdit() { this.reset(); }
+  cancelEdit() { this.reset(); this.formOpen.set(false); }
   private reset() { this.editingId.set(null); this.title = ''; this.body = ''; this.targetType = 'ALL'; this.targetId = null; }
 }

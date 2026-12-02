@@ -1,10 +1,13 @@
 package com.classflow.backendspringboot.academic;
 
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
+import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
+import com.classflow.backendspringboot.academic.dto.ClassResponse;
 import com.classflow.backendspringboot.academic.dto.StudentResponse;
 import com.classflow.backendspringboot.academic.dto.UpdateStudentLoginRequest;
 import com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository;
+import com.classflow.backendspringboot.common.exception.ConflictException;
 import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.student.course.Course;
 import com.classflow.backendspringboot.student.course.CourseRepository;
@@ -57,7 +60,8 @@ class AdminAcademicServiceTest {
     void deletingFiliereDeletesItsStudentsAndClassesFirst() {
         Filiere filiere = new Filiere("Informatique");
         when(filieres.findById(1L)).thenReturn(Optional.of(filiere));
-        when(classes.findIdsByFiliereId(1L)).thenReturn(List.of(10L, 11L));
+        when(classes.findAllByFiliereIdForUpdate(1L))
+                .thenReturn(List.of(academicClassWithId(10L), academicClassWithId(11L)));
 
         service.deleteFiliere(1L);
 
@@ -73,12 +77,42 @@ class AdminAcademicServiceTest {
 
         assertThrows(
                 NotFoundException.class,
-                () -> service.createClass(99L, new CreateNameRequest("Year 1")));
+                () -> service.createClass(99L, new CreateClassRequest(
+                        "Year 1",
+                        new CreateStudentRequest("Sam", "Student", "student@example.com", "ab123456"))));
+    }
+
+    @Test
+    void creatingClassCreatesItsInitialStudentInTheSameWorkflow() {
+        Filiere filiere = new Filiere("IT");
+        AcademicClass academicClass = academicClassWithId(2L);
+        when(filieres.findById(1L)).thenReturn(Optional.of(filiere));
+        when(classes.save(any(AcademicClass.class))).thenReturn(academicClass);
+        when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com")).thenReturn(Optional.empty());
+        when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
+        when(passwordEncoder.encode("ab123456")).thenReturn("bcrypt-hash");
+        when(users.save(any(User.class))).thenAnswer(invocation -> {
+            User saved = invocation.getArgument(0);
+            saved.setId(20L);
+            return saved;
+        });
+        when(students.save(any(Student.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        ClassResponse response = service.createClass(1L, new CreateClassRequest(
+                "Year 1",
+                new CreateStudentRequest("Sam", "Student", "student@example.com", "ab123456")));
+
+        assertEquals(2L, response.id());
+        assertEquals(1, response.students().size());
+        assertEquals("Sam", response.students().getFirst().firstName());
+        verify(classes).save(any(AcademicClass.class));
+        verify(students).save(any(Student.class));
     }
 
     @Test
     void creatingStudentUsesNationalIdAsHashedStudentPassword() {
-        when(classes.findById(2L)).thenReturn(Optional.of(new AcademicClass(new Filiere("IT"), "Year 1")));
+        when(classes.findByIdForUpdate(2L))
+                .thenReturn(Optional.of(new AcademicClass(new Filiere("IT"), "Year 1")));
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com"))
                 .thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
@@ -112,7 +146,7 @@ class AdminAcademicServiceTest {
                 "AB123456",
                 user);
         when(filieres.findById(1L)).thenReturn(Optional.of(filiere));
-        when(classes.findIdsByFiliereId(1L)).thenReturn(List.of(10L));
+        when(classes.findAllByFiliereIdForUpdate(1L)).thenReturn(List.of(academicClassWithId(10L)));
         when(students.findAllByAcademicClass_IdIn(List.of(10L))).thenReturn(List.of(student));
 
         service.deleteFiliere(1L);
@@ -125,7 +159,7 @@ class AdminAcademicServiceTest {
 
     @Test
     void deletingClassUnassignsCoursesWithoutDeletingThem() {
-        when(classes.findById(2L)).thenReturn(Optional.of(academicClassWithId(2L)));
+        when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(academicClassWithId(2L)));
 
         service.deleteClass(2L);
 
@@ -240,7 +274,7 @@ class AdminAcademicServiceTest {
         AcademicClass academicClass = academicClassWithId(2L);
         Course course = new Course();
         course.setId(30L);
-        when(classes.findById(2L)).thenReturn(Optional.of(academicClass));
+        when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(academicClass));
         when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("student@example.com")).thenReturn(Optional.empty());
         when(students.existsByNationalIdIgnoreCase("ab123456")).thenReturn(false);
         when(passwordEncoder.encode("ab123456")).thenReturn("bcrypt-hash");
@@ -255,6 +289,64 @@ class AdminAcademicServiceTest {
         service.createStudent(2L, new CreateStudentRequest("Sam", "Student", "student@example.com", "ab123456"));
 
         verify(enrollments).insertIfAbsent(30L, 20L);
+    }
+
+    @Test
+    void deletingTheOnlyStudentIsRejected() {
+        AcademicClass academicClass = academicClassWithId(2L);
+        Student student = new Student(academicClass, "Sam", "Student", "123", null);
+        when(students.findAcademicClassIdById(3L)).thenReturn(Optional.of(2L));
+        when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(academicClass));
+        when(students.findWithUserByIdForUpdate(3L)).thenReturn(Optional.of(student));
+        when(students.findAllByAcademicClass_IdForUpdate(2L)).thenReturn(List.of(student));
+
+        assertThrows(ConflictException.class, () -> service.deleteStudent(3L));
+
+        verify(students, never()).delete(student);
+    }
+
+    @Test
+    void transferringStudentMovesThemAndEnrollsThemInTargetClassCourses() {
+        AcademicClass sourceClass = academicClassWithId(2L);
+        AcademicClass targetClass = academicClassWithId(3L);
+        User studentUser = new User();
+        studentUser.setId(20L);
+        studentUser.setRole(Role.STUDENT);
+        Student student = new Student(sourceClass, "Sam", "Student", "123", studentUser);
+        Course targetCourse = new Course();
+        targetCourse.setId(30L);
+        when(students.findAcademicClassIdById(4L)).thenReturn(Optional.of(2L));
+        when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(sourceClass));
+        when(classes.findByIdForUpdate(3L)).thenReturn(Optional.of(targetClass));
+        when(students.findWithUserByIdForUpdate(4L)).thenReturn(Optional.of(student));
+        when(students.findAllByAcademicClass_IdForUpdate(2L)).thenReturn(List.of(
+                student,
+                new Student(sourceClass, "Another", "Student", "456", null)));
+        when(students.save(student)).thenReturn(student);
+        when(courses.findByAssignedClassIdAndActiveTrue(3L)).thenReturn(List.of(targetCourse));
+
+        StudentResponse response = service.transferStudent(4L, 3L);
+
+        assertEquals(3L, student.getAcademicClass().getId());
+        assertEquals("Sam", response.firstName());
+        verify(enrollments).insertIfAbsent(30L, 20L);
+    }
+
+    @Test
+    void transferringTheOnlyStudentOutOfAClassIsRejected() {
+        AcademicClass sourceClass = academicClassWithId(2L);
+        AcademicClass targetClass = academicClassWithId(3L);
+        when(students.findAcademicClassIdById(4L)).thenReturn(Optional.of(2L));
+        when(classes.findByIdForUpdate(2L)).thenReturn(Optional.of(sourceClass));
+        when(classes.findByIdForUpdate(3L)).thenReturn(Optional.of(targetClass));
+        when(students.findWithUserByIdForUpdate(4L)).thenReturn(Optional.of(
+                new Student(sourceClass, "Sam", "Student", "123", null)));
+        when(students.findAllByAcademicClass_IdForUpdate(2L)).thenReturn(List.of(
+                new Student(sourceClass, "Sam", "Student", "123", null)));
+
+        assertThrows(ConflictException.class, () -> service.transferStudent(4L, 3L));
+
+        verify(students, never()).save(any(Student.class));
     }
 
     @Test

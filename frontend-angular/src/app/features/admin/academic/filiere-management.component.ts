@@ -43,6 +43,8 @@ export class FiliereManagementComponent implements OnInit {
   protected readonly pending = signal<DeleteAction | null>(null);
   protected readonly assignmentTeachers = signal<CourseAssignmentTeacher[]>([]);
   protected readonly assignmentClasses = signal<CourseAssignmentClass[]>([]);
+  protected readonly assignmentFormOpen = signal(false);
+  protected readonly filiereFormOpen = signal(false);
   protected assignmentTeacherId: number | null = null;
   protected assignmentCourseId: number | null = null;
   protected assignmentClassId: number | null = null;
@@ -76,6 +78,21 @@ export class FiliereManagementComponent implements OnInit {
     return this.assignmentTeachers().find((teacher) => teacher.id === Number(teacherId))?.courses ?? [];
   }
 
+  protected toggleAssignmentForm(): void {
+    if (this.assignmentFormOpen()) {
+      this.assignmentTeacherId = null;
+      this.assignmentCourseId = null;
+      this.assignmentClassId = null;
+      this.assignmentFormOpen.set(false);
+      return;
+    }
+    this.assignmentFormOpen.set(true);
+  }
+
+  protected toggleFiliereForm(): void {
+    this.filiereFormOpen.update(isOpen => !isOpen);
+  }
+
   protected assignedClassLabel(course: CourseAssignmentCourse): string {
     return course.assignedClasses.length
       ? ` · attribué à ${course.assignedClasses.map(item => `${item.filiereName} / ${item.name}`).join(', ')}`
@@ -104,6 +121,7 @@ export class FiliereManagementComponent implements OnInit {
         this.assignmentTeacherId = null;
         this.assignmentCourseId = null;
         this.assignmentClassId = null;
+        this.assignmentFormOpen.set(false);
       },
     );
   }
@@ -111,13 +129,37 @@ export class FiliereManagementComponent implements OnInit {
   protected createFiliere(input: HTMLInputElement): void {
     const name = input.value.trim();
     if (!name || this.saving()) return;
-    this.runMutation(this.api.createFiliere(name), 'Filiere created.', () => (input.value = ''));
+    this.runMutation(this.api.createFiliere(name), 'Filiere created.', () => {
+      input.value = '';
+      this.filiereFormOpen.set(false);
+    });
   }
 
-  protected createClass(filiereId: number, input: HTMLInputElement): void {
-    const name = input.value.trim();
-    if (!name || this.saving()) return;
-    this.runMutation(this.api.createClass(filiereId, name), 'Class created.', () => (input.value = ''));
+  protected createClass(
+    filiereId: number,
+    nameInput: HTMLInputElement,
+    firstNameInput: HTMLInputElement,
+    lastNameInput: HTMLInputElement,
+    emailInput: HTMLInputElement,
+    nationalIdInput: HTMLInputElement,
+  ): void {
+    const name = nameInput.value.trim();
+    const firstName = firstNameInput.value.trim();
+    const lastName = lastNameInput.value.trim();
+    const email = emailInput.value.trim();
+    const nationalId = nationalIdInput.value.trim();
+    if (!name || !firstName || !lastName || !email || !nationalId || this.saving()) return;
+    this.runMutation(
+      this.api.createClass(filiereId, name, { firstName, lastName, email, nationalId }),
+      'Class created with its first student.',
+      () => {
+        nameInput.value = '';
+        firstNameInput.value = '';
+        lastNameInput.value = '';
+        emailInput.value = '';
+        nationalIdInput.value = '';
+      },
+    );
   }
 
   protected createStudent(

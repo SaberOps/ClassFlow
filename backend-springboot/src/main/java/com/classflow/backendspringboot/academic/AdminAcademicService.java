@@ -1,6 +1,7 @@
 package com.classflow.backendspringboot.academic;
 
 import com.classflow.backendspringboot.academic.dto.ClassResponse;
+import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
 import com.classflow.backendspringboot.academic.dto.FiliereResponse;
@@ -87,15 +88,21 @@ public class AdminAcademicService {
     }
 
     @Transactional
-    public ClassResponse createClass(Long filiereId, CreateNameRequest request) {
+    public ClassResponse createClass(Long filiereId, CreateClassRequest request) {
         Filiere filiere = findFiliere(filiereId);
         AcademicClass saved = classes.save(new AcademicClass(filiere, request.name().trim()));
-        return new ClassResponse(saved.getId(), saved.getName(), List.of());
+        StudentResponse initialStudent = createStudent(saved, request.initialStudent());
+        return new ClassResponse(saved.getId(), saved.getName(), List.of(initialStudent));
     }
 
     @Transactional
     public StudentResponse createStudent(Long classId, CreateStudentRequest request) {
-        AcademicClass academicClass = findClass(classId);
+        AcademicClass academicClass = classes.findByIdForUpdate(classId)
+                .orElseThrow(() -> new NotFoundException("Class not found"));
+        return createStudent(academicClass, request);
+    }
+
+    private StudentResponse createStudent(AcademicClass academicClass, CreateStudentRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
         String nationalId = request.nationalId().trim();
 
@@ -226,7 +233,9 @@ public class AdminAcademicService {
     @Transactional
     public void deleteFiliere(Long id) {
         Filiere filiere = findFiliere(id);
-        List<Long> classIds = classes.findIdsByFiliereId(id);
+        List<Long> classIds = classes.findAllByFiliereIdForUpdate(id).stream()
+                .map(AcademicClass::getId)
+                .toList();
         if (!classIds.isEmpty()) {
             courses.clearAcademicClassAssignments(classIds);
             softDeleteStudentAccounts(students.findAllByAcademicClass_IdIn(classIds));
@@ -238,7 +247,8 @@ public class AdminAcademicService {
 
     @Transactional
     public void deleteClass(Long id) {
-        AcademicClass academicClass = findClass(id);
+        AcademicClass academicClass = classes.findByIdForUpdate(id)
+                .orElseThrow(() -> new NotFoundException("Class not found"));
         courses.clearAcademicClassAssignments(List.of(id));
         softDeleteStudentAccounts(students.findAllByAcademicClass_IdIn(List.of(id)));
         students.deleteByAcademicClassId(id);
@@ -247,10 +257,53 @@ public class AdminAcademicService {
 
     @Transactional
     public void deleteStudent(Long id) {
-        Student student = students.findWithUserById(id)
+        Long classId = students.findAcademicClassIdById(id)
                 .orElseThrow(() -> new NotFoundException("Student not found"));
+        classes.findByIdForUpdate(classId)
+                .orElseThrow(() -> new NotFoundException("Class not found"));
+        Student student = students.findWithUserByIdForUpdate(id)
+                .orElseThrow(() -> new NotFoundException("Student not found"));
+        if (!classId.equals(student.getAcademicClass().getId())) {
+            throw new ConflictException("The student's class changed; reload and try again");
+        }
+        if (students.findAllByAcademicClass_IdForUpdate(classId).size() <= 1) {
+            throw new ConflictException("A class must keep at least one student; delete the class instead");
+        }
         softDeleteStudentAccounts(List.of(student));
         students.delete(student);
+    }
+
+    @Transactional
+    public StudentResponse transferStudent(Long studentId, Long targetClassId) {
+        Long sourceClassId = students.findAcademicClassIdById(studentId)
+                .orElseThrow(() -> new NotFoundException("Student not found"));
+        if (sourceClassId.equals(targetClassId)) {
+            throw new ConflictException("The student already belongs to this class");
+        }
+
+        Map<Long, AcademicClass> lockedClasses = new java.util.HashMap<>();
+        for (Long classId : List.of(sourceClassId, targetClassId).stream().sorted().toList()) {
+            AcademicClass lockedClass = classes.findByIdForUpdate(classId)
+                    .orElseThrow(() -> new NotFoundException("Class not found"));
+            lockedClasses.put(classId, lockedClass);
+        }
+
+        Student student = students.findWithUserByIdForUpdate(studentId)
+                .orElseThrow(() -> new NotFoundException("Student not found"));
+        if (!sourceClassId.equals(student.getAcademicClass().getId())) {
+            throw new ConflictException("The student's class changed; reload and try again");
+        }
+        if (students.findAllByAcademicClass_IdForUpdate(sourceClassId).size() <= 1) {
+            throw new ConflictException("A class must keep at least one student");
+        }
+
+        AcademicClass targetClass = lockedClasses.get(targetClassId);
+        student.setAcademicClass(targetClass);
+        Student saved = students.save(student);
+        if (student.getUser() != null && student.getUser().getRole() == Role.STUDENT) {
+            enrollInClassCourses(targetClass, student.getUser());
+        }
+        return toResponse(saved);
     }
 
     private Filiere findFiliere(Long id) {

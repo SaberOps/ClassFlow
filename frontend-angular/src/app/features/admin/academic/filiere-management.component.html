@@ -19,47 +19,61 @@
       <p class="panel-kicker">INSCRIPTIONS PAR CLASSE</p>
       <h2 id="assign-course-title">Affecter un cours à une classe</h2>
       <p>Les étudiants actuels et futurs de la classe seront inscrits au cours.</p>
-    </div>
-    <form class="inline-form" (ngSubmit)="assignCourse()">
-      <select
-        name="assignmentTeacher"
-        required
-        aria-label="Enseignant responsable du cours"
-        [ngModel]="assignmentTeacherId"
-        (ngModelChange)="selectAssignmentTeacher($event)"
+      <button
+        type="button"
+        class="btn btn-primary"
+        aria-controls="class-course-assignment-form"
+        [attr.aria-expanded]="assignmentFormOpen()"
+        [disabled]="saving()"
+        (click)="toggleAssignmentForm()"
       >
-        <option [ngValue]="null" disabled>Choisir un enseignant</option>
-        @for (teacher of assignmentTeachers(); track teacher.id) {
-          <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
-        }
-      </select>
-      <select
-        name="assignmentCourse"
-        required
-        aria-label="Cours de l’enseignant"
-        [(ngModel)]="assignmentCourseId"
-        [disabled]="!assignmentTeacherId"
-      >
-        <option [ngValue]="null" disabled>Choisir un cours</option>
-        @for (course of coursesForTeacher(assignmentTeacherId); track course.id) {
-          <option [ngValue]="course.id">{{ course.title }} · {{ course.code }}{{ assignedClassLabel(course) }}</option>
-        }
-      </select>
-      <select
-        name="assignmentClass"
-        required
-        aria-label="Classe recevant le cours"
-        [(ngModel)]="assignmentClassId"
-      >
-        <option [ngValue]="null" disabled>Choisir une classe</option>
-        @for (academicClass of assignmentClasses(); track academicClass.id) {
-          <option [ngValue]="academicClass.id">{{ academicClass.filiereName }} · {{ academicClass.name }}</option>
-        }
-      </select>
-      <button class="btn btn-primary" type="submit" [disabled]="saving() || !assignmentTeacherId || !assignmentCourseId || !assignmentClassId">
-        Affecter le cours
+        {{ assignmentFormOpen() ? 'Fermer le formulaire' : 'Inscrire un cours à une classe' }}
       </button>
-    </form>
+    </div>
+    <div id="class-course-assignment-form" class="form-content">
+      @if (assignmentFormOpen()) {
+        <form class="inline-form" (ngSubmit)="assignCourse()">
+          <select
+            name="assignmentTeacher"
+            required
+            aria-label="Enseignant responsable du cours"
+            [ngModel]="assignmentTeacherId"
+            (ngModelChange)="selectAssignmentTeacher($event)"
+          >
+            <option [ngValue]="null" disabled>Choisir un enseignant</option>
+            @for (teacher of assignmentTeachers(); track teacher.id) {
+              <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+            }
+          </select>
+          <select
+            name="assignmentCourse"
+            required
+            aria-label="Cours de l’enseignant"
+            [(ngModel)]="assignmentCourseId"
+            [disabled]="!assignmentTeacherId"
+          >
+            <option [ngValue]="null" disabled>Choisir un cours</option>
+            @for (course of coursesForTeacher(assignmentTeacherId); track course.id) {
+              <option [ngValue]="course.id">{{ course.title }} · {{ course.code }}{{ assignedClassLabel(course) }}</option>
+            }
+          </select>
+          <select
+            name="assignmentClass"
+            required
+            aria-label="Classe recevant le cours"
+            [(ngModel)]="assignmentClassId"
+          >
+            <option [ngValue]="null" disabled>Choisir une classe</option>
+            @for (academicClass of assignmentClasses(); track academicClass.id) {
+              <option [ngValue]="academicClass.id">{{ academicClass.filiereName }} · {{ academicClass.name }}</option>
+            }
+          </select>
+          <button class="btn btn-primary" type="submit" [disabled]="saving() || !assignmentTeacherId || !assignmentCourseId || !assignmentClassId">
+            Affecter le cours
+          </button>
+        </form>
+      }
+    </div>
     <div class="assigned-list">
       <h3>Affectations actuelles</h3>
       @for (teacher of assignmentTeachers(); track teacher.id) {
@@ -81,11 +95,25 @@
       <p class="panel-kicker">NOUVEAU PARCOURS</p>
       <h2 id="create-filiere-title">Créer une filière</h2>
       <p>Ajoutez ensuite des classes et inscrivez-y les étudiants.</p>
+      <button
+        type="button"
+        class="btn btn-primary"
+        aria-controls="new-filiere-form"
+        [attr.aria-expanded]="filiereFormOpen()"
+        [disabled]="saving()"
+        (click)="toggleFiliereForm()"
+      >
+        {{ filiereFormOpen() ? 'Fermer le formulaire' : 'Nouveau parcours' }}
+      </button>
     </div>
-    <form class="inline-form" (ngSubmit)="createFiliere(filiereName)">
-      <input #filiereName name="filiereName" required maxlength="120" placeholder="Nom de la filière" aria-label="Nom de la filière" />
-      <button class="btn btn-primary" type="submit" [disabled]="saving()">Créer la filière</button>
-    </form>
+    <div id="new-filiere-form" class="form-content">
+      @if (filiereFormOpen()) {
+        <form class="inline-form" (ngSubmit)="createFiliere(filiereName)">
+          <input #filiereName name="filiereName" required maxlength="120" placeholder="Nom de la filière" aria-label="Nom de la filière" />
+          <button class="btn btn-primary" type="submit" [disabled]="saving()">Créer la filière</button>
+        </form>
+      }
+    </div>
   </section>
 
   <div class="list-header">
@@ -127,9 +155,16 @@
             </button>
           </header>
 
-          <form class="inline-form nested-form" (ngSubmit)="createClass(filiere.id, className)">
+          <form
+            class="inline-form nested-form"
+            (ngSubmit)="createClass(filiere.id, className, firstName, lastName, email, nationalId)"
+          >
             <input #className name="className" required maxlength="120" placeholder="Nom de la nouvelle classe" [attr.aria-label]="'Nouvelle classe dans ' + filiere.name" />
-            <button class="btn" type="submit" [disabled]="saving()">Ajouter la classe</button>
+            <input #firstName name="initialFirstName" required maxlength="100" placeholder="Prénom du premier étudiant" [attr.aria-label]="'Prénom du premier étudiant dans la nouvelle classe de ' + filiere.name" />
+            <input #lastName name="initialLastName" required maxlength="100" placeholder="Nom du premier étudiant" [attr.aria-label]="'Nom du premier étudiant dans la nouvelle classe de ' + filiere.name" />
+            <input #email name="initialEmail" type="email" required maxlength="255" autocomplete="email" placeholder="Courriel du premier étudiant" [attr.aria-label]="'Courriel du premier étudiant dans la nouvelle classe de ' + filiere.name" />
+            <input #nationalId name="initialNationalId" type="text" required maxlength="40" autocomplete="off" placeholder="Identifiant national" [attr.aria-label]="'Identifiant national du premier étudiant dans la nouvelle classe de ' + filiere.name" />
+            <button class="btn" type="submit" [disabled]="saving()">Créer la classe et l’étudiant</button>
           </form>
 
           @for (academicClass of filiere.classes; track academicClass.id) {

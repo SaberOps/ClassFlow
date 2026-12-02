@@ -62,8 +62,12 @@ export class AcademicAdminService {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
-  createClass(filiereId: number, name: string): Observable<AcademicClass> {
-    return this.http.post<AcademicClass>(`${this.baseUrl}/${filiereId}/classes`, { name });
+  createClass(
+    filiereId: number,
+    name: string,
+    initialStudent: { firstName: string; lastName: string; email: string; nationalId: string },
+  ): Observable<AcademicClass> {
+    return this.http.post<AcademicClass>(`${this.baseUrl}/${filiereId}/classes`, { name, initialStudent });
   }
 
   deleteClass(id: number): Observable<void> {

@@ -1,10 +1,12 @@
 package com.classflow.backendspringboot.academic;
 
 import com.classflow.backendspringboot.academic.dto.ClassResponse;
+import com.classflow.backendspringboot.academic.dto.CreateClassRequest;
 import com.classflow.backendspringboot.academic.dto.CreateNameRequest;
 import com.classflow.backendspringboot.academic.dto.CreateStudentRequest;
 import com.classflow.backendspringboot.academic.dto.FiliereResponse;
 import com.classflow.backendspringboot.academic.dto.StudentResponse;
+import com.classflow.backendspringboot.academic.dto.TransferStudentRequest;
 import com.classflow.backendspringboot.academic.dto.UpdateStudentLoginRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -74,7 +76,7 @@ public class AdminAcademicController {
     @ResponseStatus(HttpStatus.CREATED)
     public ClassResponse createClass(
             @PathVariable Long filiereId,
-            @Valid @RequestBody CreateNameRequest request) {
+            @Valid @RequestBody CreateClassRequest request) {
         return service.createClass(filiereId, request);
     }
 
@@ -90,6 +92,13 @@ public class AdminAcademicController {
             @PathVariable Long classId,
             @Valid @RequestBody CreateStudentRequest request) {
         return service.createStudent(classId, request);
+    }
+
+    @PutMapping("/students/{id}/class")
+    public StudentResponse transferStudent(
+            @PathVariable Long id,
+            @Valid @RequestBody TransferStudentRequest request) {
+        return service.transferStudent(id, request.targetClassId());
     }
 
     @PutMapping("/students/{id}/account")

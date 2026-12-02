@@ -61,6 +61,10 @@ public class Student {
         return academicClass;
     }
 
+    public void setAcademicClass(AcademicClass academicClass) {
+        this.academicClass = academicClass;
+    }
+
     public String getFirstName() {
         return firstName;
     }
