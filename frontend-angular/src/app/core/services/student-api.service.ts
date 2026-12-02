@@ -36,6 +36,10 @@ export class StudentApiService {
   timetableWeek(start: string) {
     return this.http.get<{ sessions: SessionItem[] }>(`${this.base}/timetable/week`, { params: { start } });
   }
+  timetableRange(from: string, to: string) {
+    return this.http.get<{ from: string; to: string; sessions: SessionItem[] }>(
+      `${this.base}/timetable/range`, { params: { from, to } });
+  }
   notifications() { return this.http.get<NotificationItem[]>(`${this.base}/notifications`); }
   unreadCount() { return this.http.get<{ unread: number }>(`${this.base}/notifications/unread-count`); }
   markRead(id: number) { return this.http.post<void>(`${this.base}/notifications/${id}/read`, {}); }

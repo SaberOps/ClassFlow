@@ -27,4 +27,12 @@ public class StudentTimetableController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start) {
         return service.week(currentStudent.require(auth), start);
     }
+
+    @GetMapping("/range")
+    public TimetableDtos.RangeResponse range(
+            Authentication auth,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
+        return service.range(currentStudent.require(auth), from, to);
+    }
 }

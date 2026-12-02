@@ -1,15 +1,15 @@
 package com.classflow.backendspringboot.teacher.timetable;
 
 import com.classflow.backendspringboot.student.timetable.TimetableDtos;
+import com.classflow.backendspringboot.student.timetable.TimetableDateRange;
 import com.classflow.backendspringboot.student.timetable.TimetableSession;
 import com.classflow.backendspringboot.student.timetable.TimetableSessionRepository;
 import com.classflow.backendspringboot.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.util.List;
 
 @Service
 public class TeacherTimetableService {
@@ -22,9 +22,20 @@ public class TeacherTimetableService {
 
     @Transactional(readOnly = true)
     public TimetableDtos.WeekResponse week(User teacher, LocalDate start) {
-        Instant from = start.atStartOfDay().toInstant(ZoneOffset.UTC);
-        Instant to = start.plusDays(7).atStartOfDay().toInstant(ZoneOffset.UTC);
-        var items = sessions.findForTeacherBetween(teacher.getId(), from, to).stream()
+        var dateRange = new TimetableDateRange(start, start.plusDays(6));
+        return new TimetableDtos.WeekResponse(sessionsForRange(teacher, dateRange));
+    }
+
+    @Transactional(readOnly = true)
+    public TimetableDtos.RangeResponse range(User teacher, LocalDate from, LocalDate to) {
+        var dateRange = new TimetableDateRange(from, to);
+        return new TimetableDtos.RangeResponse(from, to, sessionsForRange(teacher, dateRange));
+    }
+
+    private List<TimetableDtos.SessionItem> sessionsForRange(
+            User teacher, TimetableDateRange dateRange) {
+        return sessions.findForTeacherBetween(
+                teacher.getId(), dateRange.startInclusive(), dateRange.endExclusive()).stream()
                 .map(s -> new TimetableDtos.SessionItem(
                         s.getId(),
                         s.getCourse().getId(),
@@ -39,7 +50,6 @@ public class TeacherTimetableService {
                         s.isLastMinuteChange(),
                         s.getChangeNote()))
                 .toList();
-        return new TimetableDtos.WeekResponse(items);
     }
 
     private static String teacherName(

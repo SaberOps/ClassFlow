@@ -74,6 +74,13 @@ export class AdminTimetableService {
     });
   }
 
+  range(from: string, to: string, filiereId: number) {
+    return this.http.get<{ from: string; to: string; sessions: AdminTimetableSession[] }>(
+      `${this.baseUrl}/range`,
+      { params: new HttpParams().set('from', from).set('to', to).set('filiereId', filiereId) }
+    );
+  }
+
   create(payload: TimetableSessionPayload) {
     return this.http.post<AdminTimetableSession>(this.baseUrl, payload);
   }

@@ -8,6 +8,7 @@ import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.student.course.Course;
 import com.classflow.backendspringboot.student.course.CourseRepository;
 import com.classflow.backendspringboot.student.timetable.TimetableSession;
+import com.classflow.backendspringboot.student.timetable.TimetableDateRange;
 import com.classflow.backendspringboot.student.timetable.TimetableSessionRepository;
 import com.classflow.backendspringboot.user.Role;
 import com.classflow.backendspringboot.user.User;
@@ -24,6 +25,9 @@ import java.util.Set;
 
 @Service
 public class AdminTimetableService {
+
+    private static final Instant MIN_SESSION_INSTANT = Instant.parse("1970-01-01T00:00:01Z");
+    private static final Instant MAX_SESSION_INSTANT = Instant.parse("2038-01-19T03:14:07Z");
 
     private final TimetableSessionRepository sessions;
     private final AcademicClassRepository classes;
@@ -91,6 +95,16 @@ public class AdminTimetableService {
         return new AdminTimetableDtos.WeekResponse(items);
     }
 
+    @Transactional(readOnly = true)
+    public AdminTimetableDtos.RangeResponse range(LocalDate from, LocalDate to, Long filiereId) {
+        TimetableDateRange dateRange = new TimetableDateRange(from, to);
+        List<AdminTimetableDtos.SessionItem> items = sessions.findForFiliereBetween(
+                        filiereId, dateRange.startInclusive(), dateRange.endExclusive()).stream()
+                .map(this::toItem)
+                .toList();
+        return new AdminTimetableDtos.RangeResponse(from, to, items);
+    }
+
     @Transactional
     public AdminTimetableDtos.SessionItem create(AdminTimetableDtos.SessionRequest request) {
         TimetableSession session = new TimetableSession();
@@ -136,6 +150,13 @@ public class AdminTimetableService {
     private void apply(TimetableSession session, AdminTimetableDtos.SessionRequest request, Long excludeId) {
         if (!request.endsAt().isAfter(request.startsAt())) {
             throw new ConflictException("The session end time must be after its start time");
+        }
+        if (request.startsAt().isBefore(MIN_SESSION_INSTANT)
+                || request.startsAt().isAfter(MAX_SESSION_INSTANT)
+                || request.endsAt().isBefore(MIN_SESSION_INSTANT)
+                || request.endsAt().isAfter(MAX_SESSION_INSTANT)) {
+            throw new IllegalArgumentException(
+                    "Session dates must be between 1970-01-01 and 2038-01-19");
         }
 
         Course course = courses.findByIdAndActiveTrue(request.courseId())

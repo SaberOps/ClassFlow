@@ -1,7 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherResource } from '../../../core/services/teacher-api.service';
+import {
+  TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherCourseTask, TeacherResource
+} from '../../../core/services/teacher-api.service';
 import { validateUploadFile } from '../../../shared/validation/file-upload.validation';
 
 interface ClassSpace {
@@ -200,6 +202,75 @@ interface ClassSpace {
                 </article>
               }
             }
+
+            <section class="task-section" aria-label="Tâches du cours sélectionné">
+              <div class="list-head">
+                <div>
+                  <p class="eyebrow">SUIVI PÉDAGOGIQUE</p>
+                  <h2>Tâches du cours</h2>
+                  <p class="list-context">Les étudiants inscrits pourront suivre et cocher ces tâches.</p>
+                </div>
+                <button type="button" class="primary" [disabled]="!selectedCourse() || savingTask()"
+                  (click)="newTask()">＋ Ajouter une tâche</button>
+              </div>
+
+              @if (taskFormOpen()) {
+                <form class="editor task-editor" (ngSubmit)="saveTask()">
+                  <div class="editor-head">
+                    <div>
+                      <p class="eyebrow">{{ editingTaskId() ? 'MISE À JOUR' : 'NOUVELLE TÂCHE' }}</p>
+                      <h3>{{ editingTaskId() ? 'Modifier la tâche' : 'Créer une tâche' }}</h3>
+                    </div>
+                  </div>
+                  <label for="task-title">Titre
+                    <input id="task-title" name="taskTitle" [(ngModel)]="taskTitle" maxlength="200" required
+                      [disabled]="savingTask()" placeholder="Ex. Réviser le chapitre 2" />
+                  </label>
+                  <label for="task-description">Description
+                    <textarea id="task-description" name="taskDescription" [(ngModel)]="taskDescription"
+                      maxlength="20000" rows="3" [disabled]="savingTask()"
+                      placeholder="Ajoutez des consignes (facultatif)…"></textarea>
+                  </label>
+                  <label for="task-due-at">Date limite
+                    <input id="task-due-at" name="taskDueAt" type="datetime-local" [(ngModel)]="taskDueAt"
+                      required [disabled]="savingTask()" />
+                  </label>
+                  <div class="actions">
+                    <button class="primary" type="submit"
+                      [disabled]="savingTask() || !taskTitle.trim() || !taskDueAt">
+                      {{ savingTask() ? 'Enregistrement…' : (editingTaskId() ? 'Enregistrer' : 'Créer la tâche') }}
+                    </button>
+                    <button type="button" class="secondary" [disabled]="savingTask()" (click)="closeTaskForm()">Annuler</button>
+                  </div>
+                </form>
+              }
+
+              @if (loadingTasks()) {
+                <p class="loading" role="status"><span class="loader small" aria-hidden="true"></span>Chargement des tâches…</p>
+              } @else if (!tasks().length) {
+                <div class="empty compact">
+                  <span class="empty-mark" aria-hidden="true">✓</span>
+                  <h3>Aucune tâche pour le moment</h3>
+                  <p>Créez une tâche pour donner aux étudiants un objectif à suivre.</p>
+                </div>
+              } @else {
+                @for (task of tasks(); track task.id) {
+                  <article class="task-item">
+                    <div class="task-copy">
+                      <h3>{{ task.title }}</h3>
+                      @if (task.description) { <p>{{ task.description }}</p> }
+                      <small>À terminer avant le {{ task.dueAt | date:'d MMM y · HH:mm' }}</small>
+                    </div>
+                    <div class="resource-actions">
+                      <button type="button" [disabled]="savingTask() || deletingTaskId() === task.id"
+                        (click)="editTask(task)">Modifier</button>
+                      <button type="button" class="delete" [disabled]="savingTask() || deletingTaskId() === task.id"
+                        (click)="deleteTask(task)">{{ deletingTaskId() === task.id ? 'Suppression…' : 'Supprimer' }}</button>
+                    </div>
+                  </article>
+                }
+              }
+            </section>
           </section>
         </section>
       }
@@ -273,10 +344,12 @@ export class TeacherCoursesComponent implements OnInit {
   readonly visibleCourses = computed(() =>
     this.classSpaces().find(space => space.name === this.selectedClassName())?.courses ?? []);
   readonly resources = signal<TeacherResource[]>([]);
+  readonly tasks = signal<TeacherCourseTask[]>([]);
   readonly selectedClassName = signal('');
   readonly selectedCourseId = signal<number | null>(null);
   readonly loadingCourses = signal(true);
   readonly loadingResources = signal(false);
+  readonly loadingTasks = signal(false);
   readonly loadingRoster = signal(false);
   readonly rosterOpen = signal(false);
   readonly roster = signal<TeacherCourseStudent[]>([]);
@@ -284,10 +357,14 @@ export class TeacherCoursesComponent implements OnInit {
   readonly savingCourse = signal(false);
   readonly formOpen = signal(false);
   readonly saving = signal(false);
+  readonly savingTask = signal(false);
+  readonly deletingTaskId = signal<number | null>(null);
   readonly editingId = signal<number | null>(null);
+  readonly editingTaskId = signal<number | null>(null);
   readonly editingFileUrl = signal('');
   readonly error = signal('');
   readonly notice = signal('');
+  readonly taskFormOpen = signal(false);
   formClassName = '';
   formCourseId: number | null = null;
   title = '';
@@ -298,6 +375,9 @@ export class TeacherCoursesComponent implements OnInit {
   selectedFile: File | null = null;
   courseTitle = '';
   courseDescription = '';
+  taskTitle = '';
+  taskDescription = '';
+  taskDueAt = '';
 
   ngOnInit() {
     this.api.courses().subscribe({
@@ -342,11 +422,14 @@ export class TeacherCoursesComponent implements OnInit {
     if (!Number.isFinite(courseId) || !this.visibleCourses().some(course => course.id === courseId)) return;
     this.selectedCourseId.set(courseId);
     this.resources.set([]);
+    this.tasks.set([]);
     this.roster.set([]);
     this.rosterOpen.set(false);
     this.error.set('');
     this.closeForm();
+    this.closeTaskForm();
     this.loadResources(courseId);
+    this.loadTasks(courseId);
   }
 
   createCourse() {
@@ -407,6 +490,112 @@ export class TeacherCoursesComponent implements OnInit {
       complete: () => {
         if (this.selectedCourseId() === id) this.loadingResources.set(false);
       }
+    });
+  }
+
+  loadTasks(courseId: number) {
+    this.loadingTasks.set(true);
+    this.api.courseTasks(courseId).subscribe({
+      next: values => {
+        if (this.selectedCourseId() === courseId) this.tasks.set(values);
+      },
+      error: () => {
+        if (this.selectedCourseId() === courseId) this.error.set('Impossible de charger les tâches de ce cours.');
+        if (this.selectedCourseId() === courseId) this.loadingTasks.set(false);
+      },
+      complete: () => {
+        if (this.selectedCourseId() === courseId) this.loadingTasks.set(false);
+      }
+    });
+  }
+
+  newTask() {
+    this.resetTaskForm();
+    this.taskFormOpen.set(true);
+    this.error.set('');
+    this.notice.set('');
+  }
+
+  editTask(task: TeacherCourseTask) {
+    this.editingTaskId.set(task.id);
+    this.taskTitle = task.title;
+    this.taskDescription = task.description ?? '';
+    this.taskDueAt = this.toLocalDateTime(task.dueAt);
+    this.taskFormOpen.set(true);
+    this.error.set('');
+    this.notice.set('');
+  }
+
+  closeTaskForm() {
+    this.taskFormOpen.set(false);
+    this.resetTaskForm();
+  }
+
+  private resetTaskForm() {
+    this.editingTaskId.set(null);
+    this.taskTitle = '';
+    this.taskDescription = '';
+    this.taskDueAt = '';
+  }
+
+  private toLocalDateTime(value: string) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return '';
+    const pad = (part: number) => String(part).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  saveTask() {
+    const courseId = this.selectedCourseId();
+    const title = this.taskTitle.trim();
+    const dueAt = new Date(this.taskDueAt);
+    if (!courseId || !title || !this.taskDueAt || Number.isNaN(dueAt.getTime()) || this.savingTask()) {
+      this.error.set('Saisissez un titre et une date limite valides.');
+      return;
+    }
+
+    const taskId = this.editingTaskId();
+    const body = {
+      title,
+      description: this.taskDescription.trim() || undefined,
+      dueAt: dueAt.toISOString()
+    };
+    this.savingTask.set(true);
+    this.error.set('');
+    const request = taskId
+      ? this.api.updateCourseTask(courseId, taskId, body)
+      : this.api.createCourseTask(courseId, body);
+    request.subscribe({
+      next: task => {
+        this.tasks.update(values => taskId
+          ? values.map(value => value.id === task.id ? task : value)
+          : [...values, task]);
+        this.notice.set(taskId ? 'Tâche mise à jour.' : 'Tâche créée pour ce cours.');
+        this.closeTaskForm();
+      },
+      error: () => {
+        this.error.set('Impossible d’enregistrer la tâche. Vérifiez les informations et réessayez.');
+        this.savingTask.set(false);
+      },
+      complete: () => this.savingTask.set(false)
+    });
+  }
+
+  deleteTask(task: TeacherCourseTask) {
+    const courseId = this.selectedCourseId();
+    if (!courseId || this.deletingTaskId() !== null || !window.confirm(`Supprimer la tâche « ${task.title} » ?`)) return;
+    this.deletingTaskId.set(task.id);
+    this.error.set('');
+    this.api.deleteCourseTask(courseId, task.id).subscribe({
+      next: () => {
+        this.tasks.update(values => values.filter(value => value.id !== task.id));
+        this.notice.set('Tâche supprimée.');
+      },
+      error: () => {
+        this.error.set('Impossible de supprimer cette tâche. Réessayez.');
+        this.deletingTaskId.set(null);
+      },
+      complete: () => this.deletingTaskId.set(null)
     });
   }
 

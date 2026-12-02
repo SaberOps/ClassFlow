@@ -59,4 +59,27 @@ class StudentTimetableServiceTest {
                 Instant.parse("2026-11-23T00:00:00Z"));
         verifyNoMoreInteractions(sessions);
     }
+
+    @Test
+    void rangeUsesOneInclusiveDateWindowForTheStudent() {
+        User student = new User();
+        student.setId(5L);
+        LocalDate from = LocalDate.of(2026, 12, 1);
+        LocalDate to = LocalDate.of(2026, 12, 31);
+
+        when(sessions.findForStudentClassBetween(5L,
+                Instant.parse("2026-12-01T00:00:00Z"),
+                Instant.parse("2027-01-01T00:00:00Z"))).thenReturn(List.of());
+
+        TimetableDtos.RangeResponse response =
+                new StudentTimetableService(sessions).range(student, from, to);
+
+        assertEquals(from, response.from());
+        assertEquals(to, response.to());
+        assertEquals(List.of(), response.sessions());
+        verify(sessions).findForStudentClassBetween(5L,
+                Instant.parse("2026-12-01T00:00:00Z"),
+                Instant.parse("2027-01-01T00:00:00Z"));
+        verifyNoMoreInteractions(sessions);
+    }
 }

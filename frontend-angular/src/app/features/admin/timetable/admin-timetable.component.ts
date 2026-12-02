@@ -2,16 +2,16 @@ import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { forkJoin, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import {
   TimetableDay,
   TimetableView,
+  calendarDates,
   localDateKey,
   parseLocalDate,
   shiftTimetableDate,
   startOfTimetableWeek,
-  timetableDays,
-  weeksToLoad
+  timetableDays
 } from '../../../shared/timetable/timetable-calendar';
 
 import {
@@ -22,6 +22,9 @@ import {
 } from './admin-timetable.service';
 
 type DayGroup = TimetableDay<AdminTimetableSession>;
+
+const MIN_SESSION_INSTANT = Date.parse('1970-01-01T00:00:01Z');
+const MAX_SESSION_INSTANT = Date.parse('2038-01-19T03:14:07Z');
 
 interface SessionDraft {
   courseId: number | null;
@@ -418,16 +421,15 @@ export class AdminTimetableComponent implements OnInit, OnDestroy {
     }
     this.weekLoading.set(true);
     this.weekError.set('');
-    const requests = weeksToLoad(this.anchorDate(), this.viewMode()).map(week =>
-      this.api.week(localDateKey(week), this.filiereId!)
-    );
-    this.activeRequest = forkJoin(requests).subscribe({
-      next: responses => {
-        const sessions = new Map<number, AdminTimetableSession>();
-        for (const response of responses) for (const session of response.sessions) sessions.set(session.id, session);
-        this.sessions.set([...sessions.values()].sort(
+    const dates = calendarDates(this.anchorDate(), this.viewMode());
+    const from = localDateKey(dates[0]);
+    const to = localDateKey(dates[dates.length - 1]);
+    this.activeRequest = this.api.range(from, to, this.filiereId).subscribe({
+      next: response => {
+        this.sessions.set(response.sessions.sort(
           (a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime()
         ));
+        this.weekLoading.set(false);
       },
       error: error => {
         this.weekError.set(this.errorMessage(error, 'Impossible de charger l’emploi du temps.'));
@@ -556,6 +558,11 @@ export class AdminTimetableComponent implements OnInit, OnDestroy {
     const endsAt = new Date(this.draft.endsAt);
     if (!Number.isFinite(startsAt.getTime()) || !Number.isFinite(endsAt.getTime()) || endsAt <= startsAt) {
       this.formError.set('L’heure de fin doit être postérieure à l’heure de début.');
+      return;
+    }
+    if (startsAt.getTime() < MIN_SESSION_INSTANT || startsAt.getTime() > MAX_SESSION_INSTANT
+      || endsAt.getTime() < MIN_SESSION_INSTANT || endsAt.getTime() > MAX_SESSION_INSTANT) {
+      this.formError.set('Les dates de séance doivent être comprises entre 1970 et 2038.');
       return;
     }
     const payload: TimetableSessionPayload = {

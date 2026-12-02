@@ -23,7 +23,10 @@ public class ScheduleChangeNotificationService {
             Long previousTeacherId, boolean cancelled, boolean newlyCreated) {
         Map<Long, String> recipients = new LinkedHashMap<>();
         addTeacher(recipients, previousTeacherId);
-        addTeacher(recipients, session.getTeacher().getId());
+        Long currentTeacherId = session.getTeacher() == null
+                ? session.getCourse().getTeacher().getId()
+                : session.getTeacher().getId();
+        addTeacher(recipients, currentTeacherId);
         addStudents(recipients, previousCourseId, previousClassId);
         addStudents(recipients, session.getCourse().getId(),
                 session.getAcademicClass() == null ? null : session.getAcademicClass().getId());
