@@ -36,7 +36,14 @@ public final class AdminTimetableDtos {
             @NotNull @Positive Long teacherId,
             @NotNull Instant startsAt,
             @NotNull Instant endsAt,
-            @Size(max = 80) String room) {}
+            @Size(max = 80) String room,
+            @Size(max = 500) String changeNote) {
+        public SessionRequest(
+                Long courseId, Long classId, Long teacherId,
+                Instant startsAt, Instant endsAt, String room) {
+            this(courseId, classId, teacherId, startsAt, endsAt, room, null);
+        }
+    }
 
     public record SessionItem(
             Long id,

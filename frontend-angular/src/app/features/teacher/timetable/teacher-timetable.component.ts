@@ -1,75 +1,196 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { forkJoin, Subscription } from 'rxjs';
 import { TeacherApiService, TeacherSession } from '../../../core/services/teacher-api.service';
+import {
+  TimetableView,
+  localDateKey,
+  shiftTimetableDate,
+  startOfTimetableWeek,
+  timetableDays,
+  weeksToLoad
+} from '../../../shared/timetable/timetable-calendar';
 
 @Component({
   selector: 'app-teacher-timetable',
   standalone: true,
   imports: [DatePipe, RouterLink],
   template: `
-    <div class="page">
-      <header class="page-head"><div><p class="eyebrow">ORGANISATION DE LA SEMAINE</p><h1>Emploi du temps</h1><p>Toutes vos séances, pour l’ensemble de vos classes.</p></div></header>
-      <section class="week-panel">
-        <div class="week-toolbar"><button type="button" aria-label="Semaine précédente" (click)="moveWeek(-7)">←</button><div><strong>{{ weekStart() | date:'d MMM' }} — {{ weekEnd() | date:'d MMM y' }}</strong><small>Vue hebdomadaire · fuseau horaire local</small></div><button type="button" aria-label="Semaine suivante" (click)="moveWeek(7)">→</button><button type="button" class="today" (click)="goToday()">Aujourd’hui</button></div>
+    <main class="timetable-page">
+      <header class="page-heading">
+        <div><p class="eyebrow">ORGANISATION</p><h1>Emploi du temps</h1>
+          <p>Toutes vos séances, pour l’ensemble de vos classes.</p></div>
+      </header>
+
+      <section class="calendar-panel" aria-label="Calendrier des séances enseignées">
+        <div class="calendar-toolbar">
+          <div class="view-switch" role="group" aria-label="Choisir la vue de l’emploi du temps">
+            <button type="button" [attr.aria-pressed]="view() === 'day'" (click)="setView('day')">Jour</button>
+            <button type="button" [attr.aria-pressed]="view() === 'week'" (click)="setView('week')">Semaine</button>
+            <button type="button" [attr.aria-pressed]="view() === 'month'" (click)="setView('month')">Mois</button>
+          </div>
+          <div class="period-controls" aria-label="Navigation dans le calendrier">
+            <button class="icon-button" type="button" aria-label="Période précédente" (click)="shift(-1)">‹</button>
+            <h2>{{ periodLabel() }}</h2>
+            <button class="icon-button" type="button" aria-label="Période suivante" (click)="shift(1)">›</button>
+            <button class="today-button" type="button" (click)="goToday()">Aujourd’hui</button>
+          </div>
+        </div>
+
         @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
         @if (loading()) { <p class="loading" role="status">Chargement de votre emploi du temps…</p> }
-        @else if (!sessions().length) { <div class="empty"><span aria-hidden="true">▦</span><h2>Aucune séance cette semaine</h2><p>Les séances planifiées pour vos cours s’afficheront ici.</p></div> }
-        @else {
-          <div class="session-list">
-            @for (session of sessions(); track session.id) {
-              <article class="session" [class.cancelled]="session.cancelled">
-                <time class="date"><b>{{ session.startsAt | date:'EEE' }}</b><strong>{{ session.startsAt | date:'d' }}</strong><small>{{ session.startsAt | date:'MMM' }}</small></time>
-                <div class="time"><strong>{{ session.startsAt | date:'HH:mm' }} — {{ session.endsAt | date:'HH:mm' }}</strong><small>{{ session.room || 'Salle à confirmer' }}</small></div>
-                <div class="session-info"><h2>{{ session.courseTitle }}</h2><p class="class-name">{{ session.className || 'Classe non précisée' }}</p><small>{{ session.cancelled ? 'Séance annulée' : (session.lastMinuteChange ? 'Changement récent' : 'Séance planifiée') }}</small>@if (session.changeNote) { <p>{{ session.changeNote }}</p> }</div>
-                <a [routerLink]="['/teacher/attendance']" [queryParams]="{session: session.id, start: weekStartIso()}">Présences <span aria-hidden="true">↗</span></a>
-              </article>
+        @else if (view() === 'month') {
+          <div class="month-calendar">
+            <div class="weekday-headings" aria-hidden="true">
+              @for (weekday of weekdays; track weekday) { <span>{{ weekday }}</span> }
+            </div>
+            <div class="month-grid" role="group" aria-label="Emploi du temps du mois">
+              @for (day of days(); track dayKey(day.date)) {
+                <section class="month-day" [class.outside-month]="!day.inCurrentMonth"
+                  [class.today]="isToday(day.date)" [attr.aria-current]="isToday(day.date) ? 'date' : null">
+                  <button type="button" class="month-date" [class.today-date]="isToday(day.date)"
+                    [attr.aria-label]="formatDay(day.date) + (isToday(day.date) ? ', aujourd’hui' : '')"
+                    (click)="openDay(day.date)">
+                    <span>{{ day.date | date:'d' }}</span>
+                    @if (isToday(day.date)) { <small>Aujourd’hui</small> }
+                  </button>
+                  <div class="month-events">
+                    @for (session of day.visibleSessions; track session.id) {
+                      <div class="month-event" [class.cancelled]="session.cancelled"
+                        [title]="formatTime(session.startsAt) + ' · ' + session.courseTitle + ' · ' + (session.className || 'Classe')">
+                        <time>{{ session.startsAt | date:'HH:mm' }}</time><span>{{ session.courseTitle }}</span>
+                      </div>
+                    }
+                    @if (day.additionalCount > 0) {
+                      <button type="button" class="more-events" (click)="openDay(day.date)">
+                        +{{ day.additionalCount }} autre{{ day.additionalCount > 1 ? 's' : '' }}
+                      </button>
+                    }
+                  </div>
+                </section>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="agenda-list">
+            @for (day of days(); track dayKey(day.date)) {
+              <section class="agenda-day" [class.today]="isToday(day.date)"
+                [attr.aria-current]="isToday(day.date) ? 'date' : null">
+                <header class="day-heading">
+                  <div class="day-date"><span>{{ weekdayName(day.date) }}</span><strong>{{ day.date | date:'d' }}</strong>
+                    <small>{{ monthName(day.date) }}</small></div>
+                  @if (isToday(day.date)) { <span class="today-label">Aujourd’hui</span> }
+                </header>
+                <div class="day-sessions">
+                  @for (session of day.sessions; track session.id) {
+                    <article class="session-card" [class.cancelled]="session.cancelled">
+                      <div class="session-time"><strong>{{ session.startsAt | date:'HH:mm' }}</strong>
+                        <span>{{ session.endsAt | date:'HH:mm' }}</span></div>
+                      <div class="session-info">
+                        <h3>{{ session.courseTitle }}</h3>
+                        <p>{{ session.className || 'Classe non précisée' }} · {{ session.room || 'Salle à confirmer' }}</p>
+                        <small>{{ session.cancelled ? 'Séance annulée' : (session.lastMinuteChange ? 'Changement récent' : 'Séance planifiée') }}</small>
+                        @if (session.changeNote) { <p class="change-note">{{ session.changeNote }}</p> }
+                      </div>
+                      <a [routerLink]="['/teacher/attendance']"
+                        [queryParams]="{session: session.id, start: weekStartIso(session.startsAt)}">Présences <span aria-hidden="true">↗</span></a>
+                    </article>
+                  } @empty {
+                    <p class="empty-day">Aucun cours prévu.</p>
+                  }
+                </div>
+              </section>
             }
           </div>
         }
       </section>
-    </div>
+    </main>
   `,
   styles: [`
-    :host{display:block;max-width:1120px;margin:auto;color:#292a4d}*{box-sizing:border-box}.page{display:grid;gap:18px}.eyebrow{margin:0 0 7px;color:#7771b4;font-size:.67rem;font-weight:850;letter-spacing:.13em}h1{margin:0;font-size:2rem;letter-spacing:-.05em}.page-head p:last-child{margin:7px 0 0;color:#77758d;font-size:.88rem}.week-panel{overflow:hidden;border:1px solid #e8e7f2;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgb(48 43 112 / 3%)}.week-toolbar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #efedf5;background:#fbfaff}.week-toolbar>button{display:grid;width:35px;height:35px;place-items:center;border:1px solid #e5e3ef;border-radius:9px;color:#56518f;background:#fff;font-size:1.1rem;cursor:pointer}.week-toolbar>div{display:grid;gap:3px;min-width:0}.week-toolbar strong{font-size:.87rem}.week-toolbar small{color:#89869a;font-size:.69rem}.week-toolbar .today{width:auto;margin-left:auto;padding:0 11px;font-size:.7rem;font-weight:750}.session-list{padding:0 18px}.session{display:grid;grid-template-columns:58px 145px minmax(0,1fr) auto;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #efedf5}.session:last-child{border-bottom:0}.date{display:grid;justify-items:center;gap:1px;padding:6px;border-radius:10px;color:#6b65aa;background:#f2f1fc}.date b{text-transform:uppercase;font-size:.62rem;letter-spacing:.06em}.date strong{font-size:1.1rem}.date small{color:#8681b9;font-size:.64rem}.time strong,.time small{display:block}.time strong{font-size:.78rem}.time small{margin-top:5px;color:#8b899d;font-size:.7rem}.session-info h2{margin:0;font-size:.89rem}.session-info small{display:block;margin-top:4px;color:#7771b4;font-size:.68rem;font-weight:750}.session-info p{margin:5px 0 0;color:#8a6b3b;font-size:.7rem}.session-info p.class-name{margin:4px 0 0;color:#69667d;font-size:.68rem}.session>a{padding:8px 10px;border-radius:8px;color:#58528f;background:#f3f2fb;font-size:.7rem;font-weight:750;text-decoration:none;white-space:nowrap}.session>a:hover{background:#e8e6f8}.session.cancelled{opacity:.6}.empty{padding:55px 20px;color:#77758d;text-align:center}.empty span{color:#8981d0;font-size:2rem}.empty h2{margin:9px 0;color:#454361;font-size:1rem}.empty p{margin:0;font-size:.81rem}.loading{margin:0;padding:16px;color:#77758d;font-size:.8rem}.alert{margin:12px;padding:11px;border-radius:10px;color:#9b3836;background:#fff0ef;font-size:.82rem}@media(max-width:700px){.session-list{padding:0 13px}.session{grid-template-columns:48px minmax(100px,.7fr) minmax(0,1fr);gap:10px}.session>a{grid-column:2/-1;justify-self:start;margin-top:-3px}.time strong{font-size:.72rem}}@media(max-width:430px){.session{grid-template-columns:43px minmax(0,1fr);gap:8px}.date{grid-row:span 2}.time{grid-column:2}.session-info{grid-column:2}.session>a{grid-column:2}.week-toolbar{gap:7px;padding:12px}.week-toolbar .today{padding:0 7px;font-size:.64rem}.week-toolbar strong{font-size:.75rem}}
+    :host{display:block;color:#292a4d}*{box-sizing:border-box}.timetable-page{display:grid;gap:18px;max-width:1120px;margin:0 auto}.page-heading h1{margin:0;font-size:2rem;letter-spacing:-.05em}.page-heading p:last-child{margin:7px 0 0;color:#77758d;font-size:.88rem}.eyebrow{margin:0 0 7px;color:#7771b4;font-size:.67rem;font-weight:850;letter-spacing:.13em}.calendar-panel{overflow:hidden;border:1px solid #e8e7f2;border-radius:17px;background:#fff;box-shadow:0 5px 18px rgb(48 43 112 / 3%)}.calendar-toolbar{display:grid;gap:14px;padding:16px 18px;border-bottom:1px solid #efedf5;background:#fbfaff}.view-switch{display:inline-flex;width:max-content;padding:3px;border:1px solid #e6e4f0;border-radius:10px;background:#f1f0f8}.view-switch button{min-width:78px;min-height:40px;padding:0 13px;border:0;border-radius:7px;background:transparent;color:#66627d;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}.view-switch button[aria-pressed="true"]{background:#fff;color:#4e488e;box-shadow:0 1px 4px rgb(42 38 91 / 12%)}button:focus-visible,a:focus-visible{outline:3px solid #a9a3df;outline-offset:2px}.period-controls{display:flex;align-items:center;gap:9px;min-width:0}.period-controls h2{flex:1;margin:0;text-align:center;color:#393953;font-size:.96rem;font-weight:800}.icon-button,.today-button{min-width:42px;min-height:42px;border:1px solid #e5e3ef;border-radius:9px;background:#fff;color:#56518f;font:inherit;cursor:pointer}.icon-button{font-size:1.45rem;line-height:1}.today-button{padding:0 12px;font-size:.76rem;font-weight:750}.icon-button:hover,.today-button:hover{background:#f4f3fc}.loading,.alert{margin:0;padding:14px 18px;font-size:.82rem}.loading{color:#77758d}.alert{color:#9b3836;background:#fff0ef}.agenda-list{padding:0 18px}.agenda-day{display:grid;grid-template-columns:130px minmax(0,1fr);gap:15px;padding:16px 0;border-bottom:1px solid #efedf5}.agenda-day:last-child{border-bottom:0}.day-heading{display:flex;justify-content:space-between;gap:8px}.day-date{display:grid;justify-items:start;gap:1px;min-width:72px;padding:8px 10px;border-radius:11px;color:#66609f}.day-date span,.day-date small{text-transform:capitalize;font-size:.68rem}.day-date span{font-weight:750}.day-date strong{font-size:1.4rem;line-height:1.2}.day-date small{color:#8581aa}.agenda-day.today .day-date{background:#efedfc;color:#4f488e;box-shadow:inset 0 0 0 1px #dedbf6}.today-label{align-self:center;padding:5px 7px;border-radius:99px;background:#e9e6fc;color:#514a95;font-size:.66rem;font-weight:800;white-space:nowrap}.day-sessions{display:grid;gap:8px}.session-card{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:13px;min-width:0;padding:12px 14px;border:1px solid #eeedf4;border-radius:11px;background:#fff}.session-card.cancelled{opacity:.64}.session-time{display:grid;gap:3px;color:#4f498f;font-size:.8rem;font-weight:800}.session-time span{color:#858298;font-size:.72rem;font-weight:500}.session-info{min-width:0}.session-info h3{overflow:hidden;margin:0;color:#353450;font-size:.86rem;text-overflow:ellipsis;white-space:nowrap}.session-info p{margin:4px 0;color:#77758d;font-size:.73rem}.session-info small{color:#7771b4;font-size:.68rem;font-weight:750}.session-info p.change-note{color:#8a6b3b}.session-card>a{padding:8px 10px;border-radius:8px;background:#f3f2fb;color:#58528f;font-size:.72rem;font-weight:750;text-decoration:none;white-space:nowrap}.session-card>a:hover{background:#e8e6f8}.empty-day{margin:0;padding:12px 0;color:#9996a8;font-size:.78rem}.month-calendar{padding:12px}.weekday-headings,.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekday-headings{margin-bottom:5px}.weekday-headings span{padding:7px 4px;text-align:center;text-transform:capitalize;color:#77758d;font-size:.68rem;font-weight:800}.month-day{min-width:0;min-height:94px;padding:5px;border:1px solid #eeedf4;border-right:0;border-bottom:0;background:#fff}.month-day:nth-child(7n){border-right:1px solid #eeedf4}.month-day:nth-last-child(-n+7){border-bottom:1px solid #eeedf4}.month-day.outside-month{background:#faf9fc}.month-day.today{background:#f7f6ff;box-shadow:inset 0 0 0 1px #c9c4ef}.month-date{display:flex;align-items:center;gap:5px;width:100%;min-height:44px;padding:2px 5px;border:0;border-radius:7px;background:transparent;color:#4e4a64;font:inherit;font-size:.74rem;font-weight:750;cursor:pointer}.outside-month .month-date{color:#a09daf}.month-date.today-date{background:#5a539e;color:#fff}.month-date small{font-size:.58rem}.month-events{display:grid;gap:3px;margin-top:3px}.month-event{display:flex;gap:4px;min-width:0;padding:3px 4px;border-radius:5px;background:#efedfc;color:#4e488e;font-size:.62rem}.month-event.cancelled{background:#f3f1f1;color:#7f7985;text-decoration:line-through}.month-event time{flex:none;font-weight:800}.month-event span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.more-events{justify-self:start;padding:2px 4px;border:0;background:transparent;color:#5d569b;font:inherit;font-size:.62rem;font-weight:800;cursor:pointer}@media(min-width:760px){.calendar-toolbar{grid-template-columns:1fr auto;align-items:center}.period-controls{min-width:390px}}@media(max-width:760px){.agenda-day{grid-template-columns:1fr;gap:8px;padding:12px 0}.day-heading{align-items:center}.day-date{grid-template-columns:auto auto auto;align-items:baseline;gap:6px;padding:4px 7px}.day-date strong{font-size:1rem}.session-card{grid-template-columns:58px minmax(0,1fr);gap:9px;padding:10px}.session-card>a{grid-column:2;justify-self:start}.month-calendar{padding:6px}.weekday-headings span{font-size:.61rem}.month-day{min-height:76px;padding:3px}.month-date{min-height:44px;width:100%;padding:2px 4px;font-size:.69rem}.month-date small{display:none}.month-event{display:block;padding:2px 3px;font-size:.56rem}.month-event time{display:none}.more-events{font-size:.56rem}}@media(max-width:600px){.timetable-page{gap:14px}.page-heading h1{font-size:1.75rem}.calendar-toolbar{padding:12px;gap:10px}.view-switch{width:100%}.view-switch button{flex:1;min-width:0}.period-controls{gap:5px}.period-controls h2{font-size:.8rem}.icon-button,.today-button{min-width:40px;min-height:40px}.today-button{padding:0 8px;font-size:.68rem}.agenda-list{padding:0 12px}}
   `]
 })
-export class TeacherTimetableComponent implements OnInit {
+export class TeacherTimetableComponent implements OnInit, OnDestroy {
   private readonly api = inject(TeacherApiService);
+  private activeRequest?: Subscription;
   readonly sessions = signal<TeacherSession[]>([]);
   readonly loading = signal(true);
   readonly error = signal('');
-  private start = new Date();
-  readonly weekStart = signal(new Date());
-  readonly weekEnd = signal(new Date());
-
-  ngOnInit() { this.goToday(); }
-  moveWeek(days: number) {
-    const next = new Date(this.start);
-    next.setDate(next.getDate() + days);
-    this.loadWeek(next);
-  }
-  goToday() {
-    const today = new Date();
-    today.setDate(today.getDate() - ((today.getDay() + 6) % 7));
-    this.loadWeek(today);
-  }
-  private loadWeek(start: Date) {
-    this.start = new Date(start);
+  readonly view = signal<TimetableView>('week');
+  readonly anchorDate = signal(TeacherTimetableComponent.today());
+  readonly weekdays = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'];
+  readonly days = computed(() => timetableDays(this.anchorDate(), this.view(), this.sessions()));
+  readonly periodLabel = computed(() => {
+    const anchor = this.anchorDate();
+    if (this.view() === 'day') return this.formatDate(anchor, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (this.view() === 'month') return this.formatDate(anchor, { month: 'long', year: 'numeric' });
+    const start = startOfTimetableWeek(anchor);
     const end = new Date(start);
-    end.setDate(start.getDate() + 6);
-    this.weekStart.set(start);
-    this.weekEnd.set(end);
-    const date = `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,'0')}-${String(start.getDate()).padStart(2,'0')}`;
-    this.loading.set(true); this.error.set('');
-    this.api.timetableWeek(date).subscribe({
-      next: value => this.sessions.set(value.sessions.sort((a,b) => a.startsAt.localeCompare(b.startsAt))),
-      error: () => { this.error.set('Impossible de charger votre emploi du temps.'); this.loading.set(false); },
-      complete: () => this.loading.set(false)
+    end.setDate(end.getDate() + 6);
+    return `${this.formatDate(start, { day: 'numeric', month: 'short' })} – ${this.formatDate(end, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+  });
+
+  ngOnInit(): void { this.load(); }
+  ngOnDestroy(): void { this.activeRequest?.unsubscribe(); }
+
+  setView(view: TimetableView): void {
+    if (this.view() === view) return;
+    this.view.set(view);
+    this.load();
+  }
+
+  shift(direction: -1 | 1): void {
+    this.anchorDate.set(shiftTimetableDate(this.anchorDate(), this.view(), direction));
+    this.load();
+  }
+
+  goToday(): void {
+    this.anchorDate.set(TeacherTimetableComponent.today());
+    this.load();
+  }
+
+  openDay(date: Date): void {
+    this.anchorDate.set(date);
+    this.view.set('day');
+    this.load();
+  }
+
+  dayKey(date: Date): string { return localDateKey(date); }
+  isToday(date: Date): boolean { return this.dayKey(date) === localDateKey(new Date()); }
+  formatDay(date: Date): string { return this.formatDate(date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+  weekdayName(date: Date): string { return this.formatDate(date, { weekday: 'long' }); }
+  monthName(date: Date): string { return this.formatDate(date, { month: 'long' }); }
+  weekStartIso(value: string): string { return localDateKey(startOfTimetableWeek(new Date(value))); }
+  formatTime(value: string): string {
+    return this.formatDate(new Date(value), { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  }
+
+  private load(): void {
+    this.activeRequest?.unsubscribe();
+    this.loading.set(true);
+    this.error.set('');
+    const weeks = weeksToLoad(this.anchorDate(), this.view());
+    this.activeRequest = forkJoin(weeks.map(week => this.api.timetableWeek(localDateKey(week)))).subscribe({
+      next: responses => {
+        const sessions = new Map<number, TeacherSession>();
+        for (const response of responses) for (const session of response.sessions) sessions.set(session.id, session);
+        this.sessions.set([...sessions.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt)));
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set('Impossible de charger votre emploi du temps. Réessayez dans quelques instants.');
+        this.loading.set(false);
+      }
     });
   }
-  weekStartIso() {
-    const date = this.weekStart();
-    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+
+  private formatDate(date: Date, options: Intl.DateTimeFormatOptions): string {
+    return new Intl.DateTimeFormat('fr-FR', options).format(date);
+  }
+
+  private static today(): Date {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
   }
 }

@@ -35,11 +35,12 @@ class AdminTimetableServiceTest {
     @Mock FiliereRepository filieres;
     @Mock CourseRepository courses;
     @Mock AdminUserRepository users;
+    @Mock ScheduleChangeNotificationService notifications;
     private AdminTimetableService service;
 
     @BeforeEach
     void setUp() {
-        service = new AdminTimetableService(sessions, classes, filieres, courses, users);
+        service = new AdminTimetableService(sessions, classes, filieres, courses, users, notifications);
     }
 
     @Test

@@ -111,11 +111,17 @@ public class StudentExtendedService {
         jdbc.query("""
             SELECT a.id,a.title,a.body,a.category,a.published_at,a.course_id,c.title AS course_title
             FROM announcements a LEFT JOIN courses c ON c.id=a.course_id
-            WHERE a.course_id IS NULL OR EXISTS
-              (SELECT 1 FROM enrollments e WHERE e.course_id=a.course_id AND e.student_id=?)
+            LEFT JOIN students s ON s.user_id=?
+            LEFT JOIN classes academic_class ON academic_class.id=s.class_id
+            WHERE (a.course_id IS NOT NULL AND EXISTS
+              (SELECT 1 FROM enrollments e WHERE e.course_id=a.course_id AND e.student_id=?))
+              OR (a.course_id IS NULL AND (a.target_type='ALL'
+              OR (a.target_type='CLASS' AND a.target_id=s.class_id)
+              OR (a.target_type='DEPARTMENT' AND a.target_id=academic_class.filiere_id)))
             """,(rs)->{ items.add(new FeedItemDto("ANNOUNCEMENT",rs.getLong("id"),rs.getString("title"),
                 rs.getString("body"),rs.getString("course_title"),rs.getTimestamp("published_at").toInstant(),
-                rs.getObject("course_id")==null?"/student/dashboard":"/student/courses/"+rs.getLong("course_id"))); },student.getId());
+                rs.getObject("course_id")==null?"/student/dashboard":"/student/courses/"+rs.getLong("course_id"))); },
+            student.getId(), student.getId());
         jdbc.query("""
             SELECT t.id,COALESCE(t.title,c.title) AS title,t.room,t.starts_at,c.title AS course_title
             FROM timetable_sessions t JOIN courses c ON c.id=t.course_id

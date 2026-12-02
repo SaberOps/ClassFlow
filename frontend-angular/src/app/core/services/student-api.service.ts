@@ -17,6 +17,10 @@ export class StudentApiService {
     return this.http.get<CourseSummary[]>(`${this.base}/courses`, { params });
   }
   course(id: number) { return this.http.get<CourseDetail>(`${this.base}/courses/${id}`); }
+  setCourseTaskCompletion(courseId: number, taskId: number, completed: boolean) {
+    return this.http.put<{ taskId: number; completed: boolean }>(
+      `${this.base}/courses/${courseId}/tasks/${taskId}/completion`, { completed });
+  }
   assignments(courseId?: number, status?: string) {
     let params = new HttpParams();
     if (courseId != null) params = params.set('courseId', String(courseId));

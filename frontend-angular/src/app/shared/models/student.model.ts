@@ -9,6 +9,7 @@ export interface CourseDetail {
   teacher: { id: number; firstName: string; lastName: string; email: string };
   resources: { id: number; title: string; fileName: string; fileUrl: string }[];
   assignments: { id: number; title: string; dueAt: string }[];
+  tasks: { id: number; title: string; description?: string; dueAt: string; completed: boolean }[];
 }
 export interface AssignmentListItem {
   id: number; title: string; courseTitle: string; courseId: number;

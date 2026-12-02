@@ -1,0 +1,1536 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1794940394.6622014,
+    "seen": 1795966231.8195016,
+    "ast_hash": "691675bfa3646164047df4476ff99a7a",
+    "semantic_hash": "691675bfa3646164047df4476ff99a7a"
+  },
+  ".postman/resources.yaml": {
+    "mtime": 1794682535.0147052,
+    "seen": 1795966231.8208108,
+    "ast_hash": "db6cfc6d175bdfb6b8818cb778f5b2af",
+    "semantic_hash": "db6cfc6d175bdfb6b8818cb778f5b2af"
+  },
+  "backend-springboot/mvnw": {
+    "mtime": 1794891749.2534556,
+    "seen": 1795966231.8216941,
+    "ast_hash": "ab50dd89da7da2346b28003352eeeeeb",
+    "semantic_hash": "ab50dd89da7da2346b28003352eeeeeb"
+  },
+  "backend-springboot/pom.xml": {
+    "mtime": 1795980550.2023332,
+    "seen": 1795980895.3391664,
+    "ast_hash": "cda17f3bbc0e923822a8f0223865072d",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/BackendSpringbootApplication.java": {
+    "mtime": 1794891749.2651489,
+    "seen": 1795966231.823563,
+    "ast_hash": "e1347e619ee4bca1274090ba2a97f959",
+    "semantic_hash": "e1347e619ee4bca1274090ba2a97f959"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/AcademicClass.java": {
+    "mtime": 1794940394.6722026,
+    "seen": 1795966231.8246744,
+    "ast_hash": "1bd61e9282e9ea10910e66aecadee32d",
+    "semantic_hash": "1bd61e9282e9ea10910e66aecadee32d"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/AcademicClassRepository.java": {
+    "mtime": 1794940394.6742022,
+    "seen": 1795966231.8261511,
+    "ast_hash": "b6cc2734a0b97d7d72d28bb9120a2796",
+    "semantic_hash": "b6cc2734a0b97d7d72d28bb9120a2796"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/AdminAcademicController.java": {
+    "mtime": 1794940394.678199,
+    "seen": 1795966231.8276258,
+    "ast_hash": "a3a3494d0fdc569f4136b2bb1913920b",
+    "semantic_hash": "a3a3494d0fdc569f4136b2bb1913920b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/AdminAcademicService.java": {
+    "mtime": 1794940394.6801972,
+    "seen": 1795966231.828636,
+    "ast_hash": "c1d4984ac5fc0a2716cf5d8263d318f6",
+    "semantic_hash": "c1d4984ac5fc0a2716cf5d8263d318f6"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/Filiere.java": {
+    "mtime": 1794940394.6811976,
+    "seen": 1795966231.8295336,
+    "ast_hash": "9d84c63ee8d3853895334c72415a6ef6",
+    "semantic_hash": "9d84c63ee8d3853895334c72415a6ef6"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/FiliereRepository.java": {
+    "mtime": 1794940394.6831975,
+    "seen": 1795966231.8303735,
+    "ast_hash": "d0bb16e0fd902af99533e1cd64a17b48",
+    "semantic_hash": "d0bb16e0fd902af99533e1cd64a17b48"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/Student.java": {
+    "mtime": 1794940394.6853037,
+    "seen": 1795966231.831174,
+    "ast_hash": "fe3e2ba2322f7ca0647646d63ced970f",
+    "semantic_hash": "fe3e2ba2322f7ca0647646d63ced970f"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/StudentRepository.java": {
+    "mtime": 1794940394.686197,
+    "seen": 1795966231.8321066,
+    "ast_hash": "e990b7fcf53af06b32cba214d88aeb6d",
+    "semantic_hash": "e990b7fcf53af06b32cba214d88aeb6d"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/classgroup/ClassGroup.java": {
+    "mtime": 1794940394.689225,
+    "seen": 1795966231.8328924,
+    "ast_hash": "fd4fe3731dbf358b51a85f9ae2bb0322",
+    "semantic_hash": "fd4fe3731dbf358b51a85f9ae2bb0322"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/department/Department.java": {
+    "mtime": 1794940394.692311,
+    "seen": 1795966231.8337457,
+    "ast_hash": "a798486312eb385cfa7fb38b20bb53fc",
+    "semantic_hash": "a798486312eb385cfa7fb38b20bb53fc"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/ClassResponse.java": {
+    "mtime": 1794940394.6952283,
+    "seen": 1795966231.834568,
+    "ast_hash": "874bd923311729446a705baf15ceb7fb",
+    "semantic_hash": "874bd923311729446a705baf15ceb7fb"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/CreateNameRequest.java": {
+    "mtime": 1794940394.6972208,
+    "seen": 1795966231.8354256,
+    "ast_hash": "666cef8c21cd2bd50efa2284e93021a6",
+    "semantic_hash": "666cef8c21cd2bd50efa2284e93021a6"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/CreateStudentRequest.java": {
+    "mtime": 1794940394.700221,
+    "seen": 1795966231.8362656,
+    "ast_hash": "652ce356db92f326ebbde35cf61f4337",
+    "semantic_hash": "652ce356db92f326ebbde35cf61f4337"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/FiliereResponse.java": {
+    "mtime": 1794940394.702739,
+    "seen": 1795966231.8370693,
+    "ast_hash": "87b26b0d071c2144b1300e7c218c090b",
+    "semantic_hash": "87b26b0d071c2144b1300e7c218c090b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/StudentResponse.java": {
+    "mtime": 1794940394.703756,
+    "seen": 1795966231.8379998,
+    "ast_hash": "a088b34818e2e56f4d0f8f5f1b448113",
+    "semantic_hash": "a088b34818e2e56f4d0f8f5f1b448113"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/dto/UpdateStudentLoginRequest.java": {
+    "mtime": 1794940394.705876,
+    "seen": 1795966231.8387978,
+    "ast_hash": "cdc74a77fe19d6b82a56d8670538371c",
+    "semantic_hash": "cdc74a77fe19d6b82a56d8670538371c"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/enrollment/Enrollment.java": {
+    "mtime": 1794940394.709755,
+    "seen": 1795966231.8396766,
+    "ast_hash": "b6ab0731b368678bc435bc83c7435c11",
+    "semantic_hash": "b6ab0731b368678bc435bc83c7435c11"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/academic/enrollment/EnrollmentRepository.java": {
+    "mtime": 1794940394.7117589,
+    "seen": 1795966231.8404772,
+    "ast_hash": "4bc9282731c474476803f4ab52f7df49",
+    "semantic_hash": "4bc9282731c474476803f4ab52f7df49"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/announcement/AdminAnnouncementController.java": {
+    "mtime": 1795975482.9285188,
+    "seen": 1795978125.318224,
+    "ast_hash": "276752864b1657ec70497c1909702586",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/announcement/AdminAnnouncementService.java": {
+    "mtime": 1795967226.02237,
+    "seen": 1795978125.3182411,
+    "ast_hash": "f0ffa5f2e918e5dbda5783c4ee65395c",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableController.java": {
+    "mtime": 1794940394.7167635,
+    "seen": 1795966231.8444355,
+    "ast_hash": "d56dcc8782c8e143d8599db71521e04c",
+    "semantic_hash": "d56dcc8782c8e143d8599db71521e04c"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableDtos.java": {
+    "mtime": 1795985716.220724,
+    "seen": 1795985996.9683888,
+    "ast_hash": "5e5b524dc32fcc197f2eb0f0ff9dd982",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableService.java": {
+    "mtime": 1795985737.6864147,
+    "seen": 1795985996.9684012,
+    "ast_hash": "1c0fa45b49001bda3e595f3a93ef8ccb",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/controller/AuthController.java": {
+    "mtime": 1794940394.7277563,
+    "seen": 1795966231.8476696,
+    "ast_hash": "63a60f7143dd86b7d1e515ea941ad57e",
+    "semantic_hash": "63a60f7143dd86b7d1e515ea941ad57e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/dto/ForgotPasswordRequest.java": {
+    "mtime": 1794940394.7297554,
+    "seen": 1795966231.8486395,
+    "ast_hash": "f9b6c72be531de0508782215e56f51dd",
+    "semantic_hash": "f9b6c72be531de0508782215e56f51dd"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/dto/ResetPasswordRequest.java": {
+    "mtime": 1794940394.7317553,
+    "seen": 1795966231.8495371,
+    "ast_hash": "6665cc5c84e4acac3cd74b31bc3df257",
+    "semantic_hash": "6665cc5c84e4acac3cd74b31bc3df257"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/entity/PasswordResetToken.java": {
+    "mtime": 1794940394.7337556,
+    "seen": 1795966231.8503606,
+    "ast_hash": "713f755aac9b54555005cefba7542a7f",
+    "semantic_hash": "713f755aac9b54555005cefba7542a7f"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/repository/PasswordResetTokenRepository.java": {
+    "mtime": 1794940394.73676,
+    "seen": 1795966231.8512354,
+    "ast_hash": "3180c25b0259d1ffbddd8e2db0f34270",
+    "semantic_hash": "3180c25b0259d1ffbddd8e2db0f34270"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/repository/PasswordResetUserRepository.java": {
+    "mtime": 1794940394.7377527,
+    "seen": 1795966231.8520753,
+    "ast_hash": "03fed0ec9d60c3b33a81347e67abbad0",
+    "semantic_hash": "03fed0ec9d60c3b33a81347e67abbad0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/service/EmailService.java": {
+    "mtime": 1794940394.7397523,
+    "seen": 1795966231.8529394,
+    "ast_hash": "e7aaa916d4952c2874d18fc51ec460e4",
+    "semantic_hash": "e7aaa916d4952c2874d18fc51ec460e4"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/service/PasswordResetService.java": {
+    "mtime": 1794940394.740752,
+    "seen": 1795966231.853758,
+    "ast_hash": "8275b4f53d1ef094424361367e63e179",
+    "semantic_hash": "8275b4f53d1ef094424361367e63e179"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/AssignmentStatus.java": {
+    "mtime": 1794940394.7427547,
+    "seen": 1795966231.8546152,
+    "ast_hash": "8ba808ed37935e78a10a689b32743be5",
+    "semantic_hash": "8ba808ed37935e78a10a689b32743be5"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/AttendanceStatus.java": {
+    "mtime": 1794940394.7447844,
+    "seen": 1795966231.8554313,
+    "ast_hash": "0f80d3bcefd80b0c60d81c1838fe4467",
+    "semantic_hash": "0f80d3bcefd80b0c60d81c1838fe4467"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/CurrentStudent.java": {
+    "mtime": 1794940394.7458115,
+    "seen": 1795966231.8562129,
+    "ast_hash": "19a951d4c08f0cf0abac4fc8d6fd32b0",
+    "semantic_hash": "19a951d4c08f0cf0abac4fc8d6fd32b0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/CurrentTeacher.java": {
+    "mtime": 1794940394.7477572,
+    "seen": 1795966231.857253,
+    "ast_hash": "6a09120b360f88511f727f26b576d03f",
+    "semantic_hash": "6a09120b360f88511f727f26b576d03f"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/FileController.java": {
+    "mtime": 1794940394.7487533,
+    "seen": 1795966231.8584394,
+    "ast_hash": "98522f937688bd4c1944b96c9b130a34",
+    "semantic_hash": "98522f937688bd4c1944b96c9b130a34"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/FileStorageService.java": {
+    "mtime": 1794940394.751941,
+    "seen": 1795966231.8592985,
+    "ast_hash": "38fc32f2b6987e37d2220d4d1e836a77",
+    "semantic_hash": "38fc32f2b6987e37d2220d4d1e836a77"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/NotificationType.java": {
+    "mtime": 1794940394.7528381,
+    "seen": 1795966231.8600628,
+    "ast_hash": "d68de680bbc38ef1b79da5191bbb7e6b",
+    "semantic_hash": "d68de680bbc38ef1b79da5191bbb7e6b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/ResourceType.java": {
+    "mtime": 1794940394.7547543,
+    "seen": 1795966231.8608737,
+    "ast_hash": "66a5c210d61f2fd593798a2ac5512b45",
+    "semantic_hash": "66a5c210d61f2fd593798a2ac5512b45"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/exception/ApiExceptionHandler.java": {
+    "mtime": 1794940394.7567554,
+    "seen": 1795966231.861654,
+    "ast_hash": "59a375e765b1b43f5aca2a0f632282bc",
+    "semantic_hash": "59a375e765b1b43f5aca2a0f632282bc"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/exception/ConflictException.java": {
+    "mtime": 1794891749.3627446,
+    "seen": 1795966231.8624485,
+    "ast_hash": "ff8ed5227747f2a73c866fd0bfb8fb50",
+    "semantic_hash": "ff8ed5227747f2a73c866fd0bfb8fb50"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/common/exception/NotFoundException.java": {
+    "mtime": 1794891749.3647578,
+    "seen": 1795966231.8633215,
+    "ast_hash": "7b2a4d2dc5a7a2be4008f6d20297cab4",
+    "semantic_hash": "7b2a4d2dc5a7a2be4008f6d20297cab4"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/config/AuthenticationConfig.java": {
+    "mtime": 1795980470.7909472,
+    "seen": 1795980895.3866563,
+    "ast_hash": "6a228b803df05460e9e92c0fe8636e73",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/config/CorsConfig.java": {
+    "mtime": 1794940394.7607863,
+    "seen": 1795966231.8649733,
+    "ast_hash": "f0c447f86a24ee87b090942ccf1ef3c0",
+    "semantic_hash": "f0c447f86a24ee87b090942ccf1ef3c0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/config/LocalDemoUserInitializer.java": {
+    "mtime": 1794940394.7627544,
+    "seen": 1795966231.8661418,
+    "ast_hash": "4479ebf5f376afd9b890529de25b1cdd",
+    "semantic_hash": "4479ebf5f376afd9b890529de25b1cdd"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/config/MethodSecurityConfig.java": {
+    "mtime": 1794940394.7647536,
+    "seen": 1795966231.8673282,
+    "ast_hash": "4bf4428a5beb05430ac0ac9ff723283a",
+    "semantic_hash": "4bf4428a5beb05430ac0ac9ff723283a"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/Assignment.java": {
+    "mtime": 1794940394.7687554,
+    "seen": 1795966231.8687806,
+    "ast_hash": "50b87b1355b244b9ccc91337cfe16cf3",
+    "semantic_hash": "50b87b1355b244b9ccc91337cfe16cf3"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/AssignmentAttachment.java": {
+    "mtime": 1794940394.7697532,
+    "seen": 1795966231.8697517,
+    "ast_hash": "dfe2a921952d4684742732f8698e492e",
+    "semantic_hash": "dfe2a921952d4684742732f8698e492e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/AssignmentAttachmentRepository.java": {
+    "mtime": 1794940394.772756,
+    "seen": 1795966231.8707843,
+    "ast_hash": "8a8f95fe6d6530c5ebcde0f5a97d2a25",
+    "semantic_hash": "8a8f95fe6d6530c5ebcde0f5a97d2a25"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/AssignmentDtos.java": {
+    "mtime": 1794940394.7737548,
+    "seen": 1795966231.8717854,
+    "ast_hash": "2ef3831c80f5610055ab34bf5b5e79ad",
+    "semantic_hash": "2ef3831c80f5610055ab34bf5b5e79ad"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/AssignmentRepository.java": {
+    "mtime": 1794940394.7757573,
+    "seen": 1795966231.8732104,
+    "ast_hash": "affc5b3837df1fea9306966fb2e66882",
+    "semantic_hash": "affc5b3837df1fea9306966fb2e66882"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/StudentAssignmentController.java": {
+    "mtime": 1794940394.7767553,
+    "seen": 1795966231.8748844,
+    "ast_hash": "019e830295ea7a9b7f9173491232cebf",
+    "semantic_hash": "019e830295ea7a9b7f9173491232cebf"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/StudentAssignmentService.java": {
+    "mtime": 1794940394.7777586,
+    "seen": 1795966231.8758607,
+    "ast_hash": "3d521b7ca0416beee92403bd2e67a406",
+    "semantic_hash": "3d521b7ca0416beee92403bd2e67a406"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/attendance/AttendanceDtos.java": {
+    "mtime": 1794940394.7797654,
+    "seen": 1795966231.876749,
+    "ast_hash": "ff8da57122698a602721cb609676ab99",
+    "semantic_hash": "ff8da57122698a602721cb609676ab99"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/attendance/AttendanceRecord.java": {
+    "mtime": 1794940394.7807512,
+    "seen": 1795966231.8775544,
+    "ast_hash": "af20f80692196b86b6f8376d04fdd30a",
+    "semantic_hash": "af20f80692196b86b6f8376d04fdd30a"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/attendance/AttendanceRecordRepository.java": {
+    "mtime": 1794940394.783754,
+    "seen": 1795966231.8782997,
+    "ast_hash": "1f9bc1afcc0fb89bd1748c18b17d25d0",
+    "semantic_hash": "1f9bc1afcc0fb89bd1748c18b17d25d0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/attendance/StudentAttendanceController.java": {
+    "mtime": 1794940394.784757,
+    "seen": 1795966231.8790123,
+    "ast_hash": "bd50cc9900f55b3ad0bae4b65913d343",
+    "semantic_hash": "bd50cc9900f55b3ad0bae4b65913d343"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/attendance/StudentAttendanceService.java": {
+    "mtime": 1794940394.785757,
+    "seen": 1795966231.8797705,
+    "ast_hash": "e27b780d6d9eb3c7c7789def0a77e9a9",
+    "semantic_hash": "e27b780d6d9eb3c7c7789def0a77e9a9"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/Course.java": {
+    "mtime": 1794940394.7877564,
+    "seen": 1795966231.8804908,
+    "ast_hash": "888aea31a4de9714af66ebca10f53a1b",
+    "semantic_hash": "888aea31a4de9714af66ebca10f53a1b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/CourseDtos.java": {
+    "mtime": 1795964766.6853921,
+    "seen": 1795966231.8812258,
+    "ast_hash": "2d596911de7a72f3fd6118a5ccaf3412",
+    "semantic_hash": "2d596911de7a72f3fd6118a5ccaf3412"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/CourseRepository.java": {
+    "mtime": 1794940394.7897716,
+    "seen": 1795966231.881984,
+    "ast_hash": "f40f900591fc99e0dde1cb7034a0b004",
+    "semantic_hash": "f40f900591fc99e0dde1cb7034a0b004"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/StudentCourseController.java": {
+    "mtime": 1794940394.7917695,
+    "seen": 1795966231.882691,
+    "ast_hash": "a10803c1c54fdcfef6faed899b2225c8",
+    "semantic_hash": "a10803c1c54fdcfef6faed899b2225c8"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/StudentCourseService.java": {
+    "mtime": 1795964766.687925,
+    "seen": 1795966231.8834589,
+    "ast_hash": "5ff212d27dbc820f003b10c2ed2897a9",
+    "semantic_hash": "5ff212d27dbc820f003b10c2ed2897a9"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/CourseTask.java": {
+    "mtime": 1795966944.0033686,
+    "seen": 1795978125.36844,
+    "ast_hash": "c6194642627d9d22d91b965798cda615",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/CourseTaskRepository.java": {
+    "mtime": 1795964766.6909313,
+    "seen": 1795966231.8849099,
+    "ast_hash": "2de9c071aba8576c829ab5edb7500c5b",
+    "semantic_hash": "2de9c071aba8576c829ab5edb7500c5b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/StudentCourseTaskCompletion.java": {
+    "mtime": 1795964766.6929257,
+    "seen": 1795966231.88565,
+    "ast_hash": "8d1db507a88816811ddedb57236af59f",
+    "semantic_hash": "8d1db507a88816811ddedb57236af59f"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/StudentCourseTaskCompletionRepository.java": {
+    "mtime": 1795964766.6939251,
+    "seen": 1795966231.8863347,
+    "ast_hash": "73e60be66c06287eb62a4f91e7a9d8fe",
+    "semantic_hash": "73e60be66c06287eb62a4f91e7a9d8fe"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/StudentCourseTaskController.java": {
+    "mtime": 1795964766.6949253,
+    "seen": 1795966231.887036,
+    "ast_hash": "9c8497772e0ff33154f116d89a0ca9f5",
+    "semantic_hash": "9c8497772e0ff33154f116d89a0ca9f5"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/task/StudentCourseTaskService.java": {
+    "mtime": 1795964766.6969416,
+    "seen": 1795966231.8877811,
+    "ast_hash": "e30bf85b97a32b0b26074f0df3213d3c",
+    "semantic_hash": "e30bf85b97a32b0b26074f0df3213d3c"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/extended/StudentExtendedController.java": {
+    "mtime": 1794940394.7947679,
+    "seen": 1795966231.8896306,
+    "ast_hash": "710853fb867885a7ec0f4ee96ea547d1",
+    "semantic_hash": "710853fb867885a7ec0f4ee96ea547d1"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/extended/StudentExtendedService.java": {
+    "mtime": 1795967541.249814,
+    "seen": 1795978125.3741946,
+    "ast_hash": "d2245b63feb2ae10238972fd3ec84478",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/portal/StudentNotificationScheduler.java": {
+    "mtime": 1795985785.0246859,
+    "seen": 1795985996.9914203,
+    "ast_hash": "3f7ac4a3cc39b53b584ffaaa4861eff4",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/portal/StudentPortalController.java": {
+    "mtime": 1795966566.5878494,
+    "seen": 1795978125.3742132,
+    "ast_hash": "c632c2e2366a55359c28aedf040024fe",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/portal/StudentPortalService.java": {
+    "mtime": 1795966632.293285,
+    "seen": 1795978125.3742208,
+    "ast_hash": "1717e21ead23d394e501fef3e77a5d1c",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/resource/Resource.java": {
+    "mtime": 1794940394.803857,
+    "seen": 1795966231.8946543,
+    "ast_hash": "e824c4c6093076562a6eb6456634a3fd",
+    "semantic_hash": "e824c4c6093076562a6eb6456634a3fd"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/resource/ResourceDtos.java": {
+    "mtime": 1794940394.8048575,
+    "seen": 1795966231.8956609,
+    "ast_hash": "23485c474cdd27948ae695b5b02410c4",
+    "semantic_hash": "23485c474cdd27948ae695b5b02410c4"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/resource/ResourceRepository.java": {
+    "mtime": 1794940394.807861,
+    "seen": 1795966231.8967304,
+    "ast_hash": "964e62ccbe159807f985e7d5ae1b3d21",
+    "semantic_hash": "964e62ccbe159807f985e7d5ae1b3d21"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/resource/StudentResourceController.java": {
+    "mtime": 1794940394.8088586,
+    "seen": 1795966231.8975706,
+    "ast_hash": "595b36c9a62191c81d6905a27335e361",
+    "semantic_hash": "595b36c9a62191c81d6905a27335e361"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/resource/StudentResourceService.java": {
+    "mtime": 1794940394.8098648,
+    "seen": 1795966231.8984816,
+    "ast_hash": "6f3ed307e32bb33a333e0f80fed77463",
+    "semantic_hash": "6f3ed307e32bb33a333e0f80fed77463"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/submission/StudentSubmissionService.java": {
+    "mtime": 1794940394.81186,
+    "seen": 1795966231.8992755,
+    "ast_hash": "e3f53d50424673e57ab0b7842ed85769",
+    "semantic_hash": "e3f53d50424673e57ab0b7842ed85769"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/submission/Submission.java": {
+    "mtime": 1794940394.812858,
+    "seen": 1795966231.9001682,
+    "ast_hash": "79d20129306b9735eb918cb650e709f7",
+    "semantic_hash": "79d20129306b9735eb918cb650e709f7"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/submission/SubmissionDtos.java": {
+    "mtime": 1794940394.8148584,
+    "seen": 1795966231.900982,
+    "ast_hash": "55d5123368c12e3ef5c309cc746d5e4e",
+    "semantic_hash": "55d5123368c12e3ef5c309cc746d5e4e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/submission/SubmissionRepository.java": {
+    "mtime": 1794940394.8158588,
+    "seen": 1795966231.9017735,
+    "ast_hash": "788ce2f2c4898a4b84f06c8f350fe569",
+    "semantic_hash": "788ce2f2c4898a4b84f06c8f350fe569"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/StudentTimetableController.java": {
+    "mtime": 1794940394.8178587,
+    "seen": 1795966231.9027808,
+    "ast_hash": "a13810f629d83bfe5c0f7f12a1593bd0",
+    "semantic_hash": "a13810f629d83bfe5c0f7f12a1593bd0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/StudentTimetableService.java": {
+    "mtime": 1794940394.8188608,
+    "seen": 1795966231.903863,
+    "ast_hash": "bbfca7b80bac3d12f9cf93c27fad8abd",
+    "semantic_hash": "bbfca7b80bac3d12f9cf93c27fad8abd"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/TimetableDtos.java": {
+    "mtime": 1794940394.8218577,
+    "seen": 1795966231.9047718,
+    "ast_hash": "9eeca394b4eb4f2daf14f334c23237b6",
+    "semantic_hash": "9eeca394b4eb4f2daf14f334c23237b6"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/TimetableSession.java": {
+    "mtime": 1795985674.2293398,
+    "seen": 1795985996.9972024,
+    "ast_hash": "4ffdbd3e783b6e6376e6b511f4a07c2c",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/student/timetable/TimetableSessionRepository.java": {
+    "mtime": 1794940394.8248582,
+    "seen": 1795966231.9065256,
+    "ast_hash": "e4b40e14a56624291e578f48b9c8e55b",
+    "semantic_hash": "e4b40e14a56624291e578f48b9c8e55b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/assignment/TeacherAssignmentController.java": {
+    "mtime": 1794940394.8278582,
+    "seen": 1795966231.9078696,
+    "ast_hash": "de5664e8f5883c232486f64aa83ce610",
+    "semantic_hash": "de5664e8f5883c232486f64aa83ce610"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/assignment/TeacherAssignmentService.java": {
+    "mtime": 1794940394.8288572,
+    "seen": 1795966231.908806,
+    "ast_hash": "a3cc1d8a0ea46702a8d0184ebd8da800",
+    "semantic_hash": "a3cc1d8a0ea46702a8d0184ebd8da800"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/attendance/TeacherAttendanceController.java": {
+    "mtime": 1794940394.8308558,
+    "seen": 1795966231.9097006,
+    "ast_hash": "27038adbeab705d228a62bc1346b28c5",
+    "semantic_hash": "27038adbeab705d228a62bc1346b28c5"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/attendance/TeacherAttendanceDtos.java": {
+    "mtime": 1794940394.8318565,
+    "seen": 1795966231.9105034,
+    "ast_hash": "bf0c76a4e22a40b5476b89d02e94b99a",
+    "semantic_hash": "bf0c76a4e22a40b5476b89d02e94b99a"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/attendance/TeacherAttendanceService.java": {
+    "mtime": 1794940394.8358636,
+    "seen": 1795966231.9113839,
+    "ast_hash": "a0a4c057e214780f669516f7b7e967b3",
+    "semantic_hash": "a0a4c057e214780f669516f7b7e967b3"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/course/TeacherCourseController.java": {
+    "mtime": 1794940394.8378625,
+    "seen": 1795966231.9121757,
+    "ast_hash": "54f5b3cd28865b89ec893968a09fd504",
+    "semantic_hash": "54f5b3cd28865b89ec893968a09fd504"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/course/TeacherCourseService.java": {
+    "mtime": 1794940394.8398569,
+    "seen": 1795966231.9130611,
+    "ast_hash": "f7c789e3b23edc9b8dcdb36560399a93",
+    "semantic_hash": "f7c789e3b23edc9b8dcdb36560399a93"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/course/TeacherCourseTaskController.java": {
+    "mtime": 1795964766.6979232,
+    "seen": 1795966231.913856,
+    "ast_hash": "9c0fd0e7f5c2931c4506ddfa53497648",
+    "semantic_hash": "9c0fd0e7f5c2931c4506ddfa53497648"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/course/TeacherCourseTaskService.java": {
+    "mtime": 1795964766.6989198,
+    "seen": 1795966231.9147232,
+    "ast_hash": "3f4f56db94aa10fc24174bdca7e361f8",
+    "semantic_hash": "3f4f56db94aa10fc24174bdca7e361f8"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/messaging/TeacherMessageController.java": {
+    "mtime": 1794940394.8438578,
+    "seen": 1795966231.9155638,
+    "ast_hash": "676ad4bf53e95245a5ddeea0f7f30a02",
+    "semantic_hash": "676ad4bf53e95245a5ddeea0f7f30a02"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/messaging/TeacherMessageService.java": {
+    "mtime": 1794940394.8458593,
+    "seen": 1795966231.9163642,
+    "ast_hash": "162583e4de6367c997b09eac4dd8a4c2",
+    "semantic_hash": "162583e4de6367c997b09eac4dd8a4c2"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/portal/TeacherPortalController.java": {
+    "mtime": 1794940394.848877,
+    "seen": 1795966231.9173143,
+    "ast_hash": "99d4216ece286da8dd768a93a152519a",
+    "semantic_hash": "99d4216ece286da8dd768a93a152519a"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/portal/TeacherPortalService.java": {
+    "mtime": 1794940394.8518598,
+    "seen": 1795966231.9181142,
+    "ast_hash": "36b76163274df3a778e719305ee3bae2",
+    "semantic_hash": "36b76163274df3a778e719305ee3bae2"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/timetable/TeacherTimetableController.java": {
+    "mtime": 1794940394.8538594,
+    "seen": 1795966231.919082,
+    "ast_hash": "4a32187ea7584845816b813bed2d309c",
+    "semantic_hash": "4a32187ea7584845816b813bed2d309c"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/teacher/timetable/TeacherTimetableService.java": {
+    "mtime": 1794940394.855863,
+    "seen": 1795966231.9205508,
+    "ast_hash": "ece2cd8f1e101956df96f6f14738811e",
+    "semantic_hash": "ece2cd8f1e101956df96f6f14738811e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/Role.java": {
+    "mtime": 1794891749.4860258,
+    "seen": 1795966231.9215524,
+    "ast_hash": "9a04e87a8d85f39968b6658f45cce33e",
+    "semantic_hash": "9a04e87a8d85f39968b6658f45cce33e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/User.java": {
+    "mtime": 1794940394.8588588,
+    "seen": 1795966231.922418,
+    "ast_hash": "6cb732a88af4c0f4b0f39acb7104e10b",
+    "semantic_hash": "6cb732a88af4c0f4b0f39acb7104e10b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/UserRepository.java": {
+    "mtime": 1794940394.861858,
+    "seen": 1795966231.9232883,
+    "ast_hash": "797d960bf1071cfbe907d607e38204c6",
+    "semantic_hash": "797d960bf1071cfbe907d607e38204c6"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/AdminTeacherController.java": {
+    "mtime": 1794940394.8658786,
+    "seen": 1795966231.9250734,
+    "ast_hash": "d9315c067e9b876eb6cfe79414a2fdf5",
+    "semantic_hash": "d9315c067e9b876eb6cfe79414a2fdf5"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/AdminTeacherService.java": {
+    "mtime": 1794940394.8678758,
+    "seen": 1795966231.9261723,
+    "ast_hash": "a576779bceb92d17fed621a5fdb31585",
+    "semantic_hash": "a576779bceb92d17fed621a5fdb31585"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/AdminUserController.java": {
+    "mtime": 1794940394.869876,
+    "seen": 1795966231.9270473,
+    "ast_hash": "9fe3b35ed93677828f45c6c18b39c990",
+    "semantic_hash": "9fe3b35ed93677828f45c6c18b39c990"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/AdminUserRepository.java": {
+    "mtime": 1794940394.875872,
+    "seen": 1795966231.9280322,
+    "ast_hash": "76df2ec28d020df0659879e162c6106a",
+    "semantic_hash": "76df2ec28d020df0659879e162c6106a"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/AdminUserService.java": {
+    "mtime": 1794940394.882704,
+    "seen": 1795966231.9289398,
+    "ast_hash": "e70293f2e9dd0dbfd6dd8469416a45e0",
+    "semantic_hash": "e70293f2e9dd0dbfd6dd8469416a45e0"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/TemporaryPasswordGenerator.java": {
+    "mtime": 1794940394.8877103,
+    "seen": 1795966231.9298549,
+    "ast_hash": "05001b90a4b3a6ee53fa3adb4e24cc1e",
+    "semantic_hash": "05001b90a4b3a6ee53fa3adb4e24cc1e"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/UserSpecifications.java": {
+    "mtime": 1794891973.9584522,
+    "seen": 1795966231.9307544,
+    "ast_hash": "313f493aeb8e45fdf60a63ac36457d72",
+    "semantic_hash": "313f493aeb8e45fdf60a63ac36457d72"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/AdminUserProfileResponse.java": {
+    "mtime": 1794940394.8927338,
+    "seen": 1795966231.9315732,
+    "ast_hash": "68c25e46577ee250365bd4b14e75846f",
+    "semantic_hash": "68c25e46577ee250365bd4b14e75846f"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/CreateTeacherRequest.java": {
+    "mtime": 1794940394.8977344,
+    "seen": 1795966231.9325151,
+    "ast_hash": "dd7c9bfe036a4c6ac8fbc9e5c74f6655",
+    "semantic_hash": "dd7c9bfe036a4c6ac8fbc9e5c74f6655"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/PageResponse.java": {
+    "mtime": 1794891974.0429974,
+    "seen": 1795966231.9334857,
+    "ast_hash": "6ee5375564502bd7c094f7212d259cd9",
+    "semantic_hash": "6ee5375564502bd7c094f7212d259cd9"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/TeacherCreatedResponse.java": {
+    "mtime": 1794940394.900725,
+    "seen": 1795966231.9344127,
+    "ast_hash": "0d4b8a9da5962873a75d4f9bad729728",
+    "semantic_hash": "0d4b8a9da5962873a75d4f9bad729728"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/TemporaryPasswordResponse.java": {
+    "mtime": 1794940394.903252,
+    "seen": 1795966231.935692,
+    "ast_hash": "f446bcfb756e29768dc83c3856b7612d",
+    "semantic_hash": "f446bcfb756e29768dc83c3856b7612d"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/UpdateStatusRequest.java": {
+    "mtime": 1794891980.6252036,
+    "seen": 1795966231.9366663,
+    "ast_hash": "494615f2b71ba8ebb91ff1ae287e2cce",
+    "semantic_hash": "494615f2b71ba8ebb91ff1ae287e2cce"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/UpdateUserRequest.java": {
+    "mtime": 1794891984.628355,
+    "seen": 1795966231.9376636,
+    "ast_hash": "57cd4a62b2c942be0ade477d4e252a25",
+    "semantic_hash": "57cd4a62b2c942be0ade477d4e252a25"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/admin/dto/UserResponse.java": {
+    "mtime": 1794891984.7884781,
+    "seen": 1795966231.9385107,
+    "ast_hash": "7ea33dc24a04f8903a2f076febd7db6b",
+    "semantic_hash": "7ea33dc24a04f8903a2f076febd7db6b"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/auth/AuthenticationController.java": {
+    "mtime": 1795964766.530307,
+    "seen": 1795966231.939419,
+    "ast_hash": "4eb03918e44f6d0c8423ab8367592b60",
+    "semantic_hash": "4eb03918e44f6d0c8423ab8367592b60"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/auth/ClassFlowUserDetailsService.java": {
+    "mtime": 1794940394.913276,
+    "seen": 1795966231.9402118,
+    "ast_hash": "cae29854f8c788ff59c46ba8fb6f7602",
+    "semantic_hash": "cae29854f8c788ff59c46ba8fb6f7602"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/auth/MustChangePasswordFilter.java": {
+    "mtime": 1794940394.9182694,
+    "seen": 1795966231.9410367,
+    "ast_hash": "ab94920bdc67d7c6d626802a1953cfe5",
+    "semantic_hash": "ab94920bdc67d7c6d626802a1953cfe5"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/auth/dto/AuthResponse.java": {
+    "mtime": 1794940394.922277,
+    "seen": 1795966231.9417932,
+    "ast_hash": "64578bc4af99ce79eb7cef1208a6d729",
+    "semantic_hash": "64578bc4af99ce79eb7cef1208a6d729"
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/user/auth/dto/LoginRequest.java": {
+    "mtime": 1794940394.9242692,
+    "seen": 1795966231.9425545,
+    "ast_hash": "8f2a9cb9c3595177be5e1083c8789985",
+    "semantic_hash": "8f2a9cb9c3595177be5e1083c8789985"
+  },
+  "backend-springboot/src/main/resources/application.yml": {
+    "mtime": 1794940394.9312713,
+    "seen": 1795966231.9433625,
+    "ast_hash": "4f69e4a365ac23e96339e024891acd66",
+    "semantic_hash": "4f69e4a365ac23e96339e024891acd66"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/BackendSpringbootApplicationTests.java": {
+    "mtime": 1794891749.5318973,
+    "seen": 1795966231.9440792,
+    "ast_hash": "85c64fcbda82767c7d707967e79766ae",
+    "semantic_hash": "85c64fcbda82767c7d707967e79766ae"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/academic/AdminAcademicControllerTest.java": {
+    "mtime": 1794940394.9532695,
+    "seen": 1795966231.9448621,
+    "ast_hash": "3ec5f66b8642b91dbd0b663d1c5363ff",
+    "semantic_hash": "3ec5f66b8642b91dbd0b663d1c5363ff"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/academic/AdminAcademicServiceTest.java": {
+    "mtime": 1794940394.955274,
+    "seen": 1795966231.9457002,
+    "ast_hash": "ac6a7f17caada96101a1062e68624453",
+    "semantic_hash": "ac6a7f17caada96101a1062e68624453"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableServiceTest.java": {
+    "mtime": 1795985803.8866735,
+    "seen": 1795985997.0151658,
+    "ast_hash": "f131eb0316fd07571564bc9ae61dfa6b",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/auth/passwordreset/service/PasswordResetServiceTest.java": {
+    "mtime": 1794940394.9632688,
+    "seen": 1795966231.94742,
+    "ast_hash": "85cd9c67c59c80e5fe72d10c7dce9cfe",
+    "semantic_hash": "85cd9c67c59c80e5fe72d10c7dce9cfe"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/common/FileStorageServiceTest.java": {
+    "mtime": 1794940394.9662664,
+    "seen": 1795966231.9482882,
+    "ast_hash": "769370b2dbc569282971bd0cdbe69bea",
+    "semantic_hash": "769370b2dbc569282971bd0cdbe69bea"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/config/AuthenticationConfigTest.java": {
+    "mtime": 1794940394.9682634,
+    "seen": 1795966231.9491858,
+    "ast_hash": "3f8959340f2a248ecfaa260c86e7a715",
+    "semantic_hash": "3f8959340f2a248ecfaa260c86e7a715"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/config/LocalDemoUserInitializerTest.java": {
+    "mtime": 1794940394.9692643,
+    "seen": 1795966231.9500291,
+    "ast_hash": "4a0bf46cc78f67e5b4661bddb5f4af4a",
+    "semantic_hash": "4a0bf46cc78f67e5b4661bddb5f4af4a"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/student/portal/StudentPortalServiceTest.java": {
+    "mtime": 1794940394.9732697,
+    "seen": 1795966231.952041,
+    "ast_hash": "5b646677fc287e8e55f05d75c3abd709",
+    "semantic_hash": "5b646677fc287e8e55f05d75c3abd709"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/student/resource/StudentResourceServiceTest.java": {
+    "mtime": 1794940394.9762733,
+    "seen": 1795966231.9535108,
+    "ast_hash": "ff320c53516c7648e283316a03ec7363",
+    "semantic_hash": "ff320c53516c7648e283316a03ec7363"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/student/timetable/StudentTimetableServiceTest.java": {
+    "mtime": 1794940394.9792736,
+    "seen": 1795966231.9547062,
+    "ast_hash": "ec964b9c62715bb588a36c81609b4c18",
+    "semantic_hash": "ec964b9c62715bb588a36c81609b4c18"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/teacher/assignment/TeacherAssignmentServiceTest.java": {
+    "mtime": 1794940394.9822733,
+    "seen": 1795966231.955669,
+    "ast_hash": "f75ef79a82ae96c17bb8ae23b644392f",
+    "semantic_hash": "f75ef79a82ae96c17bb8ae23b644392f"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/teacher/attendance/TeacherAttendanceServiceTest.java": {
+    "mtime": 1794940394.9842808,
+    "seen": 1795966231.956531,
+    "ast_hash": "c51e9f8a5f0117edc8c750164f60cf7d",
+    "semantic_hash": "c51e9f8a5f0117edc8c750164f60cf7d"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/teacher/course/TeacherCourseServiceTest.java": {
+    "mtime": 1794940394.9872737,
+    "seen": 1795966231.9574733,
+    "ast_hash": "6af6d46e84cbcb589f99304a4cd7ec62",
+    "semantic_hash": "6af6d46e84cbcb589f99304a4cd7ec62"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/admin/AdminTeacherControllerTest.java": {
+    "mtime": 1794940394.9892886,
+    "seen": 1795966231.958297,
+    "ast_hash": "229dac978bfd570513abfc3d91f74059",
+    "semantic_hash": "229dac978bfd570513abfc3d91f74059"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/admin/AdminTeacherPersistenceTest.java": {
+    "mtime": 1794940394.9902894,
+    "seen": 1795966231.95917,
+    "ast_hash": "6e2ad76b29b9f598aedbf68217f58e91",
+    "semantic_hash": "6e2ad76b29b9f598aedbf68217f58e91"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/admin/AdminTeacherServiceTest.java": {
+    "mtime": 1794940394.9922872,
+    "seen": 1795966231.95992,
+    "ast_hash": "c5d8338bf7b826935cd2a96fc79524a0",
+    "semantic_hash": "c5d8338bf7b826935cd2a96fc79524a0"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/admin/AdminUserServiceTest.java": {
+    "mtime": 1794940394.9942882,
+    "seen": 1795966231.9608004,
+    "ast_hash": "58a85f97a467ca4fd75764fe4864ea4b",
+    "semantic_hash": "58a85f97a467ca4fd75764fe4864ea4b"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/auth/AuthenticationControllerTest.java": {
+    "mtime": 1795966808.635168,
+    "seen": 1795978125.4413974,
+    "ast_hash": "c9ba760cd5a6289b2aa1f8928336e46f",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/auth/ClassFlowUserDetailsServiceTest.java": {
+    "mtime": 1794940394.9982893,
+    "seen": 1795966231.9626625,
+    "ast_hash": "cc096fdd3897c90e621f42f60570ee4e",
+    "semantic_hash": "cc096fdd3897c90e621f42f60570ee4e"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/user/auth/MustChangePasswordFilterTest.java": {
+    "mtime": 1794940395.0028028,
+    "seen": 1795966231.963504,
+    "ast_hash": "c81f18aa591a3827f083cb15b5f52052",
+    "semantic_hash": "c81f18aa591a3827f083cb15b5f52052"
+  },
+  "frontend-angular/angular.json": {
+    "mtime": 1794891749.5776577,
+    "seen": 1795966231.9643285,
+    "ast_hash": "91b7800af4d5ea0eb95c76b8dbe94787",
+    "semantic_hash": "91b7800af4d5ea0eb95c76b8dbe94787"
+  },
+  "frontend-angular/package.json": {
+    "mtime": 1794891749.5878513,
+    "seen": 1795966231.965622,
+    "ast_hash": "b19221a40465b7f0be078a8647efcf24",
+    "semantic_hash": "b19221a40465b7f0be078a8647efcf24"
+  },
+  "frontend-angular/proxy.conf.json": {
+    "mtime": 1794940395.008951,
+    "seen": 1795966231.9667032,
+    "ast_hash": "80d33f79f8849ff640ad200593acc0fe",
+    "semantic_hash": "80d33f79f8849ff640ad200593acc0fe",
+    "ast_empty": true
+  },
+  "frontend-angular/src/app/app.component.spec.ts": {
+    "mtime": 1794940395.0188267,
+    "seen": 1795966231.9667175,
+    "ast_hash": "c17926acb181197231b36fe0f2b63780",
+    "semantic_hash": "c17926acb181197231b36fe0f2b63780"
+  },
+  "frontend-angular/src/app/app.component.ts": {
+    "mtime": 1794891749.6134174,
+    "seen": 1795966231.9684098,
+    "ast_hash": "a3785d53fb2276b0462721b01e371337",
+    "semantic_hash": "a3785d53fb2276b0462721b01e371337"
+  },
+  "frontend-angular/src/app/app.config.ts": {
+    "mtime": 1794940395.020821,
+    "seen": 1795966231.9694128,
+    "ast_hash": "762134f4fa0732818b1ee6532955e410",
+    "semantic_hash": "762134f4fa0732818b1ee6532955e410"
+  },
+  "frontend-angular/src/app/app.routes.ts": {
+    "mtime": 1795967347.639408,
+    "seen": 1795978125.4480069,
+    "ast_hash": "ca336f16a12c5a081b9f6a952f70f02b",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/auth/auth.service.spec.ts": {
+    "mtime": 1794940395.0258205,
+    "seen": 1795966231.971253,
+    "ast_hash": "39d08bbcbe59f2ad2e57768e4477d68b",
+    "semantic_hash": "39d08bbcbe59f2ad2e57768e4477d68b"
+  },
+  "frontend-angular/src/app/auth/auth.service.ts": {
+    "mtime": 1794940395.0278182,
+    "seen": 1795966231.9721951,
+    "ast_hash": "e4b57bf4e7c113a8fa8108cc6d53cc59",
+    "semantic_hash": "e4b57bf4e7c113a8fa8108cc6d53cc59"
+  },
+  "frontend-angular/src/app/core/guards/student.guard.ts": {
+    "mtime": 1794940395.0318215,
+    "seen": 1795966231.973227,
+    "ast_hash": "95173c11489f6e08548b12cf5062c1c6",
+    "semantic_hash": "95173c11489f6e08548b12cf5062c1c6"
+  },
+  "frontend-angular/src/app/core/guards/teacher.guard.ts": {
+    "mtime": 1794940395.033819,
+    "seen": 1795966231.974626,
+    "ast_hash": "504016bb173d92c22705cfc80e15bbb9",
+    "semantic_hash": "504016bb173d92c22705cfc80e15bbb9"
+  },
+  "frontend-angular/src/app/core/interceptors/csrf.interceptor.ts": {
+    "mtime": 1794940395.0358214,
+    "seen": 1795966231.975561,
+    "ast_hash": "18ffa5bb58a728df6b8f1e74979c0533",
+    "semantic_hash": "18ffa5bb58a728df6b8f1e74979c0533"
+  },
+  "frontend-angular/src/app/core/services/student-api.service.ts": {
+    "mtime": 1795964766.701933,
+    "seen": 1795966231.9763927,
+    "ast_hash": "e9e9f8122d3ac2743f5fd7a095e15070",
+    "semantic_hash": "e9e9f8122d3ac2743f5fd7a095e15070"
+  },
+  "frontend-angular/src/app/core/services/teacher-api.service.ts": {
+    "mtime": 1794940395.0398235,
+    "seen": 1795966231.9773057,
+    "ast_hash": "443b5c6d8d88157a7ee0f9bdf53b0a9b",
+    "semantic_hash": "443b5c6d8d88157a7ee0f9bdf53b0a9b"
+  },
+  "frontend-angular/src/app/features/admin/academic/academic-admin.service.ts": {
+    "mtime": 1794940395.0419421,
+    "seen": 1795966231.978192,
+    "ast_hash": "61a51ff12c780c808ee652c5310c1d89",
+    "semantic_hash": "61a51ff12c780c808ee652c5310c1d89"
+  },
+  "frontend-angular/src/app/features/admin/academic/academic.model.ts": {
+    "mtime": 1794940395.0438535,
+    "seen": 1795966231.9791815,
+    "ast_hash": "2ff49b7d20188937383b6a3c502f3dc1",
+    "semantic_hash": "2ff49b7d20188937383b6a3c502f3dc1"
+  },
+  "frontend-angular/src/app/features/admin/academic/filiere-management.component.ts": {
+    "mtime": 1794940395.0528316,
+    "seen": 1795966231.9800766,
+    "ast_hash": "91a3058b55579659f8ef493648d9ac52",
+    "semantic_hash": "91a3058b55579659f8ef493648d9ac52"
+  },
+  "frontend-angular/src/app/features/admin/announcements/admin-announcements.component.ts": {
+    "mtime": 1795967108.4336498,
+    "seen": 1795978125.456148,
+    "ast_hash": "057d35b3e92014c22eb85bfd34927386",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/admin/teachers/admin-teacher.service.ts": {
+    "mtime": 1794940395.0558283,
+    "seen": 1795966231.9833655,
+    "ast_hash": "c79c474965bae27d6ad553258ef38583",
+    "semantic_hash": "c79c474965bae27d6ad553258ef38583"
+  },
+  "frontend-angular/src/app/features/admin/teachers/teacher-create.component.spec.ts": {
+    "mtime": 1794940395.0648324,
+    "seen": 1795966231.984235,
+    "ast_hash": "c0072aa54a3d28fa18761eedfcf5d874",
+    "semantic_hash": "c0072aa54a3d28fa18761eedfcf5d874"
+  },
+  "frontend-angular/src/app/features/admin/teachers/teacher-create.component.ts": {
+    "mtime": 1794940395.0678203,
+    "seen": 1795966231.9849985,
+    "ast_hash": "7e63e27a8f966e0b53c671c3e0b8e2a9",
+    "semantic_hash": "7e63e27a8f966e0b53c671c3e0b8e2a9"
+  },
+  "frontend-angular/src/app/features/admin/teachers/teacher.model.ts": {
+    "mtime": 1794940395.0698235,
+    "seen": 1795966231.9857886,
+    "ast_hash": "efe65abb4a05ad5036b992db05e7eb5f",
+    "semantic_hash": "efe65abb4a05ad5036b992db05e7eb5f"
+  },
+  "frontend-angular/src/app/features/admin/timetable/admin-timetable.component.ts": {
+    "mtime": 1795984331.3877375,
+    "seen": 1795984480.1485028,
+    "ast_hash": "ec4b51ea0d2cf335daaff5a296768d01",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/admin/timetable/admin-timetable.service.ts": {
+    "mtime": 1794940395.0738308,
+    "seen": 1795966231.987236,
+    "ast_hash": "93fc78004e5a29ec9c47db336667c32d",
+    "semantic_hash": "93fc78004e5a29ec9c47db336667c32d"
+  },
+  "frontend-angular/src/app/features/admin/users/admin-user.service.spec.ts": {
+    "mtime": 1794940395.075831,
+    "seen": 1795966231.9879377,
+    "ast_hash": "8429052e847170fc71560ad42a626444",
+    "semantic_hash": "8429052e847170fc71560ad42a626444"
+  },
+  "frontend-angular/src/app/features/admin/users/admin-user.service.ts": {
+    "mtime": 1794940395.0788245,
+    "seen": 1795966231.9889078,
+    "ast_hash": "10cc2fc0f26eb1998f78382935fd313b",
+    "semantic_hash": "10cc2fc0f26eb1998f78382935fd313b"
+  },
+  "frontend-angular/src/app/features/admin/users/admin-users.routes.ts": {
+    "mtime": 1794891749.666753,
+    "seen": 1795966231.989771,
+    "ast_hash": "b06ced15a55eb61efc281bfb3973e66e",
+    "semantic_hash": "b06ced15a55eb61efc281bfb3973e66e"
+  },
+  "frontend-angular/src/app/features/admin/users/user-edit-dialog.component.ts": {
+    "mtime": 1794891749.6857665,
+    "seen": 1795966231.9905198,
+    "ast_hash": "91434932aab1b996557d20b7e4f4b9ae",
+    "semantic_hash": "91434932aab1b996557d20b7e4f4b9ae"
+  },
+  "frontend-angular/src/app/features/admin/users/user-list.component.ts": {
+    "mtime": 1794940395.0858293,
+    "seen": 1795966231.9914358,
+    "ast_hash": "f31e3660e006a86a5ddf2311e3d9f47d",
+    "semantic_hash": "f31e3660e006a86a5ddf2311e3d9f47d"
+  },
+  "frontend-angular/src/app/features/admin/users/user-profile-dialog.component.ts": {
+    "mtime": 1794940395.0878239,
+    "seen": 1795966231.9923074,
+    "ast_hash": "0495a8ef00b2732dbba6c5c4ed7760d6",
+    "semantic_hash": "0495a8ef00b2732dbba6c5c4ed7760d6"
+  },
+  "frontend-angular/src/app/features/admin/users/user.model.ts": {
+    "mtime": 1794940395.09084,
+    "seen": 1795966231.9931715,
+    "ast_hash": "b4bd2dbdd4fa6a9ee6575d7032d35905",
+    "semantic_hash": "b4bd2dbdd4fa6a9ee6575d7032d35905"
+  },
+  "frontend-angular/src/app/features/auth/password-reset/forgot-password.component.ts": {
+    "mtime": 1794940395.0978405,
+    "seen": 1795966231.9938788,
+    "ast_hash": "65671399e6da6a5658f2bccdeede4d32",
+    "semantic_hash": "65671399e6da6a5658f2bccdeede4d32"
+  },
+  "frontend-angular/src/app/features/auth/password-reset/password-reset.service.ts": {
+    "mtime": 1794940395.103356,
+    "seen": 1795966231.9945698,
+    "ast_hash": "5813adca21cd1c749f4b566669589e7b",
+    "semantic_hash": "5813adca21cd1c749f4b566669589e7b"
+  },
+  "frontend-angular/src/app/features/auth/password-reset/reset-password.component.ts": {
+    "mtime": 1794940395.1073847,
+    "seen": 1795966231.9955401,
+    "ast_hash": "5a42150cdd7af8d60674a60e5cde8391",
+    "semantic_hash": "5a42150cdd7af8d60674a60e5cde8391"
+  },
+  "frontend-angular/src/app/features/student/assignments/assignment-detail.component.ts": {
+    "mtime": 1794940395.1103766,
+    "seen": 1795966231.9964623,
+    "ast_hash": "4d9526ca881f6c27a5353b20fc0dbfb4",
+    "semantic_hash": "4d9526ca881f6c27a5353b20fc0dbfb4"
+  },
+  "frontend-angular/src/app/features/student/assignments/assignments.component.ts": {
+    "mtime": 1794940395.1123796,
+    "seen": 1795966231.997241,
+    "ast_hash": "6b8795ff6fe860ff8d120df25135720f",
+    "semantic_hash": "6b8795ff6fe860ff8d120df25135720f"
+  },
+  "frontend-angular/src/app/features/student/assignments/grades.component.ts": {
+    "mtime": 1794940395.1153722,
+    "seen": 1795966231.9980903,
+    "ast_hash": "639034449dc8dcf3b6d1a6bd62a77af7",
+    "semantic_hash": "639034449dc8dcf3b6d1a6bd62a77af7"
+  },
+  "frontend-angular/src/app/features/student/attendance/attendance.component.ts": {
+    "mtime": 1795964766.9344094,
+    "seen": 1795966231.9988751,
+    "ast_hash": "3fcae7072a5e6619675e65a4092e1a0e",
+    "semantic_hash": "3fcae7072a5e6619675e65a4092e1a0e"
+  },
+  "frontend-angular/src/app/features/student/courses/course-detail.component.ts": {
+    "mtime": 1795964766.703933,
+    "seen": 1795966231.9998503,
+    "ast_hash": "81ab68fb70b58f1bdfbd1758c1b214c8",
+    "semantic_hash": "81ab68fb70b58f1bdfbd1758c1b214c8"
+  },
+  "frontend-angular/src/app/features/student/courses/courses.component.spec.ts": {
+    "mtime": 1794940395.1223855,
+    "seen": 1795966232.0006318,
+    "ast_hash": "b8d9e1b5a4051380acdf388276312473",
+    "semantic_hash": "b8d9e1b5a4051380acdf388276312473"
+  },
+  "frontend-angular/src/app/features/student/courses/courses.component.ts": {
+    "mtime": 1794940395.1253736,
+    "seen": 1795966232.0014791,
+    "ast_hash": "ed8b49b0ac1284fb3dac2b0a94e818c2",
+    "semantic_hash": "ed8b49b0ac1284fb3dac2b0a94e818c2"
+  },
+  "frontend-angular/src/app/features/student/dashboard/dashboard.component.ts": {
+    "mtime": 1794940395.1293817,
+    "seen": 1795966232.0022528,
+    "ast_hash": "ad93eab6f7bd76eea7149da89b875042",
+    "semantic_hash": "ad93eab6f7bd76eea7149da89b875042"
+  },
+  "frontend-angular/src/app/features/student/feed/feed.component.ts": {
+    "mtime": 1795966482.3295672,
+    "seen": 1795978125.4766839,
+    "ast_hash": "f6cf3adc6d95f8eb5a733e0b2ef28caa",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/student/messaging/messages.component.ts": {
+    "mtime": 1794940395.1333728,
+    "seen": 1795966232.0038388,
+    "ast_hash": "8ec43f70d38534e911c79537419ab473",
+    "semantic_hash": "8ec43f70d38534e911c79537419ab473"
+  },
+  "frontend-angular/src/app/features/student/messaging/teachers.component.ts": {
+    "mtime": 1794940395.134373,
+    "seen": 1795966232.0046291,
+    "ast_hash": "a8f66759ccd172da3ae833401597f601",
+    "semantic_hash": "a8f66759ccd172da3ae833401597f601"
+  },
+  "frontend-angular/src/app/features/student/notifications/notifications.component.ts": {
+    "mtime": 1794940395.1363702,
+    "seen": 1795966232.0054424,
+    "ast_hash": "03ebdb72f12f3ad0d2910b4cb3a97869",
+    "semantic_hash": "03ebdb72f12f3ad0d2910b4cb3a97869"
+  },
+  "frontend-angular/src/app/features/student/profile/profile.component.ts": {
+    "mtime": 1794940395.1383717,
+    "seen": 1795966232.006219,
+    "ast_hash": "fa5b7fc57584263ebc347589f7cda9fb",
+    "semantic_hash": "fa5b7fc57584263ebc347589f7cda9fb"
+  },
+  "frontend-angular/src/app/features/student/profile/student-change-password.component.ts": {
+    "mtime": 1794940395.1393726,
+    "seen": 1795966232.0069528,
+    "ast_hash": "06f2bc2266c42e5adf4e69fb81b2c992",
+    "semantic_hash": "06f2bc2266c42e5adf4e69fb81b2c992"
+  },
+  "frontend-angular/src/app/features/student/resources/request-documents.component.spec.ts": {
+    "mtime": 1794940395.1413784,
+    "seen": 1795966232.0077581,
+    "ast_hash": "8c936eec95ff56c0bbf82d570eb2583b",
+    "semantic_hash": "8c936eec95ff56c0bbf82d570eb2583b"
+  },
+  "frontend-angular/src/app/features/student/resources/request-documents.component.ts": {
+    "mtime": 1794940395.1433785,
+    "seen": 1795966232.00851,
+    "ast_hash": "7e92a0609e470ab530c6611d89b5ef24",
+    "semantic_hash": "7e92a0609e470ab530c6611d89b5ef24"
+  },
+  "frontend-angular/src/app/features/student/timetable/timetable.component.ts": {
+    "mtime": 1795984369.4886584,
+    "seen": 1795984480.166982,
+    "ast_hash": "7032295003cf1d1b0bbef35a3199e190",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/teacher/assignments/teacher-assignments.component.ts": {
+    "mtime": 1794940395.147375,
+    "seen": 1795966232.0099916,
+    "ast_hash": "d77ff7966ed1c9c6379e3a4abb22cb85",
+    "semantic_hash": "d77ff7966ed1c9c6379e3a4abb22cb85"
+  },
+  "frontend-angular/src/app/features/teacher/attendance/teacher-attendance.component.ts": {
+    "mtime": 1794940395.1483712,
+    "seen": 1795966232.010791,
+    "ast_hash": "36620b8eb4cf2754ded311a476211f99",
+    "semantic_hash": "36620b8eb4cf2754ded311a476211f99"
+  },
+  "frontend-angular/src/app/features/teacher/courses/teacher-courses.component.spec.ts": {
+    "mtime": 1794940395.1503813,
+    "seen": 1795966232.0116582,
+    "ast_hash": "7c80170a9832fe3c48f61121ef769dcf",
+    "semantic_hash": "7c80170a9832fe3c48f61121ef769dcf"
+  },
+  "frontend-angular/src/app/features/teacher/courses/teacher-courses.component.ts": {
+    "mtime": 1794940395.1523702,
+    "seen": 1795966232.0124416,
+    "ast_hash": "11f7af0c1aefc0e8c78742bdd9c10f78",
+    "semantic_hash": "11f7af0c1aefc0e8c78742bdd9c10f78"
+  },
+  "frontend-angular/src/app/features/teacher/dashboard/teacher-dashboard.component.ts": {
+    "mtime": 1794940395.1563704,
+    "seen": 1795966232.0132132,
+    "ast_hash": "f2ca0b0777c71f434bbedd5a589c00cb",
+    "semantic_hash": "f2ca0b0777c71f434bbedd5a589c00cb"
+  },
+  "frontend-angular/src/app/features/teacher/notifications/teacher-notifications.component.ts": {
+    "mtime": 1794940395.1583881,
+    "seen": 1795966232.0152264,
+    "ast_hash": "541e8a6efe9da73d2df96281d5ae8bdc",
+    "semantic_hash": "541e8a6efe9da73d2df96281d5ae8bdc"
+  },
+  "frontend-angular/src/app/features/teacher/profile/teacher-change-password.component.ts": {
+    "mtime": 1794940395.1593697,
+    "seen": 1795966232.0161684,
+    "ast_hash": "9111492699b9025066120606749cda49",
+    "semantic_hash": "9111492699b9025066120606749cda49"
+  },
+  "frontend-angular/src/app/features/teacher/profile/teacher-profile.component.ts": {
+    "mtime": 1794940395.1613753,
+    "seen": 1795966232.0171268,
+    "ast_hash": "13c7ae0f946bf1cc22b71cf99476136e",
+    "semantic_hash": "13c7ae0f946bf1cc22b71cf99476136e"
+  },
+  "frontend-angular/src/app/features/teacher/timetable/teacher-timetable.component.ts": {
+    "mtime": 1795984369.4944756,
+    "seen": 1795984480.1773498,
+    "ast_hash": "1e013129febec7d67bdabb76d0575ec5",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/layouts/student-layout/student-layout.component.ts": {
+    "mtime": 1794940395.1653774,
+    "seen": 1795966232.0189493,
+    "ast_hash": "07a44fa415b7ba6f8f36e7bf6d93e1a0",
+    "semantic_hash": "07a44fa415b7ba6f8f36e7bf6d93e1a0"
+  },
+  "frontend-angular/src/app/layouts/teacher-layout/teacher-layout.component.ts": {
+    "mtime": 1794940395.1663742,
+    "seen": 1795966232.0197706,
+    "ast_hash": "a7a2bd1081a17c4d0d4540b1ee8940f9",
+    "semantic_hash": "a7a2bd1081a17c4d0d4540b1ee8940f9"
+  },
+  "frontend-angular/src/app/login/login.spec.ts": {
+    "mtime": 1794940395.1744504,
+    "seen": 1795966232.0206308,
+    "ast_hash": "96b436a1c58c8e69eb2607b643a36739",
+    "semantic_hash": "96b436a1c58c8e69eb2607b643a36739"
+  },
+  "frontend-angular/src/app/login/login.ts": {
+    "mtime": 1794940395.1763787,
+    "seen": 1795966232.0214732,
+    "ast_hash": "1a9ffe428654a5039c5405129660e871",
+    "semantic_hash": "1a9ffe428654a5039c5405129660e871"
+  },
+  "frontend-angular/src/app/role-home/role-dashboard.ts": {
+    "mtime": 1794940395.1833787,
+    "seen": 1795966232.0222552,
+    "ast_hash": "f491858e2b0bc85b2fa2e095eb77bb0a",
+    "semantic_hash": "f491858e2b0bc85b2fa2e095eb77bb0a"
+  },
+  "frontend-angular/src/app/role-home/role-home.ts": {
+    "mtime": 1794940395.1863759,
+    "seen": 1795966232.0232728,
+    "ast_hash": "ff47a30efd86242f6ad3143db9cd518c",
+    "semantic_hash": "ff47a30efd86242f6ad3143db9cd518c"
+  },
+  "frontend-angular/src/app/shared/confirm-dialog/confirm-dialog.component.ts": {
+    "mtime": 1794891749.8045273,
+    "seen": 1795966232.0245903,
+    "ast_hash": "a77c81ca63e15eb54843c740cb25672b",
+    "semantic_hash": "a77c81ca63e15eb54843c740cb25672b"
+  },
+  "frontend-angular/src/app/shared/models/student.model.ts": {
+    "mtime": 1795964766.7059202,
+    "seen": 1795966232.0256965,
+    "ast_hash": "348faf433d5b7073b0b131e9bf9f8e8c",
+    "semantic_hash": "348faf433d5b7073b0b131e9bf9f8e8c"
+  },
+  "frontend-angular/src/app/shared/validation/file-upload.validation.spec.ts": {
+    "mtime": 1794940395.189389,
+    "seen": 1795966232.0265274,
+    "ast_hash": "5e07e2faea9d84fe6ef7fabb466b59e2",
+    "semantic_hash": "5e07e2faea9d84fe6ef7fabb466b59e2"
+  },
+  "frontend-angular/src/app/shared/validation/file-upload.validation.ts": {
+    "mtime": 1794940395.190478,
+    "seen": 1795966232.027584,
+    "ast_hash": "7cb9c3d563cc869a216572e6e8aa9c78",
+    "semantic_hash": "7cb9c3d563cc869a216572e6e8aa9c78"
+  },
+  "frontend-angular/src/app/student.guard.ts": {
+    "mtime": 1794940395.1923904,
+    "seen": 1795966232.0284874,
+    "ast_hash": "9ffac2827db0a04813f70e6feb087e5f",
+    "semantic_hash": "9ffac2827db0a04813f70e6feb087e5f"
+  },
+  "frontend-angular/src/main.ts": {
+    "mtime": 1794891749.8124063,
+    "seen": 1795966232.029426,
+    "ast_hash": "c986c915181c0d91d6ea1af9fc003131",
+    "semantic_hash": "c986c915181c0d91d6ea1af9fc003131"
+  },
+  "frontend-angular/tsconfig.app.json": {
+    "mtime": 1794891749.8154063,
+    "seen": 1795966232.0302107,
+    "ast_hash": "5e4359f76ba3214222e943bbef1a2e03",
+    "semantic_hash": "5e4359f76ba3214222e943bbef1a2e03",
+    "ast_empty": true
+  },
+  "frontend-angular/tsconfig.json": {
+    "mtime": 1794940395.1953914,
+    "seen": 1795966232.0302238,
+    "ast_hash": "149a4ec32bd24879e058755aa0fa0db7",
+    "semantic_hash": "149a4ec32bd24879e058755aa0fa0db7",
+    "ast_empty": true
+  },
+  "frontend-angular/tsconfig.spec.json": {
+    "mtime": 1794891749.8214073,
+    "seen": 1795966232.0302339,
+    "ast_hash": "3bbab7796b2ab5af73dcc4b5f9064535",
+    "semantic_hash": "3bbab7796b2ab5af73dcc4b5f9064535",
+    "ast_empty": true
+  },
+  "postman/globals/workspace.globals.yaml": {
+    "mtime": 1794682536.3207142,
+    "seen": 1795966232.0302439,
+    "ast_hash": "1f31f0e4d6a7b594d17c1e596c93528c",
+    "semantic_hash": "1f31f0e4d6a7b594d17c1e596c93528c"
+  },
+  "student-feed.component.ts": {
+    "mtime": 1795964766.5447862,
+    "seen": 1795966232.031069,
+    "ast_hash": "af167afe09fb8bbbe5a9d0f588416edd",
+    "semantic_hash": "af167afe09fb8bbbe5a9d0f588416edd"
+  },
+  "backend-springboot/src/test/java/com/classflow/backendspringboot/admin/announcement/AdminAnnouncementControllerTest.java": {
+    "mtime": 1795975489.421291,
+    "seen": 1795978125.4285765,
+    "ast_hash": "8b7a525fd8cea638125e814a762443f0",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/core/guards/admin.guard.ts": {
+    "mtime": 1795967320.697462,
+    "seen": 1795978125.4496078,
+    "ast_hash": "181412fac3476644a6f14a27d828b02d",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795966128.6809542,
+    "seen": 1795978125.5085278,
+    "ast_hash": "9afe0d1a5372f9e72e55bacee286c29e",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1794940394.6662018,
+    "seen": 1795978125.5085394,
+    "ast_hash": "eadadc6f0733d429728956575e82e89c",
+    "semantic_hash": ""
+  },
+  "docs/USER_STORIES_V1.md": {
+    "mtime": 1795981676.8486562,
+    "seen": 1795984286.8459089,
+    "ast_hash": "9782a2bb7f9b74fa5cc0c71be4595ba9",
+    "semantic_hash": ""
+  },
+  "frontend-angular/README.md": {
+    "mtime": 1794891749.574617,
+    "seen": 1795978125.5085564,
+    "ast_hash": "e655b087aa64a77ae2c507266627d2f8",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/app.component.html": {
+    "mtime": 1794891749.6094143,
+    "seen": 1795978125.508563,
+    "ast_hash": "eb2ce819db0e019d9b8afee11e3b5828",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/admin/academic/filiere-management.component.html": {
+    "mtime": 1794940395.0478368,
+    "seen": 1795978125.5085697,
+    "ast_hash": "7ab5c1a8aa7e979cbf82051cbbf9e75d",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/admin/teachers/teacher-create.component.html": {
+    "mtime": 1794940395.0588272,
+    "seen": 1795978125.5085764,
+    "ast_hash": "d3039ad8237d8b33356262b79eefa65f",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/admin/users/user-list.component.html": {
+    "mtime": 1794940395.08083,
+    "seen": 1795978125.5085833,
+    "ast_hash": "18cf860ad7e940980777cdae6a27aef2",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/auth/password-reset/forgot-password.component.html": {
+    "mtime": 1794940395.0948415,
+    "seen": 1795978125.5085907,
+    "ast_hash": "7acb73151276e74fe557137ab0e16463",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/features/auth/password-reset/reset-password.component.html": {
+    "mtime": 1794940395.1053843,
+    "seen": 1795978125.5085979,
+    "ast_hash": "42b26580abbbf225c0281621e866671c",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/login/login.html": {
+    "mtime": 1794940395.1734526,
+    "seen": 1795978125.508605,
+    "ast_hash": "77367d5fedc13fd5fe8ca414606bbb88",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/role-home/role-dashboard.html": {
+    "mtime": 1794940395.1783745,
+    "seen": 1795978125.5086107,
+    "ast_hash": "c5193693da3cdfe78c6e24b39aee7d7e",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/role-home/role-home.html": {
+    "mtime": 1794940395.1843736,
+    "seen": 1795978125.508617,
+    "ast_hash": "35ef071a206770bef138740f5a5488ba",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/index.html": {
+    "mtime": 1794891749.8114047,
+    "seen": 1795978125.5086231,
+    "ast_hash": "2f56a1c9598caf211de6da5ddab6d1b3",
+    "semantic_hash": ""
+  },
+  "tasks.md": {
+    "mtime": 1795985777.6549363,
+    "seen": 1795985997.0594394,
+    "ast_hash": "ab609918eb277d1aa24e1e1d68807306",
+    "semantic_hash": ""
+  },
+  "frontend-angular/public/logos/FST_logo.png": {
+    "mtime": 1794940395.011822,
+    "seen": 1795978125.5086367,
+    "ast_hash": "90f713d4548e5902f222b3c98b8ad6a0",
+    "semantic_hash": ""
+  },
+  "frontend-angular/public/logos/FST_logo.svg": {
+    "mtime": 1794940395.0138278,
+    "seen": 1795978125.5086439,
+    "ast_hash": "3f16fcb6c8f767a6becf0ce1117145a7",
+    "semantic_hash": ""
+  },
+  "frontend-angular/public/logos/UTM_logo.jpg": {
+    "mtime": 1794940395.0168283,
+    "seen": 1795978125.5086505,
+    "ast_hash": "e0efef07790ced455c155a45306ec62b",
+    "semantic_hash": ""
+  },
+  "pictures/FST_logo.png": {
+    "mtime": 1794940395.1983879,
+    "seen": 1795978125.508657,
+    "ast_hash": "90f713d4548e5902f222b3c98b8ad6a0",
+    "semantic_hash": ""
+  },
+  "pictures/UTM_logo.jpg": {
+    "mtime": 1794940395.2003875,
+    "seen": 1795978125.5086637,
+    "ast_hash": "e0efef07790ced455c155a45306ec62b",
+    "semantic_hash": ""
+  },
+  "frontend-angular/src/app/shared/timetable/timetable-calendar.ts": {
+    "mtime": 1795983281.0006318,
+    "seen": 1795984286.8406055,
+    "ast_hash": "0d54a3cdfd50bbd1e4b2e2a4834146df",
+    "semantic_hash": ""
+  },
+  "backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/ScheduleChangeNotificationService.java": {
+    "mtime": 1795985833.5058935,
+    "seen": 1795985996.96841,
+    "ast_hash": "436986e313c06d1aa660ef8f0d981e93",
+    "semantic_hash": ""
+  },
+  "frontend-angular/package-lock.json": {
+    "mtime": 1794892838.3401742,
+    "seen": 1795978125.5086696,
+    "ast_hash": "13ffeaf66cd03d779a93731124be5087",
+    "semantic_hash": ""
+  }
+}

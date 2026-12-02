@@ -55,7 +55,7 @@ class AuthenticationControllerTest {
     @BeforeEach
     void setUp() {
         controller = new AuthenticationController(
-                authenticationManager, securityContextRepository, sessionAuthenticationStrategy, users, jdbc);
+                authenticationManager, securityContextRepository, sessionAuthenticationStrategy, users, jdbc, 5, 900);
     }
 
     @AfterEach
