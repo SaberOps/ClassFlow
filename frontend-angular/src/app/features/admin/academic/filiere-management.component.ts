@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 
 import { ConfirmDialogComponent } from '../../../shared/confirm-dialog/confirm-dialog.component';
-import { AcademicAdminService, apiErrorMessage } from './academic-admin.service';
+import { AcademicAdminService, apiErrorMessage, TeacherClassAssignmentOptions } from './academic-admin.service';
 import { AcademicClass, Filiere, StudentCreatedResponse } from './academic.model';
 import { CourseAssignmentClass, CourseAssignmentCourse, CourseAssignmentTeacher } from './academic-admin.service';
 
@@ -44,11 +44,24 @@ export class FiliereManagementComponent implements OnInit {
   protected readonly pending = signal<DeleteAction | null>(null);
   protected readonly assignmentTeachers = signal<CourseAssignmentTeacher[]>([]);
   protected readonly assignmentClasses = signal<CourseAssignmentClass[]>([]);
+  protected readonly teacherClassOptions = signal<TeacherClassAssignmentOptions | null>(null);
   protected readonly assignmentFormOpen = signal(false);
+  protected readonly teacherClassFormOpen = signal(false);
   protected readonly filiereFormOpen = signal(false);
+  protected readonly transferStudentId = signal<number | null>(null);
+  protected readonly pendingTransfer = signal<{
+    studentId: number;
+    studentName: string;
+    sourceClassName: string;
+    targetClassId: number;
+    targetClassName: string;
+  } | null>(null);
   protected assignmentTeacherId: number | null = null;
   protected assignmentCourseId: number | null = null;
   protected assignmentClassId: number | null = null;
+  protected teacherClassTeacherId: number | null = null;
+  protected teacherClassId: number | null = null;
+  protected transferTargetClassId: number | null = null;
 
   ngOnInit(): void {
     this.load();
@@ -61,6 +74,10 @@ export class FiliereManagementComponent implements OnInit {
         this.assignmentTeachers.set(options.teachers);
         this.assignmentClasses.set(options.classes);
       },
+      error: (error: unknown) => this.showError(error),
+    });
+    this.api.teacherClassAssignmentOptions().subscribe({
+      next: (options) => this.teacherClassOptions.set(options),
       error: (error: unknown) => this.showError(error),
     });
     this.api.list().subscribe({
@@ -92,6 +109,53 @@ export class FiliereManagementComponent implements OnInit {
 
   protected toggleFiliereForm(): void {
     this.filiereFormOpen.update(isOpen => !isOpen);
+  }
+
+  protected toggleTeacherClassForm(): void {
+    if (this.teacherClassFormOpen()) {
+      this.teacherClassTeacherId = null;
+      this.teacherClassId = null;
+      this.teacherClassFormOpen.set(false);
+      return;
+    }
+    this.teacherClassFormOpen.set(true);
+  }
+
+  protected assignTeacherToClass(): void {
+    if (!this.teacherClassTeacherId || !this.teacherClassId || this.saving()) return;
+    this.runMutation(
+      this.api.assignTeacherToClass(this.teacherClassTeacherId, this.teacherClassId),
+      'Enseignant affecté à la classe.',
+      () => this.toggleTeacherClassForm(),
+    );
+  }
+
+  protected unassignTeacherFromClass(teacherId: number, classId: number): void {
+    if (this.saving()) return;
+    this.runMutation(
+      this.api.unassignTeacherFromClass(teacherId, classId),
+      'Affectation enseignant-classe retirée.',
+    );
+  }
+
+  protected teacherName(teacherId: number): string {
+    const teacher = this.teacherClassOptions()?.teachers.find(item => item.id === teacherId);
+    return teacher ? `${teacher.firstName} ${teacher.lastName}` : 'Enseignant';
+  }
+
+  protected teacherClassName(classId: number): string {
+    const academicClass = this.teacherClassOptions()?.classes.find(item => item.id === classId);
+    return academicClass ? `${academicClass.filiereName} / ${academicClass.name}` : 'Classe';
+  }
+
+  protected transferTargetClasses(sourceClassId: number): CourseAssignmentClass[] {
+    return (this.teacherClassOptions()?.classes ?? this.assignmentClasses())
+      .filter(academicClass => academicClass.id !== sourceClassId);
+  }
+
+  protected cancelTransferSelection(): void {
+    this.transferStudentId.set(null);
+    this.transferTargetClassId = null;
   }
 
   protected assignedClassLabel(course: CourseAssignmentCourse): string {
@@ -238,6 +302,55 @@ export class FiliereManagementComponent implements OnInit {
     this.pending.set({ kind: 'student', id, name });
   }
 
+  protected beginTransfer(studentId: number): void {
+    this.transferTargetClassId = null;
+    this.transferStudentId.set(studentId);
+  }
+
+  protected askStudentTransfer(
+    studentId: number,
+    studentName: string,
+    sourceClassName: string,
+    targetClassId: number | null,
+  ): void {
+    if (!targetClassId || this.saving()) return;
+    const targetClass = this.teacherClassOptions()?.classes.find(item => item.id === targetClassId)
+      ?? this.assignmentClasses().find(item => item.id === targetClassId);
+    if (!targetClass) return;
+    this.pendingTransfer.set({
+      studentId,
+      studentName,
+      sourceClassName,
+      targetClassId,
+      targetClassName: `${targetClass.filiereName} / ${targetClass.name}`,
+    });
+  }
+
+  protected confirmStudentTransfer(): void {
+    const transfer = this.pendingTransfer();
+    if (!transfer || this.saving()) return;
+    this.runMutation(
+      this.api.transferStudent(transfer.studentId, transfer.targetClassId),
+      `${transfer.studentName} transféré(e) vers ${transfer.targetClassName}.`,
+      () => {
+        this.transferStudentId.set(null);
+        this.transferTargetClassId = null;
+      },
+    );
+  }
+
+  protected cancelStudentTransfer(): void {
+    if (this.saving()) return;
+    this.pendingTransfer.set(null);
+  }
+
+  protected studentTransferMessage(): string {
+    const transfer = this.pendingTransfer();
+    return transfer
+      ? `Confirmer le transfert de ${transfer.studentName} depuis ${transfer.sourceClassName} vers ${transfer.targetClassName} ?`
+      : '';
+  }
+
   protected confirmDelete(): void {
     const action = this.pending();
     if (!action || this.saving()) return;
@@ -298,6 +411,7 @@ export class FiliereManagementComponent implements OnInit {
       next: (result) => {
         this.saving.set(false);
         this.pending.set(null);
+        this.pendingTransfer.set(null);
         onSuccess?.(result);
         this.message.set({ type: 'success', text: successText });
         this.load();

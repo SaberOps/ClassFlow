@@ -59,6 +59,11 @@ export const routes: Routes = [
           .then(m => m.AdminAnnouncementsComponent)
       },
       {
+        path: 'request-documents',
+        loadComponent: () => import('./features/admin/request-documents/request-documents.component')
+          .then(m => m.RequestDocumentsAdminComponent)
+      },
+      {
         path: 'timetable',
         loadComponent: () =>
           import('./features/admin/timetable/admin-timetable.component')
@@ -94,6 +99,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', loadComponent: () => import('./features/teacher/dashboard/teacher-dashboard.component').then(m => m.TeacherDashboardComponent) },
       { path: 'courses', loadComponent: () => import('./features/teacher/courses/teacher-courses.component').then(m => m.TeacherCoursesComponent) },
+      { path: 'classes', loadComponent: () => import('./features/teacher/classes/teacher-classes.component').then(m => m.TeacherClassesComponent) },
       { path: 'messages', loadComponent: () => import('./features/teacher/messaging/teacher-messages.component').then(m => m.TeacherMessagesComponent) },
       { path: 'assignments', loadComponent: () => import('./features/teacher/assignments/teacher-assignments.component').then(m => m.TeacherAssignmentsComponent) },
       { path: 'timetable', loadComponent: () => import('./features/teacher/timetable/teacher-timetable.component').then(m => m.TeacherTimetableComponent) },

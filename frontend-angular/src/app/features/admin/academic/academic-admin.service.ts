@@ -32,10 +32,17 @@ export interface CourseAssignmentClass {
   filiereName: string;
 }
 
+export interface TeacherClassAssignmentOptions {
+  teachers: { id: number; firstName: string; lastName: string }[];
+  classes: CourseAssignmentClass[];
+  assignments: { teacherId: number; classId: number }[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class AcademicAdminService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/api/admin/filieres';
+  private readonly teacherClassBaseUrl = '/api/admin/teacher-class-assignments';
 
   list(): Observable<Filiere[]> {
     return this.http.get<Filiere[]>(this.baseUrl);
@@ -58,6 +65,18 @@ export class AcademicAdminService {
     return this.http.delete<void>(`${this.baseUrl}/course-assignments`, {
       params: { courseId, classId },
     });
+  }
+
+  teacherClassAssignmentOptions(): Observable<TeacherClassAssignmentOptions> {
+    return this.http.get<TeacherClassAssignmentOptions>(`${this.teacherClassBaseUrl}/options`);
+  }
+
+  assignTeacherToClass(teacherId: number, classId: number): Observable<void> {
+    return this.http.post<void>(this.teacherClassBaseUrl, { teacherId, classId });
+  }
+
+  unassignTeacherFromClass(teacherId: number, classId: number): Observable<void> {
+    return this.http.delete<void>(`${this.teacherClassBaseUrl}/${teacherId}/${classId}`);
   }
 
   createFiliere(name: string): Observable<Filiere> {
@@ -104,6 +123,10 @@ export class AcademicAdminService {
 
   deleteStudent(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/students/${id}`);
+  }
+
+  transferStudent(id: number, targetClassId: number): Observable<unknown> {
+    return this.http.put(`${this.baseUrl}/students/${id}/class`, { targetClassId, confirmed: true });
   }
 }
 

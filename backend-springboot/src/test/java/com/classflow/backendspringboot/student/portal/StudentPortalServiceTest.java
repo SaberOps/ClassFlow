@@ -1,6 +1,7 @@
 package com.classflow.backendspringboot.student.portal;
 
 import com.classflow.backendspringboot.common.exception.ConflictException;
+import com.classflow.backendspringboot.common.FileStorageService;
 import com.classflow.backendspringboot.user.Role;
 import com.classflow.backendspringboot.user.User;
 import com.classflow.backendspringboot.user.UserRepository;
@@ -20,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -34,11 +36,14 @@ class StudentPortalServiceTest {
     @Mock
     PasswordEncoder passwords;
 
+    @Mock
+    FileStorageService files;
+
     private StudentPortalService service;
 
     @BeforeEach
     void setUp() {
-        service = new StudentPortalService(jdbc, users, passwords);
+        service = new StudentPortalService(jdbc, users, passwords, files);
     }
 
     @Test
@@ -66,6 +71,26 @@ class StudentPortalServiceTest {
 
         assertTrue(student.isMustChangePassword());
         verify(passwords, never()).encode("weakpassword");
+    }
+
+    @Test
+    void profileUpdateRejectsMalformedPhoneBeforeWriting() {
+        User student = student();
+
+        assertThrows(ConflictException.class,
+                () -> service.updateProfile(student, new StudentPortalService.ProfileUpdate("call-me", null)));
+
+        verifyNoInteractions(jdbc);
+    }
+
+    @Test
+    void profileUpdateRejectsUnsafePhotoUrlBeforeWriting() {
+        User student = student();
+
+        assertThrows(ConflictException.class,
+                () -> service.updateProfile(student, new StudentPortalService.ProfileUpdate(null, "javascript:alert(1)")));
+
+        verifyNoInteractions(jdbc, files);
     }
 
     private static User student() {

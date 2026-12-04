@@ -3,6 +3,7 @@ package com.classflow.backendspringboot.student.portal;
 import com.classflow.backendspringboot.common.CurrentStudent;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -70,6 +71,10 @@ public class StudentPortalController {
         return service.teachers(currentStudent.require(auth));
     }
 
-    public record ProfileRequest(@Size(max=30) String phone, @Size(max=500) String photoUrl) {}
+    public record ProfileRequest(
+            @Size(max = 30)
+            @Pattern(regexp = "^(?:|\\+?[0-9](?:[0-9 ()-]{5,18}[0-9]))$")
+            String phone,
+            @Size(max = 500) String photoUrl) {}
     public record PasswordRequest(@NotBlank String currentPassword, @NotBlank @Size(min=10,max=72) String newPassword) {}
 }

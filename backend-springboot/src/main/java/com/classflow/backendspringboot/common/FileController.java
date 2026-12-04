@@ -1,6 +1,7 @@
 package com.classflow.backendspringboot.common;
 
 import com.classflow.backendspringboot.common.exception.NotFoundException;
+import com.classflow.backendspringboot.common.exception.ConflictException;
 import com.classflow.backendspringboot.user.UserRepository;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -46,6 +47,25 @@ public class FileController {
                 .contentType(type)
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.attachment().filename(file.fileName()).build().toString())
+                .body(file.content());
+    }
+
+    @GetMapping("/{id}/preview")
+    public ResponseEntity<byte[]> preview(@PathVariable long id, Authentication authentication) {
+        boolean admin = authentication.getAuthorities().stream()
+                .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
+        FileStorageService.FileDownload file = files.load(id, authentication.getName(), admin);
+        String lowerName = file.fileName().toLowerCase(java.util.Locale.ROOT);
+        MediaType type = lowerName.endsWith(".png")
+                ? MediaType.IMAGE_PNG
+                : lowerName.endsWith(".jpg") ? MediaType.IMAGE_JPEG : null;
+        if (type == null) {
+            throw new ConflictException("Only JPG and PNG files can be previewed");
+        }
+        return ResponseEntity.ok()
+                .contentType(type)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.inline().filename(file.fileName()).build().toString())
                 .body(file.content());
     }
 }

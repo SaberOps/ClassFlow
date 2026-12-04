@@ -31,6 +31,11 @@ export class StudentApiService {
   submit(id: number, body: { fileName: string; fileUrl: string; comment?: string }) {
     return this.http.post(`${this.base}/assignments/${id}/submissions`, body);
   }
+  uploadFile(file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<{ id: number; fileName: string; contentType?: string; url: string }>('/api/files', form);
+  }
   grades() { return this.http.get<GradeItem[]>(`${this.base}/assignments/grades`); }
   attendance() { return this.http.get<AttendanceOverview>(`${this.base}/attendance`); }
   timetableWeek(start: string) {

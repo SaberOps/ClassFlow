@@ -23,6 +23,7 @@ export class AdminLayoutComponent {
     { path: '/admin/courses', label: 'Catalogue des cours', icon: '▤' },
     { path: '/admin/filieres', label: 'Filières et classes', icon: '⌘' },
     { path: '/admin/users', label: 'Comptes utilisateurs', icon: '♙' },
+    { path: '/admin/request-documents', label: 'Documents administratifs', icon: '▧' },
     { path: '/admin/announcements', label: 'Annonces', icon: '▱' },
     { path: '/admin/timetable', label: 'Emploi du temps', icon: '▦' },
   ];
@@ -32,6 +33,7 @@ export class AdminLayoutComponent {
     if (path.startsWith('/admin/courses')) return 'Catalogue des cours';
     if (path.startsWith('/admin/filieres')) return 'Filières et classes';
     if (path.startsWith('/admin/users')) return 'Comptes utilisateurs';
+    if (path.startsWith('/admin/request-documents')) return 'Documents administratifs';
     if (path.startsWith('/admin/announcements')) return 'Annonces';
     if (path.startsWith('/admin/timetable')) return 'Emploi du temps';
     return 'Vue d’ensemble';

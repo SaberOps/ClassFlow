@@ -101,6 +101,68 @@
     </div>
   </section>
 
+  <section class="create-panel" aria-labelledby="teacher-class-title">
+    <div class="create-copy">
+      <p class="panel-kicker">AFFECTATIONS PÉDAGOGIQUES</p>
+      <h2 id="teacher-class-title">Affecter un enseignant à une classe</h2>
+      <p>Cette affectation est indépendante des cours et apparaît dans l’espace enseignant.</p>
+      <button
+        type="button"
+        class="btn btn-primary"
+        aria-controls="teacher-class-assignment-form"
+        [attr.aria-expanded]="teacherClassFormOpen()"
+        [disabled]="saving()"
+        (click)="toggleTeacherClassForm()"
+      >
+        {{ teacherClassFormOpen() ? 'Fermer le formulaire' : 'Nouvelle affectation' }}
+      </button>
+    </div>
+    <div id="teacher-class-assignment-form" class="form-content">
+      @if (teacherClassFormOpen()) {
+        <form class="inline-form" (ngSubmit)="assignTeacherToClass()">
+          <select
+            name="teacherClassTeacher"
+            required
+            aria-label="Enseignant à affecter"
+            [(ngModel)]="teacherClassTeacherId"
+          >
+            <option [ngValue]="null" disabled>Choisir un enseignant</option>
+            @for (teacher of teacherClassOptions()?.teachers ?? []; track teacher.id) {
+              <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+            }
+          </select>
+          <select
+            name="teacherClassTarget"
+            required
+            aria-label="Classe à affecter"
+            [(ngModel)]="teacherClassId"
+          >
+            <option [ngValue]="null" disabled>Choisir une classe</option>
+            @for (academicClass of teacherClassOptions()?.classes ?? []; track academicClass.id) {
+              <option [ngValue]="academicClass.id">{{ academicClass.filiereName }} · {{ academicClass.name }}</option>
+            }
+          </select>
+          <button class="btn btn-primary" type="submit"
+            [disabled]="saving() || !teacherClassTeacherId || !teacherClassId">
+            Affecter la classe
+          </button>
+        </form>
+      }
+    </div>
+    <div class="assigned-list">
+      <h3>Affectations enseignant-classe</h3>
+      @for (assignment of teacherClassOptions()?.assignments ?? []; track assignment.teacherId + '-' + assignment.classId) {
+        <div class="assigned-row">
+          <span><strong>{{ teacherName(assignment.teacherId) }}</strong><small>{{ teacherClassName(assignment.classId) }}</small></span>
+          <button type="button" class="link" [disabled]="saving()"
+            (click)="unassignTeacherFromClass(assignment.teacherId, assignment.classId)">Retirer</button>
+        </div>
+      } @empty {
+        <p class="muted">Aucune affectation enseignant-classe.</p>
+      }
+    </div>
+  </section>
+
   <section class="create-panel" aria-labelledby="create-filiere-title">
     <div class="create-copy">
       <p class="panel-kicker">NOUVEAU PARCOURS</p>
@@ -211,6 +273,30 @@
                       (click)="askDeleteStudent(student.id, student.firstName + ' ' + student.lastName)"
                       [disabled]="saving()"
                     >Supprimer</button>
+                    @if (academicClass.students.length > 1) {
+                      <button type="button" class="link" [disabled]="saving()"
+                        (click)="beginTransfer(student.id)">Transférer</button>
+                    }
+                    @if (transferStudentId() === student.id) {
+                      <div class="transfer-editor">
+                        <label>
+                          Nouvelle classe
+                          <select [(ngModel)]="transferTargetClassId"
+                            [ngModelOptions]="{standalone:true}" aria-label="Nouvelle classe de l’étudiant">
+                            <option [ngValue]="null" disabled>Choisir une classe</option>
+                            @for (target of transferTargetClasses(academicClass.id); track target.id) {
+                              <option [ngValue]="target.id">{{ target.filiereName }} · {{ target.name }}</option>
+                            }
+                          </select>
+                        </label>
+                        <button type="button" class="btn" [disabled]="saving() || !transferTargetClassId"
+                          (click)="askStudentTransfer(student.id, student.firstName + ' ' + student.lastName, filiere.name + ' / ' + academicClass.name, transferTargetClassId)">
+                          Continuer
+                        </button>
+                        <button type="button" class="link" [disabled]="saving()"
+                          (click)="cancelTransferSelection()">Annuler</button>
+                      </div>
+                    }
                   </li>
                 } @empty {
                   <li class="muted">Aucun étudiant dans cette classe.</li>
@@ -237,5 +323,15 @@
     [busy]="saving()"
     (confirmed)="confirmDelete()"
     (cancelled)="cancelDelete()"
+  />
+}
+@if (pendingTransfer()) {
+  <app-confirm-dialog
+    title="Confirmer le transfert"
+    [message]="studentTransferMessage()"
+    confirmLabel="Transférer l’étudiant"
+    [busy]="saving()"
+    (confirmed)="confirmStudentTransfer()"
+    (cancelled)="cancelStudentTransfer()"
   />
 }

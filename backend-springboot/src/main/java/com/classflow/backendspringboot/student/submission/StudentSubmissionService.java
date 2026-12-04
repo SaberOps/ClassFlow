@@ -2,6 +2,7 @@ package com.classflow.backendspringboot.student.submission;
 
 import com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository;
 import com.classflow.backendspringboot.common.AssignmentStatus;
+import com.classflow.backendspringboot.common.FileStorageService;
 import com.classflow.backendspringboot.common.exception.ConflictException;
 import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.student.assignment.Assignment;
@@ -18,14 +19,17 @@ public class StudentSubmissionService {
     private final AssignmentRepository assignments;
     private final SubmissionRepository submissions;
     private final EnrollmentRepository enrollments;
+    private final FileStorageService files;
 
     public StudentSubmissionService(
             AssignmentRepository assignments,
             SubmissionRepository submissions,
-            EnrollmentRepository enrollments) {
+            EnrollmentRepository enrollments,
+            FileStorageService files) {
         this.assignments = assignments;
         this.submissions = submissions;
         this.enrollments = enrollments;
+        this.files = files;
     }
 
     /**
@@ -52,15 +56,16 @@ public class StudentSubmissionService {
             if (!a.isAllowResubmit()) {
                 throw new ConflictException("Resubmission is not allowed for this assignment");
             }
-            if (a.getDueAt().isBefore(now)) {
+            if (!a.getDueAt().isAfter(now)) {
                 throw new ConflictException("Cannot replace submission after the deadline");
             }
             if (existing.getStatus() == AssignmentStatus.GRADED
                     || existing.getStatus() == AssignmentStatus.IN_REVIEW) {
                 throw new ConflictException("Submission is already under review or graded");
             }
-            existing.setFileName(request.fileName());
-            existing.setFileUrl(request.fileUrl());
+            FileStorageService.StoredFile uploaded = files.requireOwnedFile(request.fileUrl(), student.getId());
+            existing.setFileName(uploaded.fileName());
+            existing.setFileUrl(uploaded.url());
             existing.setComment(request.comment());
             existing.setSubmittedAt(now);
             existing.setStatus(AssignmentStatus.SUBMITTED);
@@ -68,16 +73,17 @@ public class StudentSubmissionService {
             return toDto(existing);
         }
 
-        if (a.getDueAt().isBefore(now)) {
+        if (!a.getDueAt().isAfter(now)) {
             throw new ConflictException("Deadline passed; submission refused");
         }
 
+        FileStorageService.StoredFile uploaded = files.requireOwnedFile(request.fileUrl(), student.getId());
         Submission sub = new Submission();
         sub.setAssignment(a);
         sub.setStudent(student);
         sub.setSubmittedAt(now);
-        sub.setFileName(request.fileName());
-        sub.setFileUrl(request.fileUrl());
+        sub.setFileName(uploaded.fileName());
+        sub.setFileUrl(uploaded.url());
         sub.setComment(request.comment());
         sub.setStatus(AssignmentStatus.SUBMITTED);
         submissions.save(sub);

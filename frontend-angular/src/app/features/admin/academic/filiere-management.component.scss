@@ -59,6 +59,11 @@ h2{margin:0;font-size:1.2rem}
 .student-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 3px;border-top:1px solid #e5e7eb}
 .student-list li>span{min-width:0}
 .student-list small{display:block;overflow-wrap:anywhere;margin-top:3px;color:#77788b;font-size:.78rem}
+.student-list .link{padding:5px 7px;border:0;border-radius:6px;background:none;color:#5145a8;font:inherit;font-size:.82rem;cursor:pointer}
+.student-list .link:focus-visible{outline:2px solid #8176cc;outline-offset:2px}
+.transfer-editor{display:flex;flex:1 0 100%;flex-wrap:wrap;align-items:end;gap:8px;padding:8px;border-radius:8px;background:#f2f1f8}
+.transfer-editor label{display:grid;flex:1 1 190px;gap:4px;color:#4b4967;font-size:.75rem;font-weight:700}
+.transfer-editor select{min-width:0;padding:8px;border:1px solid #d1d5db;border-radius:7px;background:#fff;color:#29284c;font:inherit;font-weight:400}
 .text-danger{padding:5px 7px;border:0;border-radius:6px;background:none;color:#b91c1c;font:inherit;font-size:.82rem;cursor:pointer}
 .empty,.empty-classes{color:#77788b;text-align:center}
-@media(max-width:700px){.page{padding:20px 14px}.create-panel{grid-template-columns:1fr}.filiere-header,.class-header{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:700px){.page{padding:20px 14px}.create-panel{grid-template-columns:1fr}.filiere-header,.class-header{align-items:flex-start;flex-wrap:wrap}.student-list li{flex-wrap:wrap}.student-list li>span{flex:1 1 100%}}

@@ -1,5 +1,6 @@
 package com.classflow.backendspringboot.student.portal;
 
+import com.classflow.backendspringboot.common.FileStorageService;
 import com.classflow.backendspringboot.common.exception.ConflictException;
 import com.classflow.backendspringboot.common.exception.NotFoundException;
 import com.classflow.backendspringboot.user.User;
@@ -9,23 +10,30 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.net.URI;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Service
 @Transactional(readOnly = true)
 public class StudentPortalService {
+    private static final Pattern PHONE = Pattern.compile("^\\+?[0-9](?:[0-9 ()-]{5,18}[0-9])$");
+
     private final JdbcTemplate jdbc;
     private final UserRepository users;
     private final PasswordEncoder passwords;
+    private final FileStorageService files;
 
-    public StudentPortalService(JdbcTemplate jdbc, UserRepository users, PasswordEncoder passwords) {
+    public StudentPortalService(
+            JdbcTemplate jdbc, UserRepository users, PasswordEncoder passwords, FileStorageService files) {
         this.jdbc = jdbc;
         this.users = users;
         this.passwords = passwords;
+        this.files = files;
     }
 
     public ProfileDto profile(User student) {
@@ -47,11 +55,45 @@ public class StudentPortalService {
 
     @Transactional
     public ProfileDto updateProfile(User student, ProfileUpdate request) {
+        if (request.phone() != null && !request.phone().isBlank()
+                && !PHONE.matcher(request.phone().trim()).matches()) {
+            throw new ConflictException("Phone number format is invalid");
+        }
+        String photoUrl = validatedPhotoUrl(student, request.photoUrl());
         jdbc.update("""
             INSERT INTO student_profiles(user_id,phone,photo_url) VALUES (?,?,?)
             ON DUPLICATE KEY UPDATE phone=VALUES(phone), photo_url=VALUES(photo_url)
-            """, student.getId(), request.phone(), request.photoUrl());
+            """, student.getId(), blankToNull(request.phone()), photoUrl);
         return profile(student);
+    }
+
+    private String validatedPhotoUrl(User student, String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        String photoUrl = value.trim();
+        if (photoUrl.length() > 500) {
+            throw new ConflictException("Photo URL must be no longer than 500 characters");
+        }
+        if (photoUrl.startsWith("/api/files/")) {
+            FileStorageService.StoredFile image = files.requireOwnedImage(photoUrl, student.getId());
+            return photoUrl.endsWith("/preview") ? photoUrl : image.url() + "/preview";
+        }
+        try {
+            URI uri = URI.create(photoUrl);
+            if (uri.isAbsolute() && uri.getHost() != null
+                    && ("http".equalsIgnoreCase(uri.getScheme())
+                    || "https".equalsIgnoreCase(uri.getScheme()))) {
+                return photoUrl;
+            }
+        } catch (IllegalArgumentException ex) {
+            throw new ConflictException("Photo must be an http(s) URL or an owned JPG/PNG upload");
+        }
+        throw new ConflictException("Photo must be an http(s) URL or an owned JPG/PNG upload");
+    }
+
+    private static String blankToNull(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
     }
 
     @Transactional

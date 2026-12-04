@@ -5,6 +5,9 @@ export type TeacherResourceType = 'TEXT' | 'LINK' | 'FILE';
 export interface TeacherCourse {
   id: number; code: string; title: string; description?: string; className?: string;
 }
+export interface TeacherClass {
+  id: number; name: string; filiereName: string; studentCount: number;
+}
 export interface TeacherCourseStudent {
   id: number; firstName: string; lastName: string; email: string;
 }
@@ -60,6 +63,7 @@ export class TeacherApiService {
   private readonly base = '/api/teacher';
 
   courses() { return this.http.get<TeacherCourse[]>(`${this.base}/courses`); }
+  classes() { return this.http.get<TeacherClass[]>(`${this.base}/classes`); }
   createCourse(body: { title: string; description?: string }) {
     return this.http.post<TeacherCourse>(`${this.base}/courses`, body);
   }

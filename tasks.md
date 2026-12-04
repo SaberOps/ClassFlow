@@ -25,8 +25,8 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] US09 Add student: generate and hash a secure one-time password, enforce first-login change, and reveal it only in the protected creation/reset response; admin screens display it. Backend suite (93 tests), focused Angular test, and production build passed; live manual E2E remains pending.
 - [ ] US10 Add teacher: required identity/subject assignments, unique email, temporary credential, access.
 - [ ] US11 Account lifecycle: edit/disable/delete confirmation; disabled login rejection; preserve history and referential integrity.
-- [-] US12 Programs/classes/student assignment: backend now creates classes with an initial student atomically, preserves non-empty classes on student deletion/transfer, and exposes a confirmed transfer endpoint. Full backend suite passed (92 tests); Angular build and 360px class-form check passed. Admin transfer UI and manual end-to-end verification remain pending.
-- [ ] US13 Assign teachers to classes: multi-class assignment, persisted workspace visibility and authorization.
+- [x] US12 Programs/classes/student assignment: class creation requires an initial student; admins can select a target class and confirm transfers. Backend validation prevents empty source classes; targeted academic tests pass and the 360px transfer flow was browser-checked with stubbed APIs. Live MySQL E2E remains pending.
+- [x] US13 Assign teachers to classes: added independent teacher/class assignment management, authenticated teacher class-list API, and teacher workspace page; service tests pass. Live MySQL persistence check remains pending.
 - [x] US14 Course catalog/enrollment: admin catalog CRUD/archiving, individual enrollment, teacher assignment, existing class enrollment, empty courses, and duplicate prevention implemented; targeted backend tests and Angular checks passed.
 - [ ] US20 Course content publish: text/files/links, format/size constraints, immediate enrolled-student visibility and access control.
 - [ ] US19 View content: enrolled-only, ordered publication, backend authorization.
@@ -35,7 +35,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] US21 Edit/delete content: course teacher ownership, confirmation, modification timestamp.
 - [ ] US26 Assignments: create/edit with title/instructions/attachment/required deadline and persistence.
 - [ ] US27 Student assignments: relevant work only, deadline/status, deadline order.
-- [ ] US28 Submissions: before-deadline upload/replacement, format/size, confirmation, documented configurable late policy.
+- [x] US28 Submissions: require a student-owned stored upload, trust the stored filename, enforce the existing type/size limit and reject late submissions/replacements (chosen late policy). Targeted service tests pass; live persistence remains pending.
 - [ ] US29 Teacher grading: submissions and missing work, grade/comment scale, ownership, persistence.
 - [ ] US30 Grade privacy: own grades/comments organized by subject, student isolation.
 - [ ] US35 Attendance: session roster, status and timestamp persistence.
@@ -47,21 +47,21 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] US47 Announcements: admin CRUD, target audience (all/program/class), date and recipient visibility.
 - [ ] US48 Notifications generation: relevant assignment deadlines/announcements/new or changed content, deduplication and configurable horizon.
 - [ ] US49 Notification center: per-user unread count, read/read-all, date order.
-- [ ] US52 Admin request documents: create/edit/delete/replace files with persistence and immediate availability.
+- [x] US52 Admin request documents: added admin-only CRUD/replacement API and UI over shared file storage; ownership and validation checks have focused tests. Live persistence and student visibility remain pending.
 - [ ] US53 Student request documents: descriptions and authorized downloads.
 - [ ] US56 Own profile: role-relevant identity, class/program/subjects, own-data access.
-- [ ] US57 Profile edits: permitted fields, immutable identity server-side, field/file validation and persistence.
+- [x] US57 Profile edits: validate student phone and photo URL; support owned JPG/PNG uploads and secure inline preview while keeping identity fields immutable. Targeted backend validation tests pass and the 360px phone edit flow was browser-checked.
 - [ ] US58 Teacher contacts: only teachers associated through student's courses, name/email/subjects.
-- [ ] US61 Responsive 360px+: navigation, forms, tables, timetable, alerts, submissions and profile usability.
+- [-] US61 Responsive 360px+: verified affected admin document/academic, teacher classes, student profile, and submission flows at 360px with no horizontal overflow; remaining V1 screens/tablet verification is pending.
 
 ## Cross-cutting verification
-- [ ] Review authentication, role access, ownership, student data privacy, validation, safe errors, file access and database constraints.
-- [ ] Add/fix backend unit and integration tests for audited workflows.
-- [ ] Add/fix frontend tests for routes, forms, error states and workflows.
-- [ ] Run database migration validation and check existing data compatibility.
-- [ ] Run backend tests/build, frontend tests/build/lint/type checks where configured; record actual outcomes.
-- [ ] Verify core integration workflows and 360px responsive behavior where environment supports it.
-- [ ] Reassess each V1 criterion, update story statuses/evidence in `docs/USER_STORIES_V1.md` and this file.
+- [-] Review authentication, role access, ownership, student data privacy, validation, safe errors, file access and database constraints for the six requested stories; broader V1 review remains pending.
+- [x] Add/fix backend unit and integration tests for audited workflows; the focused requested-workflow suite passes (37 tests).
+- [-] Add/fix frontend tests for routes, forms, error states and workflows; new service tests were added and test bundles compile, but Chrome is unavailable so Karma cases did not run.
+- [-] Confirm schema compatibility; no migration was needed because the required tables already exist, but live migration/data validation is blocked by unavailable MySQL.
+- [-] Run backend tests/build, frontend tests/build/lint/type checks where configured; focused backend and Angular production build pass, full DB-backed suite and Karma execution are environment-blocked.
+- [-] Verify core integration workflows and 360px responsive behavior where environment supports it; browser checks used mocked API responses, not live persistence.
+- [-] Reassess the six requested V1 stories and update their evidence in `docs/USER_STORIES_V1.md` and this file; the remaining stories still need review.
 - [ ] Confirm V2 stories were not implemented except unavoidable shared preparation; summarize remaining issues and verified completion rate.
 
 ## Current verification checkpoint (2026-11-29)
@@ -82,3 +82,13 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] Hiding class-course assignment, new program, announcement drafting, and timetable session forms behind their own buttons; verified collapsed/open/close states and contextual session creation in the browser, with no horizontal overflow at 360px. Angular production build passed.
 - [-] US45 day/week/month timetable views: integrated into student, teacher, and admin frontends; month data loads through the existing weekly APIs; today is highlighted. Angular production build passes. Manual browser review remains pending.
 - [-] US44 one-off timetable changes and cancellations: admin updates affect a single session row; delete now marks that occurrence cancelled; immediate notifications target enrolled students in the affected class and the assigned teacher. `AdminTimetableServiceTest` passed (7 tests); the full backend suite had 2 database connection errors (`BackendSpringbootApplicationTests`, `AdminTeacherPersistenceTest`) because MySQL was unavailable. Database-backed notification verification remains pending.
+
+## Requested stories verification checkpoint (2026-12-04)
+- [x] Added US52 admin request-document CRUD/replacement, US13 standalone teacher/class assignments and teacher visibility, US12 transfer confirmation UI, US28 owned-file submission validation, and US57 profile phone/photo validation with photo uploads.
+- [x] Targeted backend suite: 37 tests passed (0 failures/errors).
+- [x] Angular production build passed; Angular reported component-style budget warnings.
+- [x] Integrated-browser checks at 360px measured 345px document width on the inspected pages (admin request documents, admin academic assignments/transfers, teacher classes, student profile, and student submission). Transfer confirmation payload, profile phone validation/save, and mocked upload/submit flow were exercised.
+- [-] Full backend suite: 105 tests ran, 0 assertion failures, 3 context errors because MySQL was unreachable (`Connection refused`); database-backed persistence/context verification remains outstanding.
+- [-] Angular Karma specs compiled but could not execute because Chrome is absent at the configured path.
+- [ ] Re-run live database and browser end-to-end workflows when MySQL and a supported Karma browser are available; continue the remaining US61 tablet/all-screen audit.
+- [ ] Graphify could not be queried or updated because the CLI is unavailable in this environment.

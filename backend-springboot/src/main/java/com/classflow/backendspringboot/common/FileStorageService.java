@@ -10,11 +10,14 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
 public class FileStorageService {
     public static final long MAX_BYTES = 10L * 1024 * 1024;
     private static final Set<String> ALLOWED = Set.of("pdf", "docx", "pptx", "jpg", "png");
+    private static final Pattern FILE_URL = Pattern.compile("^/api/files/([1-9][0-9]*)$");
     private final JdbcTemplate jdbc;
 
     public FileStorageService(JdbcTemplate jdbc) {
@@ -80,7 +83,45 @@ public class FileStorageService {
         return count != null && count > 0;
     }
 
+    @Transactional(readOnly = true)
+    public StoredFile requireOwnedFile(String url, long ownerId) {
+        Matcher matcher = url == null ? null : FILE_URL.matcher(url);
+        if (matcher == null || !matcher.matches()) {
+            throw new ConflictException("Upload the file before submitting it");
+        }
+        long id;
+        try {
+            id = Long.parseLong(matcher.group(1));
+        } catch (NumberFormatException ex) {
+            throw new ConflictException("Uploaded file is invalid");
+        }
+        return jdbc.query("""
+                SELECT id,file_name,content_type
+                FROM uploaded_files
+                WHERE id=? AND owner_id=?
+                """, rs -> rs.next()
+                ? new StoredFile(rs.getLong("id"), rs.getString("file_name"),
+                    rs.getString("content_type"), "/api/files/" + rs.getLong("id"))
+                : throwOwnedFileNotFound(), id, ownerId);
+    }
+
+    public StoredFile requireOwnedImage(String url, long ownerId) {
+        String fileUrl = url != null && url.endsWith("/preview")
+                ? url.substring(0, url.length() - "/preview".length())
+                : url;
+        StoredFile file = requireOwnedFile(fileUrl, ownerId);
+        String lowerName = file.fileName().toLowerCase(Locale.ROOT);
+        if (!lowerName.endsWith(".jpg") && !lowerName.endsWith(".png")) {
+            throw new ConflictException("Profile photo must be a JPG or PNG image");
+        }
+        return file;
+    }
+
     private FileDownload throwNotFound() {
+        throw new NotFoundException("File not found");
+    }
+
+    private StoredFile throwOwnedFileNotFound() {
         throw new NotFoundException("File not found");
     }
 
