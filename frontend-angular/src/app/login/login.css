@@ -557,3 +557,141 @@
   0%, 35% { transform: translateX(-130%); }
   65%, 100% { transform: translateX(380%); }
 }
+
+/* ClassFlow 2026 visual system */
+:host {
+  color: #182230;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.login-page {
+  background: #f7f9fc;
+}
+
+.form-panel {
+  background: #fff;
+}
+
+.welcome-panel {
+  background:
+    linear-gradient(180deg, rgb(11 74 168 / 8%), transparent 40%),
+    linear-gradient(145deg, #175cd3 0%, #1948a3 58%, #123681 100%);
+}
+
+.welcome-panel::after {
+  border-color: rgb(255 255 255 / 14%);
+  box-shadow: 0 0 0 42px rgb(255 255 255 / 5%), 0 0 0 84px rgb(255 255 255 / 4%);
+}
+
+.brand-mark,
+.mobile-brand .brand-mark {
+  border-color: rgb(255 255 255 / 38%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 10%);
+  transform: none;
+  animation: none;
+}
+
+.brand-mark span,
+.mobile-brand .brand-mark span {
+  background: #9ee3d7;
+}
+
+.form-eyebrow,
+.eyebrow {
+  color: #175cd3;
+}
+
+.welcome-copy h1 {
+  max-width: 560px;
+  font-size: clamp(46px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -3.5px;
+}
+
+.welcome-description {
+  color: #e5edff;
+  font-size: 18px;
+}
+
+.login-content h2 {
+  color: #182230;
+  font-weight: 700;
+}
+
+.form-intro {
+  color: #667085;
+  font-size: 15px;
+}
+
+.login-form label,
+.password-label label {
+  color: #344054;
+  font-size: 14px;
+}
+
+.login-form > input,
+.password-field {
+  height: 52px;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 3%);
+}
+
+.login-form > input:focus,
+.password-field:focus-within {
+  border-color: #84adff;
+  box-shadow: 0 0 0 4px rgb(23 92 211 / 10%);
+}
+
+.password-hint {
+  color: #175cd3;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.visibility-button {
+  color: #475467;
+  font-size: 13px;
+}
+
+.submit-button {
+  height: 54px;
+  border-radius: 10px;
+  background: #175cd3;
+  box-shadow: 0 8px 16px rgb(23 92 211 / 16%);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.submit-button::before {
+  display: none;
+}
+
+.submit-button:hover {
+  background: #0b4aa8;
+  transform: translateY(-1px);
+}
+
+.submit-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.help-note {
+  border: 1px solid #eaecf0;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.help-icon {
+  border-color: #b2ddf5;
+  color: #175cd3;
+  background: #eff8ff;
+}
+
+.help-note p,
+.legal-note {
+  color: #667085;
+}

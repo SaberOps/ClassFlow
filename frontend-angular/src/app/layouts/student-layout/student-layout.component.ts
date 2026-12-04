@@ -71,10 +71,7 @@ import { StudentApiService } from '../../core/services/student-api.service';
     .layout {
       display: flex;
       min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 94% 0%, rgb(210 205 255 / 27%), transparent 34%),
-        radial-gradient(ellipse at 4% 92%, rgb(115 104 213 / 8%), transparent 38%),
-        #f7f7fc;
+      background: #f5f7fb;
     }
 
     aside {
@@ -88,10 +85,8 @@ import { StudentApiService } from '../../core/services/student-api.service';
       overflow-y: auto;
       padding: 23px 15px 16px;
       color: #e6e4fa;
-      background:
-        radial-gradient(ellipse at 82% 18%, rgb(170 155 255 / 20%), transparent 34%),
-        linear-gradient(155deg, #393575 0%, #2d2b63 58%, #252447 100%);
-      box-shadow: 8px 0 34px rgb(47 43 112 / 10%);
+      background: linear-gradient(180deg, #123b74 0%, #0f2f5e 100%);
+      box-shadow: 8px 0 34px rgb(16 24 40 / 8%);
     }
 
     .brand {

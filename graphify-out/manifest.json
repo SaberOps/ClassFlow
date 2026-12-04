@@ -918,10 +918,10 @@
     "semantic_hash": "c81f18aa591a3827f083cb15b5f52052"
   },
   "frontend-angular/angular.json": {
-    "mtime": 1794891749.5776577,
-    "seen": 1795966231.9643285,
-    "ast_hash": "91b7800af4d5ea0eb95c76b8dbe94787",
-    "semantic_hash": "91b7800af4d5ea0eb95c76b8dbe94787"
+    "mtime": 1796399279.2480876,
+    "seen": 1796399846.4332073,
+    "ast_hash": "79ef449f8ae934fd4ff514a409f800bd",
+    "semantic_hash": ""
   },
   "frontend-angular/package.json": {
     "mtime": 1794891749.5878513,
@@ -955,9 +955,9 @@
     "semantic_hash": "762134f4fa0732818b1ee6532955e410"
   },
   "frontend-angular/src/app/app.routes.ts": {
-    "mtime": 1795967347.639408,
-    "seen": 1795978125.4480069,
-    "ast_hash": "ca336f16a12c5a081b9f6a952f70f02b",
+    "mtime": 1796399725.9210691,
+    "seen": 1796399846.4354174,
+    "ast_hash": "dd55be3e9b0e86ae8e1750532f4ae1e5",
     "semantic_hash": ""
   },
   "frontend-angular/src/app/auth/auth.service.spec.ts": {
@@ -1279,16 +1279,16 @@
     "semantic_hash": ""
   },
   "frontend-angular/src/app/layouts/student-layout/student-layout.component.ts": {
-    "mtime": 1794940395.1653774,
-    "seen": 1795966232.0189493,
-    "ast_hash": "07a44fa415b7ba6f8f36e7bf6d93e1a0",
-    "semantic_hash": "07a44fa415b7ba6f8f36e7bf6d93e1a0"
+    "mtime": 1796399143.045009,
+    "seen": 1796399253.3829737,
+    "ast_hash": "6bd5f86ca5415ce2b285135dba47861c",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/layouts/teacher-layout/teacher-layout.component.ts": {
-    "mtime": 1794940395.1663742,
-    "seen": 1795966232.0197706,
-    "ast_hash": "a7a2bd1081a17c4d0d4540b1ee8940f9",
-    "semantic_hash": "a7a2bd1081a17c4d0d4540b1ee8940f9"
+    "mtime": 1796399143.079126,
+    "seen": 1796399253.3829806,
+    "ast_hash": "57131c7b78fb34254dd7c791a7b72811",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/login/login.spec.ts": {
     "mtime": 1794940395.1744504,
@@ -1377,12 +1377,6 @@
     "ast_hash": "1f31f0e4d6a7b594d17c1e596c93528c",
     "semantic_hash": "1f31f0e4d6a7b594d17c1e596c93528c"
   },
-  "student-feed.component.ts": {
-    "mtime": 1795964766.5447862,
-    "seen": 1795966232.031069,
-    "ast_hash": "af167afe09fb8bbbe5a9d0f588416edd",
-    "semantic_hash": "af167afe09fb8bbbe5a9d0f588416edd"
-  },
   "backend-springboot/src/test/java/com/classflow/backendspringboot/admin/announcement/AdminAnnouncementControllerTest.java": {
     "mtime": 1795975489.421291,
     "seen": 1795978125.4285765,
@@ -1408,9 +1402,9 @@
     "semantic_hash": ""
   },
   "docs/USER_STORIES_V1.md": {
-    "mtime": 1795981676.8486562,
-    "seen": 1795984286.8459089,
-    "ast_hash": "9782a2bb7f9b74fa5cc0c71be4595ba9",
+    "mtime": 1796240488.4237266,
+    "seen": 1796399253.387185,
+    "ast_hash": "c8d42a7d1303fa6d23559e51a2572a24",
     "semantic_hash": ""
   },
   "frontend-angular/README.md": {
@@ -1462,9 +1456,9 @@
     "semantic_hash": ""
   },
   "frontend-angular/src/app/role-home/role-dashboard.html": {
-    "mtime": 1794940395.1783745,
-    "seen": 1795978125.5086107,
-    "ast_hash": "c5193693da3cdfe78c6e24b39aee7d7e",
+    "mtime": 1796399115.266605,
+    "seen": 1796399253.3902113,
+    "ast_hash": "a1b1db051eefa932daa87c926e45735a",
     "semantic_hash": ""
   },
   "frontend-angular/src/app/role-home/role-home.html": {
@@ -1474,15 +1468,15 @@
     "semantic_hash": ""
   },
   "frontend-angular/src/index.html": {
-    "mtime": 1794891749.8114047,
-    "seen": 1795978125.5086231,
-    "ast_hash": "2f56a1c9598caf211de6da5ddab6d1b3",
+    "mtime": 1796400746.0564878,
+    "seen": 1796400776.509516,
+    "ast_hash": "cf3beb9c1d48a67a789e604068e4ef8f",
     "semantic_hash": ""
   },
   "tasks.md": {
-    "mtime": 1795985777.6549363,
-    "seen": 1795985997.0594394,
-    "ast_hash": "ab609918eb277d1aa24e1e1d68807306",
+    "mtime": 1796400746.1070118,
+    "seen": 1796400776.5095255,
+    "ast_hash": "de90fb35b541eeeb9d1e566ede9a53e8",
     "semantic_hash": ""
   },
   "frontend-angular/public/logos/FST_logo.png": {
@@ -1525,6 +1519,12 @@
     "mtime": 1795985833.5058935,
     "seen": 1795985996.96841,
     "ast_hash": "436986e313c06d1aa660ef8f0d981e93",
+    "semantic_hash": ""
+  },
+  "frontend-angular/public/classflow-logo.svg": {
+    "mtime": 1796400746.0094836,
+    "seen": 1796400776.509531,
+    "ast_hash": "1b3d917dabf4921be14c7d13d15efcb2",
     "semantic_hash": ""
   },
   "frontend-angular/package-lock.json": {
