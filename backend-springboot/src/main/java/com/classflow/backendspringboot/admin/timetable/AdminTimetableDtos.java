@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 public final class AdminTimetableDtos {
@@ -59,4 +60,6 @@ public final class AdminTimetableDtos {
             boolean cancelled) {}
 
     public record WeekResponse(List<SessionItem> sessions) {}
+
+    public record RangeResponse(LocalDate from, LocalDate to, List<SessionItem> sessions) {}
 }

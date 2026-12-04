@@ -18,6 +18,7 @@ import { TeacherApiService } from '../../core/services/teacher-api.service';
         <nav aria-label="Navigation enseignant">
           <a routerLink="/teacher/dashboard" routerLinkActive="on" [routerLinkActiveOptions]="{exact:true}"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-text">Vue d’ensemble</span></a>
           <a routerLink="/teacher/courses" routerLinkActive="on"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-text">Mes cours</span></a>
+          <a routerLink="/teacher/messages" routerLinkActive="on"><span class="nav-icon" aria-hidden="true">✉</span><span class="nav-text">Messages</span></a>
           <a routerLink="/teacher/assignments" routerLinkActive="on"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-text">Devoirs &amp; notes</span></a>
           <a routerLink="/teacher/timetable" routerLinkActive="on"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-text">Emploi du temps</span></a>
           <a routerLink="/teacher/attendance" routerLinkActive="on"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-text">Présences</span></a>

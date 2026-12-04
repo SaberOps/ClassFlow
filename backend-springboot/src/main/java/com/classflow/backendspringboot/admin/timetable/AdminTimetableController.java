@@ -40,6 +40,14 @@ public class AdminTimetableController {
         return service.week(start, filiereId);
     }
 
+    @GetMapping("/range")
+    public AdminTimetableDtos.RangeResponse range(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            @RequestParam Long filiereId) {
+        return service.range(from, to, filiereId);
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AdminTimetableDtos.SessionItem create(

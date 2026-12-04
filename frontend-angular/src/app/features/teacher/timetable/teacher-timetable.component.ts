@@ -1,15 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { forkJoin, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { TeacherApiService, TeacherSession } from '../../../core/services/teacher-api.service';
 import {
   TimetableView,
+  calendarDates,
   localDateKey,
   shiftTimetableDate,
   startOfTimetableWeek,
-  timetableDays,
-  weeksToLoad
+  timetableDays
 } from '../../../shared/timetable/timetable-calendar';
 
 @Component({
@@ -170,12 +170,12 @@ export class TeacherTimetableComponent implements OnInit, OnDestroy {
     this.activeRequest?.unsubscribe();
     this.loading.set(true);
     this.error.set('');
-    const weeks = weeksToLoad(this.anchorDate(), this.view());
-    this.activeRequest = forkJoin(weeks.map(week => this.api.timetableWeek(localDateKey(week)))).subscribe({
-      next: responses => {
-        const sessions = new Map<number, TeacherSession>();
-        for (const response of responses) for (const session of response.sessions) sessions.set(session.id, session);
-        this.sessions.set([...sessions.values()].sort((a, b) => a.startsAt.localeCompare(b.startsAt)));
+    const dates = calendarDates(this.anchorDate(), this.view());
+    const from = localDateKey(dates[0]);
+    const to = localDateKey(dates[dates.length - 1]);
+    this.activeRequest = this.api.timetableRange(from, to).subscribe({
+      next: response => {
+        this.sessions.set(response.sessions.sort((a, b) => a.startsAt.localeCompare(b.startsAt)));
         this.loading.set(false);
       },
       error: () => {

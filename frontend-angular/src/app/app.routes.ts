@@ -68,7 +68,6 @@ export const routes: Routes = [
   },
   {
     path: 'admin/teachers/new',
-    canActivate: [adminGuard],
     pathMatch: 'full',
     redirectTo: 'admin/users/new'
   },
@@ -89,6 +88,7 @@ export const routes: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
       { path: 'dashboard', loadComponent: () => import('./features/teacher/dashboard/teacher-dashboard.component').then(m => m.TeacherDashboardComponent) },
       { path: 'courses', loadComponent: () => import('./features/teacher/courses/teacher-courses.component').then(m => m.TeacherCoursesComponent) },
+      { path: 'messages', loadComponent: () => import('./features/teacher/messaging/teacher-messages.component').then(m => m.TeacherMessagesComponent) },
       { path: 'assignments', loadComponent: () => import('./features/teacher/assignments/teacher-assignments.component').then(m => m.TeacherAssignmentsComponent) },
       { path: 'timetable', loadComponent: () => import('./features/teacher/timetable/teacher-timetable.component').then(m => m.TeacherTimetableComponent) },
       { path: 'attendance', loadComponent: () => import('./features/teacher/attendance/teacher-attendance.component').then(m => m.TeacherAttendanceComponent) },

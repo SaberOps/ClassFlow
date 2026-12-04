@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { TeacherApiService, TeacherCourse, TeacherResource } from '../../../core/services/teacher-api.service';
+import {
+  TeacherApiService, TeacherCourse, TeacherCourseTask, TeacherResource
+} from '../../../core/services/teacher-api.service';
 import { TeacherCoursesComponent } from './teacher-courses.component';
 
 describe('TeacherCoursesComponent', () => {
@@ -16,15 +18,20 @@ describe('TeacherCoursesComponent', () => {
 
   beforeEach(() => {
     api = jasmine.createSpyObj<TeacherApiService>('TeacherApiService', [
-      'courses', 'createCourse', 'courseStudents', 'resources', 'createResource', 'updateResource', 'deleteResource', 'uploadFile'
+      'courses', 'createCourse', 'courseStudents', 'resources', 'createResource', 'updateResource', 'deleteResource',
+      'courseTasks', 'createCourseTask', 'updateCourseTask', 'deleteCourseTask', 'uploadFile'
     ]);
     api.courses.and.returnValue(of(courses));
     api.createCourse.and.returnValue(of({ id: 303, code: 'CF-303', title: 'Biologie' }));
     api.courseStudents.and.returnValue(of([{ id: 2, firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.test' }]));
     api.resources.and.returnValue(of([]));
+    api.courseTasks.and.returnValue(of([]));
     api.createResource.and.returnValue(of({} as TeacherResource));
     api.updateResource.and.returnValue(of({} as TeacherResource));
     api.deleteResource.and.returnValue(of(void 0));
+    api.createCourseTask.and.returnValue(of({} as TeacherCourseTask));
+    api.updateCourseTask.and.returnValue(of({} as TeacherCourseTask));
+    api.deleteCourseTask.and.returnValue(of(void 0));
     api.uploadFile.and.returnValue(of({ id: 1, fileName: 'cours.pdf', url: '/api/files/1' }));
 
     TestBed.configureTestingModule({
@@ -78,5 +85,44 @@ describe('TeacherCoursesComponent', () => {
 
     expect(api.courseStudents).toHaveBeenCalledWith(303);
     expect(component.roster().map(student => student.email)).toEqual(['ada@example.test']);
+  });
+
+  it('creates, updates, and deletes tasks for the selected course', () => {
+    const task: TeacherCourseTask = {
+      id: 301, courseId: 101, title: 'Réviser le chapitre', description: 'Exercices 1 à 3',
+      dueAt: '2026-12-10T12:00:00Z', createdAt: '2026-12-01T10:00:00Z'
+    };
+    const updatedTask = { ...task, title: 'Réviser les chapitres 1 et 2' };
+    api.createCourseTask.and.returnValue(of(task));
+    api.updateCourseTask.and.returnValue(of(updatedTask));
+
+    expect(api.courseTasks).toHaveBeenCalledWith(101);
+    component.newTask();
+    component.taskTitle = task.title;
+    component.taskDescription = task.description ?? '';
+    component.taskDueAt = '2026-12-10T12:00';
+    component.saveTask();
+
+    expect(api.createCourseTask).toHaveBeenCalledWith(101, {
+      title: task.title,
+      description: task.description ?? undefined,
+      dueAt: new Date('2026-12-10T12:00').toISOString()
+    });
+    expect(component.tasks()).toEqual([task]);
+
+    component.editTask(task);
+    component.taskTitle = updatedTask.title;
+    component.saveTask();
+
+    expect(api.updateCourseTask).toHaveBeenCalledWith(101, task.id, jasmine.objectContaining({
+      title: updatedTask.title
+    }));
+    expect(component.tasks()).toEqual([updatedTask]);
+
+    spyOn(window, 'confirm').and.returnValue(true);
+    component.deleteTask(updatedTask);
+
+    expect(api.deleteCourseTask).toHaveBeenCalledWith(101, task.id);
+    expect(component.tasks()).toEqual([]);
   });
 });

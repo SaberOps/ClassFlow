@@ -8,6 +8,13 @@ export interface TeacherCourse {
 export interface TeacherCourseStudent {
   id: number; firstName: string; lastName: string; email: string;
 }
+export interface TeacherCourseTask {
+  id: number; courseId: number; title: string; description?: string | null; dueAt: string; createdAt: string;
+}
+export interface TeacherMessage {
+  id: number; courseId: number; senderId: number; senderName: string;
+  body: string; sentAt: string; readAt?: string | null;
+}
 export interface TeacherResource {
   id: number; courseId: number; title: string; resourceType: TeacherResourceType;
   contentBody?: string; fileName: string; fileUrl: string; publishedAt: string; updatedAt?: string;
@@ -59,6 +66,15 @@ export class TeacherApiService {
   courseStudents(courseId: number) {
     return this.http.get<TeacherCourseStudent[]>(`${this.base}/courses/${courseId}/students`);
   }
+  teacherConversation(courseId: number, studentId: number) {
+    const params = new HttpParams()
+      .set('courseId', String(courseId))
+      .set('studentId', String(studentId));
+    return this.http.get<TeacherMessage[]>(`${this.base}/messages`, { params });
+  }
+  replyToStudent(body: { courseId: number; studentId: number; body: string }) {
+    return this.http.post<TeacherMessage>(`${this.base}/messages`, body);
+  }
   uploadFile(file: File) {
     const form = new FormData();
     form.append('file', file);
@@ -66,6 +82,18 @@ export class TeacherApiService {
   }
   resources(courseId: number) {
     return this.http.get<TeacherResource[]>(`${this.base}/courses/${courseId}/content`);
+  }
+  courseTasks(courseId: number) {
+    return this.http.get<TeacherCourseTask[]>(`${this.base}/courses/${courseId}/tasks`);
+  }
+  createCourseTask(courseId: number, body: { title: string; description?: string; dueAt: string }) {
+    return this.http.post<TeacherCourseTask>(`${this.base}/courses/${courseId}/tasks`, body);
+  }
+  updateCourseTask(courseId: number, taskId: number, body: { title: string; description?: string; dueAt: string }) {
+    return this.http.put<TeacherCourseTask>(`${this.base}/courses/${courseId}/tasks/${taskId}`, body);
+  }
+  deleteCourseTask(courseId: number, taskId: number) {
+    return this.http.delete<void>(`${this.base}/courses/${courseId}/tasks/${taskId}`);
   }
   createResource(courseId: number, body: Partial<TeacherResource>) {
     return this.http.post<TeacherResource>(`${this.base}/courses/${courseId}/content`, body);
@@ -94,6 +122,10 @@ export class TeacherApiService {
     return this.http.get<{ sessions: TeacherSession[] }>(`${this.base}/timetable/week`, {
       params: new HttpParams().set('start', start)
     });
+  }
+  timetableRange(from: string, to: string) {
+    return this.http.get<{ from: string; to: string; sessions: TeacherSession[] }>(
+      `${this.base}/timetable/range`, { params: { from, to } });
   }
   roster(sessionId: number) {
     return this.http.get<TeacherRoster>(`${this.base}/sessions/${sessionId}/attendance`);

@@ -1,6 +1,7 @@
 package com.classflow.backendspringboot.student.timetable;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 public final class TimetableDtos {
@@ -22,4 +23,6 @@ public final class TimetableDtos {
     ) {}
 
     public record WeekResponse(List<SessionItem> sessions) {}
+
+    public record RangeResponse(LocalDate from, LocalDate to, List<SessionItem> sessions) {}
 }

@@ -40,3 +40,20 @@ app-teacher-courses .class-tab.active .tab-arrow{color:#625aa3}
 @media(prefers-reduced-motion:reduce){
   app-teacher-courses .class-tab{transition:none}
 }
+app-teacher-courses .resource-actions button:disabled{opacity:.5;cursor:wait}
+app-teacher-courses .task-section{margin-top:27px;padding-top:22px;border-top:1px solid #efedf5}
+app-teacher-courses .task-section .list-head{align-items:flex-start}
+app-teacher-courses .task-section .list-head h2{font-size:1.04rem}
+app-teacher-courses .task-section>.list-head .primary{flex:0 0 auto}
+app-teacher-courses .task-editor{margin-top:14px}
+app-teacher-courses .task-editor h3{margin:0;color:#34324f;font-size:.95rem}
+app-teacher-courses .task-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #efedf5}
+app-teacher-courses .task-copy{min-width:0;flex:1}
+app-teacher-courses .task-copy h3{margin:0;color:#393750;font-size:.84rem}
+app-teacher-courses .task-copy p{margin:6px 0;color:#68667c;font-size:.76rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+app-teacher-courses .task-copy small{display:block;margin-top:7px;color:#858297;font-size:.68rem}
+@media(max-width:680px){
+  app-teacher-courses .task-section .list-head{flex-wrap:wrap}
+  app-teacher-courses .task-item{flex-wrap:wrap}
+  app-teacher-courses .task-item .resource-actions{width:100%;margin-left:0}
+}

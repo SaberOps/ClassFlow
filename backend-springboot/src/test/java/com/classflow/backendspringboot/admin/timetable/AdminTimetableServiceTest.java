@@ -19,6 +19,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -120,6 +121,21 @@ class AdminTimetableServiceTest {
     }
 
     @Test
+    void rejectsDatesOutsideDatabaseTimestampRange() {
+        AdminTimetableDtos.SessionRequest request = new AdminTimetableDtos.SessionRequest(
+                1L, 2L, 3L,
+                Instant.parse("1111-11-11T11:11:00Z"),
+                Instant.parse("2222-02-22T11:11:00Z"),
+                "B12");
+
+        IllegalArgumentException error = assertThrows(
+                IllegalArgumentException.class, () -> service.create(request));
+
+        assertEquals("Session dates must be between 1970-01-01 and 2038-01-19", error.getMessage());
+        verifyNoInteractions(courses, classes, users, sessions, notifications);
+    }
+
+    @Test
     void adminCanAssignAnActiveTeacherToACourseSession() {
         User scheduledTeacher = teacher(3L);
         Course course = course(1L, scheduledTeacher);
@@ -165,6 +181,25 @@ class AdminTimetableServiceTest {
 
         assertTrue(error.getMessage().contains("not assigned together"));
         verify(sessions, never()).save(any());
+    }
+
+    @Test
+    void rangeLoadsFiliereSessionsInOneDateWindow() {
+        LocalDate from = LocalDate.of(2026, 12, 1);
+        LocalDate to = LocalDate.of(2027, 1, 11);
+        when(sessions.findForFiliereBetween(8L,
+                Instant.parse("2026-12-01T00:00:00Z"),
+                Instant.parse("2027-01-12T00:00:00Z"))).thenReturn(List.of());
+
+        AdminTimetableDtos.RangeResponse response = service.range(from, to, 8L);
+
+        assertEquals(from, response.from());
+        assertEquals(to, response.to());
+        assertTrue(response.sessions().isEmpty());
+        verify(sessions).findForFiliereBetween(8L,
+                Instant.parse("2026-12-01T00:00:00Z"),
+                Instant.parse("2027-01-12T00:00:00Z"));
+        verifyNoMoreInteractions(sessions);
     }
 
     private void prepareValidOptions(Course course, AcademicClass academicClass, User teacher) {

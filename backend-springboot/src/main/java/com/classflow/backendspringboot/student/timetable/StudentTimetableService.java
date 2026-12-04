@@ -4,10 +4,9 @@ import com.classflow.backendspringboot.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.Comparator;
+import java.util.List;
 
 @Service
 public class StudentTimetableService {
@@ -20,9 +19,20 @@ public class StudentTimetableService {
 
     @Transactional(readOnly = true)
     public TimetableDtos.WeekResponse week(User student, LocalDate start) {
-        Instant from = start.atStartOfDay().toInstant(ZoneOffset.UTC);
-        Instant to = start.plusDays(7).atStartOfDay().toInstant(ZoneOffset.UTC);
-        var items = sessions.findForStudentClassBetween(student.getId(), from, to).stream()
+        var dateRange = new TimetableDateRange(start, start.plusDays(6));
+        return new TimetableDtos.WeekResponse(sessionsForRange(student, dateRange));
+    }
+
+    @Transactional(readOnly = true)
+    public TimetableDtos.RangeResponse range(User student, LocalDate from, LocalDate to) {
+        var dateRange = new TimetableDateRange(from, to);
+        return new TimetableDtos.RangeResponse(from, to, sessionsForRange(student, dateRange));
+    }
+
+    private List<TimetableDtos.SessionItem> sessionsForRange(
+            User student, TimetableDateRange dateRange) {
+        return sessions.findForStudentClassBetween(
+                student.getId(), dateRange.startInclusive(), dateRange.endExclusive()).stream()
                 .sorted(Comparator.comparing(TimetableSession::getStartsAt))
                 .map(s -> new TimetableDtos.SessionItem(
                         s.getId(),
@@ -38,7 +48,6 @@ public class StudentTimetableService {
                         s.isLastMinuteChange(),
                         s.getChangeNote()))
                 .toList();
-        return new TimetableDtos.WeekResponse(items);
     }
 
     private static String teacherName(TimetableSession session) {
