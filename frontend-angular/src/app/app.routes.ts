@@ -68,7 +68,6 @@ export const routes: Routes = [
   },
   {
     path: 'admin/teachers/new',
-    canActivate: [adminGuard],
     pathMatch: 'full',
     redirectTo: 'admin/users/new'
   },

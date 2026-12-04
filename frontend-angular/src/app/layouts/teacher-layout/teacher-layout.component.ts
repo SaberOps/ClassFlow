@@ -41,8 +41,8 @@ import { TeacherApiService } from '../../core/services/teacher-api.service';
   styles: [`
     :host{display:block;min-height:100vh;color:#292a4d;font-family:Inter,"Segoe UI",Arial,sans-serif}
     *{box-sizing:border-box}
-    .layout{display:flex;min-height:100vh;background:radial-gradient(ellipse at 94% 0%,rgb(210 205 255 / 27%),transparent 34%),radial-gradient(ellipse at 4% 92%,rgb(115 104 213 / 8%),transparent 38%),#f7f7fc}
-    aside{position:sticky;top:0;display:flex;width:258px;height:100vh;flex:0 0 auto;flex-direction:column;overflow-y:auto;padding:23px 15px 16px;color:#e6e4fa;background:radial-gradient(ellipse at 82% 18%,rgb(170 155 255 / 20%),transparent 34%),linear-gradient(155deg,#393575 0%,#2d2b63 58%,#252447 100%);box-shadow:8px 0 34px rgb(47 43 112 / 10%)}
+    .layout{display:flex;min-height:100vh;background:#f5f7fb}
+    aside{position:sticky;top:0;display:flex;width:258px;height:100vh;flex:0 0 auto;flex-direction:column;overflow-y:auto;padding:23px 15px 16px;color:#e8f1ff;background:linear-gradient(180deg,#123b74 0%,#0f2f5e 100%);box-shadow:8px 0 34px rgb(16 24 40 / 8%)}
     .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 27px;color:#fff;font-size:17px;font-weight:750;letter-spacing:-.5px;text-decoration:none}
     .brand small,.mobile-brand small{display:block;margin-top:3px;color:#c0bddf;font-size:8px;font-weight:700;letter-spacing:1.4px}
     .brand-mark,.mobile-mark{display:grid;width:34px;height:34px;flex:0 0 auto;grid-template-columns:repeat(2,1fr);gap:3px;padding:5px;border:1px solid rgb(255 255 255 / 32%);border-radius:10px;background:rgb(255 255 255 / 7%);box-shadow:0 6px 18px rgb(8 7 38 / 14%);transform:rotate(-6deg)}

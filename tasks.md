@@ -61,7 +61,7 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [ ] Run database migration validation and check existing data compatibility.
 - [ ] Run backend tests/build, frontend tests/build/lint/type checks where configured; record actual outcomes.
 - [ ] Verify core integration workflows and 360px responsive behavior where environment supports it.
-- [ ] Reassess each V1 criterion, update story statuses/evidence in `docs/USER_STORIES_V1.md` and this file.
+- [-] Reassess each V1 criterion, update story statuses/evidence in `docs/USER_STORIES_V1.md` and this file.
 - [ ] Confirm V2 stories were not implemented except unavoidable shared preparation; summarize remaining issues and verified completion rate.
 
 ## Current verification checkpoint (2026-11-29)
@@ -73,6 +73,23 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] Re-run backend persistence/context tests with MySQL available; all passed. Frontend tests remain blocked because Chrome is absent and the Edge headless fallback cannot start in this environment.
 - [ ] Audit all 37 stories end-to-end; current story statuses remain pending and none is considered complete solely from source presence or the passing frontend build.
 
+## Verification checkpoint (2026-12-02)
+- [x] Angular production build passed. It reports 11 component/global style budget warnings but no compile or bundle errors.
+- [x] Backend Maven suite passed with XAMPP MySQL listening on port 3306: 74 tests passed, 0 failures, 0 errors, 0 skipped.
+- [ ] Angular Karma unit tests: bundle generation succeeded, but execution was blocked because `C:\Program Files\Google\Chrome\Application\chrome.exe` is absent and no Chrome executable is configured.
+- [ ] End-to-end browser, 360px responsive, and acceptance-criteria runtime verification remains pending.
+- [ ] Verified completion result: no V1 story is marked `COMPLETE`; all 37 V1 stories still require criterion-by-criterion verification.
+- [ ] The next audit priorities are US02/US03 role/session isolation, US05/US06 server-side enforcement, US12-US14 academic relationships/enrollment, and US20-US30 content/submission/grading workflows.
+
 ## Additional requested scope (outside the 37-story V1 matrix)
 - [-] US45 day/week/month timetable views: integrated into student, teacher, and admin frontends; month data loads through the existing weekly APIs; today is highlighted. Angular production build passes. Manual browser review remains pending.
 - [-] US44 one-off timetable changes and cancellations: admin updates affect a single session row; delete now marks that occurrence cancelled; immediate notifications target enrolled students in the affected class and the assigned teacher. `AdminTimetableServiceTest` passed (7 tests); the full backend suite had 2 database connection errors (`BackendSpringbootApplicationTests`, `AdminTeacherPersistenceTest`) because MySQL was unavailable. Database-backed notification verification remains pending.
+
+## Frontend visual renewal
+- [x] Audit `.agents/skills/ui-ux` guidance and existing Angular role surfaces; graph and responsive baseline recorded.
+- [x] Establish ClassFlow 2026 shared tokens and modernize authentication/admin visual surfaces.
+- [x] Complete role shell and content-page visual consistency pass.
+- [x] Run responsive browser/build verification at 1440px, 768px, and 390px.
+
+## Brand assets
+- [x] Replace the generic browser favicon with the ClassFlow SVG logo and update the document title/theme color.

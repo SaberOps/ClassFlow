@@ -1,2 +1,71 @@
 @import './app/features/teacher/courses/teacher-courses.workspace.css';
 @import './app/shared/timetable/admin-timetable-calendar.css';
+
+:root {
+  --cf-primary: #175cd3;
+  --cf-primary-strong: #0b4aa8;
+  --cf-primary-soft: #eaf2ff;
+  --cf-accent: #12a594;
+  --cf-accent-soft: #e7f7f4;
+  --cf-ink: #182230;
+  --cf-muted: #667085;
+  --cf-line: #e4e7ec;
+  --cf-surface: #ffffff;
+  --cf-background: #f5f7fb;
+  --cf-danger: #b42318;
+  --cf-radius-sm: 8px;
+  --cf-radius-md: 12px;
+  --cf-radius-lg: 18px;
+  --cf-shadow-sm: 0 1px 3px rgb(16 24 40 / 8%), 0 1px 2px rgb(16 24 40 / 4%);
+  --cf-shadow-md: 0 10px 24px rgb(16 24 40 / 8%);
+  --cf-focus: #84adff;
+}
+
+html {
+  background: var(--cf-background);
+  color: var(--cf-ink);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--cf-background);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cf-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
