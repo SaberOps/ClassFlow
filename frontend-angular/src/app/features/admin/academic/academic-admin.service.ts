@@ -26,6 +26,17 @@ export interface CourseAssignmentClass {
   filiereName: string;
 }
 
+export interface AdminCatalogCourse {
+  id: number;
+  code: string;
+  title: string;
+  description: string | null;
+  teacherId: number;
+  teacherFirstName: string;
+  teacherLastName: string;
+  active: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class AcademicAdminService {
   private readonly http = inject(HttpClient);
@@ -44,6 +55,22 @@ export class AcademicAdminService {
     );
   }
 
+  catalogCourses(): Observable<AdminCatalogCourse[]> {
+    return this.http.get<AdminCatalogCourse[]>(`${this.baseUrl}/courses`);
+  }
+
+  createCatalogCourse(teacherId: number, title: string, description: string): Observable<AdminCatalogCourse> {
+    return this.http.post<AdminCatalogCourse>(`${this.baseUrl}/courses`, { teacherId, title, description });
+  }
+
+  updateCatalogCourse(id: number, teacherId: number, title: string, description: string): Observable<AdminCatalogCourse> {
+    return this.http.put<AdminCatalogCourse>(`${this.baseUrl}/courses/${id}`, { teacherId, title, description });
+  }
+
+  deactivateCatalogCourse(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/courses/${id}`);
+  }
+
   assignCourse(teacherId: number, courseId: number, classId: number): Observable<unknown> {
     return this.http.post(`${this.baseUrl}/course-assignments`, { teacherId, courseId, classId });
   }
@@ -54,6 +81,10 @@ export class AcademicAdminService {
     });
   }
 
+  enrollStudent(courseId: number, studentId: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/individual-enrollments`, { courseId, studentId });
+  }
+
   createFiliere(name: string): Observable<Filiere> {
     return this.http.post<Filiere>(this.baseUrl, { name });
   }
@@ -62,8 +93,12 @@ export class AcademicAdminService {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
-  createClass(filiereId: number, name: string): Observable<AcademicClass> {
-    return this.http.post<AcademicClass>(`${this.baseUrl}/${filiereId}/classes`, { name });
+  createClass(
+    filiereId: number,
+    name: string,
+    firstStudent: { firstName: string; lastName: string; email: string; nationalId: string },
+  ): Observable<AcademicClass> {
+    return this.http.post<AcademicClass>(`${this.baseUrl}/${filiereId}/classes`, { name, firstStudent });
   }
 
   deleteClass(id: number): Observable<void> {
@@ -90,6 +125,10 @@ export class AcademicAdminService {
       email,
       nationalId,
     });
+  }
+
+  transferStudent(id: number, classId: number): Observable<AcademicStudent> {
+    return this.http.put<AcademicStudent>(`${this.baseUrl}/students/${id}/class`, { classId });
   }
 
   deleteStudent(id: number): Observable<void> {

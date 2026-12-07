@@ -138,7 +138,11 @@ public class TeacherCourseService {
         resource.setFileName(StringUtils.hasText(request.fileName())
                 ? request.fileName().trim() : request.title().trim());
         resource.setFileUrl(StringUtils.hasText(request.fileUrl()) ? request.fileUrl().trim() : "");
-        resource.setUpdatedAt(created ? resource.getPublishedAt() : Instant.now());
+        Instant modifiedAt = Instant.now();
+        if (!created && !modifiedAt.isAfter(resource.getPublishedAt())) {
+            modifiedAt = resource.getPublishedAt().plusNanos(1);
+        }
+        resource.setUpdatedAt(created ? resource.getPublishedAt() : modifiedAt);
     }
 
     private static boolean isSafeUrl(String value) {

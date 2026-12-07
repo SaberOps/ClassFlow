@@ -51,6 +51,7 @@ public class FileStorageService {
         return jdbc.query("""
                 SELECT f.file_name,f.content_type,f.content
                 FROM uploaded_files f LEFT JOIN users u ON LOWER(u.email)=LOWER(?)
+                    AND u.enabled=TRUE AND u.deleted_at IS NULL AND u.deactivated_at IS NULL
                 LEFT JOIN uploaded_file_access a ON a.file_id=f.id AND a.user_id=u.id
                 WHERE f.id=? AND (f.owner_id=u.id OR a.user_id=u.id OR ?=TRUE
                     OR (u.role='STUDENT' AND u.enabled=TRUE AND u.deleted_at IS NULL AND (

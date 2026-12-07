@@ -70,4 +70,26 @@ class AuthenticationConfigTest {
                 UsernamePasswordAuthenticationToken.unauthenticated(
                         "teacher@classflow.test", "correct-password")));
     }
+
+    @Test
+    void authenticationManagerAllowsAccountAfterLockoutExpires() {
+        PasswordEncoder passwordEncoder = new AuthenticationConfig().passwordEncoder();
+        User account = new User();
+        account.setEmail("teacher@classflow.test");
+        account.setPasswordHash(passwordEncoder.encode("correct-password"));
+        account.setRole(Role.TEACHER);
+        account.setEnabled(true);
+        account.setFailedLoginAttempts(5);
+        account.setLockedUntil(Instant.now().minusSeconds(1));
+        when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("teacher@classflow.test"))
+                .thenReturn(Optional.of(account));
+        AuthenticationManager authenticationManager = new AuthenticationConfig().authenticationManager(
+                new ClassFlowUserDetailsService(users), passwordEncoder);
+
+        Authentication authenticated = authenticationManager.authenticate(
+                UsernamePasswordAuthenticationToken.unauthenticated(
+                        "teacher@classflow.test", "correct-password"));
+
+        assertTrue(authenticated.isAuthenticated());
+    }
 }

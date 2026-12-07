@@ -29,6 +29,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.same;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -100,5 +101,38 @@ class AuthenticationControllerTest {
         assertEquals(5, account.getFailedLoginAttempts());
         assertEquals(true, account.isLoginLocked(java.time.Instant.now()));
         verify(users).save(account);
+        verify(jdbc).update("INSERT INTO login_attempts(user_id,attempted_email,succeeded) VALUES (?,?,FALSE)",
+                account.getId(), "teacher@classflow.test");
+    }
+
+    @Test
+    void failedLoginWhileLockedIsJournaledWithoutExtendingTheLock() {
+        User account = new User();
+        account.setId(37L);
+        account.setEmail("teacher@classflow.test");
+        account.setFailedLoginAttempts(5);
+        java.time.Instant existingLock = java.time.Instant.now().plusSeconds(300);
+        account.setLockedUntil(existingLock);
+        when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("teacher@classflow.test"))
+                .thenReturn(java.util.Optional.of(account));
+
+        controller.recordFailure("teacher@classflow.test");
+
+        assertEquals(5, account.getFailedLoginAttempts());
+        assertEquals(existingLock, account.getLockedUntil());
+        verify(jdbc).update("INSERT INTO login_attempts(user_id,attempted_email,succeeded) VALUES (?,?,FALSE)",
+                37L, "teacher@classflow.test");
+        verify(users, never()).save(any(User.class));
+    }
+
+    @Test
+    void failedLoginForUnknownEmailIsAlsoJournaled() {
+        when(users.findByEmailIgnoreCaseAndDeletedAtIsNull("unknown@classflow.test"))
+                .thenReturn(java.util.Optional.empty());
+
+        controller.recordFailure(" unknown@classflow.test ");
+
+        verify(jdbc).update("INSERT INTO login_attempts(user_id,attempted_email,succeeded) VALUES (?,?,FALSE)",
+                null, "unknown@classflow.test");
     }
 }

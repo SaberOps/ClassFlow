@@ -8,6 +8,11 @@ server:
         secure: ${SESSION_COOKIE_SECURE:false}
         same-site: lax
 
+classflow:
+  max-login-attempts: ${CLASSFLOW_MAX_LOGIN_ATTEMPTS:5}
+  login-lock-duration-seconds: ${CLASSFLOW_LOGIN_LOCK_DURATION_SECONDS:900}
+  institutional-email-domain: ${INSTITUTIONAL_EMAIL_DOMAIN:fst.utm.tn}
+
 spring:
   application:
     name: classflow-backend

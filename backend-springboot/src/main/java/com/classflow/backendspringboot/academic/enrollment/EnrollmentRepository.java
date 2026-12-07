@@ -19,6 +19,18 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
             nativeQuery = true)
     int insertIfAbsent(@Param("courseId") Long courseId, @Param("studentId") Long studentId);
 
+    @Modifying
+    @Query(value = "INSERT IGNORE INTO enrollments (course_id, student_id, source_class_id) "
+            + "VALUES (:courseId, :studentId, :classId)", nativeQuery = true)
+    int insertClassEnrollmentIfAbsent(@Param("courseId") Long courseId,
+                                      @Param("studentId") Long studentId,
+                                      @Param("classId") Long classId);
+
+    @Modifying
+    @Query(value = "DELETE FROM enrollments WHERE student_id = :studentId AND source_class_id = :classId",
+            nativeQuery = true)
+    int deleteClassEnrollments(@Param("studentId") Long studentId, @Param("classId") Long classId);
+
     long countByStudentId(Long studentId);
 
     List<Enrollment> findByCourseId(Long courseId);

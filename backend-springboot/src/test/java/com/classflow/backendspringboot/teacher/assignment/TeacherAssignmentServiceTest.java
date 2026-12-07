@@ -24,6 +24,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import java.time.Instant;
 
 @ExtendWith(MockitoExtension.class)
 class TeacherAssignmentServiceTest {
@@ -54,6 +55,50 @@ class TeacherAssignmentServiceTest {
                 teacher, 41L, 9L, new TeacherAssignmentService.GradeRequest(new BigDecimal("10.01"), null)));
 
         verify(submissions, never()).save(any());
+    }
+
+    @Test
+    void teacherCanCreateAssignmentWithRequiredDeadlineAndScoreMaximum() {
+        User teacher = teacher(7L);
+        Course course = new Course();
+        course.setId(5L);
+        course.setTitle("Mathematics");
+        course.setTeacher(teacher);
+        when(courses.findByIdAndTeacherIdAndActiveTrue(5L, 7L)).thenReturn(Optional.of(course));
+        when(assignments.save(any(Assignment.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        var result = service.create(teacher, new TeacherAssignmentService.AssignmentRequest(
+                5L, "  Functions  ", "Solve the exercises", Instant.now().plusSeconds(3600),
+                new BigDecimal("20"), null));
+
+        assertEquals("Functions", result.title());
+        assertEquals("Mathematics", result.courseTitle());
+        assertNotNull(result.dueAt());
+        assertEquals(new BigDecimal("20"), result.maxScore());
+        verify(assignments).save(any(Assignment.class));
+    }
+
+    @Test
+    void gradingWithinTheConfiguredMaximumPersistsScoreAndFeedback() {
+        User teacher = teacher(7L);
+        Assignment assignment = assignment(41L, teacher, new BigDecimal("20"));
+        User student = new User();
+        student.setId(8L);
+        Submission submission = new Submission();
+        submission.setAssignment(assignment);
+        submission.setStudent(student);
+        when(assignments.findByIdAndCourseTeacherId(41L, 7L)).thenReturn(Optional.of(assignment));
+        when(submissions.findById(9L)).thenReturn(Optional.of(submission));
+        when(submissions.save(submission)).thenReturn(submission);
+
+        var result = service.grade(teacher, 41L, 9L,
+                new TeacherAssignmentService.GradeRequest(new BigDecimal("18.5"), "Excellent work"));
+
+        assertEquals(new BigDecimal("18.5"), result.score());
+        assertEquals("Excellent work", result.feedback());
+        assertEquals(com.classflow.backendspringboot.common.AssignmentStatus.GRADED, result.status());
+        assertNotNull(result.gradedAt());
+        verify(submissions).save(submission);
     }
 
     @Test

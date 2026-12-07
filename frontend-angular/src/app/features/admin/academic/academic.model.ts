@@ -4,6 +4,7 @@ export interface AcademicStudent {
   lastName: string;
   email: string | null;
   nationalId: string | null;
+  temporaryPassword?: string | null;
 }
 
 export interface AcademicClass {

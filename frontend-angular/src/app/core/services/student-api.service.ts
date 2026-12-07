@@ -28,6 +28,11 @@ export class StudentApiService {
     return this.http.get<AssignmentListItem[]>(`${this.base}/assignments`, { params });
   }
   assignment(id: number) { return this.http.get<AssignmentDetail>(`${this.base}/assignments/${id}`); }
+  uploadFile(file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<{ id: number; fileName: string; contentType?: string; url: string }>('/api/files', form);
+  }
   submit(id: number, body: { fileName: string; fileUrl: string; comment?: string }) {
     return this.http.post(`${this.base}/assignments/${id}/submissions`, body);
   }

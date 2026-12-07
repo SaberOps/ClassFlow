@@ -79,6 +79,7 @@ public class AdminAnnouncementService {
 
         jdbc.update("UPDATE announcements SET title=?, body=?, target_type=?, target_id=? WHERE id=?",
                 title, body, targetType, targetId, id);
+        clearAnnouncementNotifications(id);
         return jdbc.queryForObject("""
                 SELECT a.id, a.title, a.body, a.target_type, a.target_id, a.published_at,
                        u.first_name, u.last_name
@@ -91,6 +92,14 @@ public class AdminAnnouncementService {
         if (jdbc.update("DELETE FROM announcements WHERE id=?", id) == 0) {
             throw new NotFoundException("Announcement not found");
         }
+        clearAnnouncementNotifications(id);
+    }
+
+    private void clearAnnouncementNotifications(long announcementId) {
+        jdbc.update("""
+                DELETE FROM notifications
+                WHERE type='ANNOUNCEMENT' AND reference_key LIKE CONCAT('announcement:', ?, ':%')
+                """, announcementId);
     }
 
     private void requireTarget(String sql, long id) {

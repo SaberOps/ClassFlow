@@ -5,5 +5,6 @@ public record StudentResponse(
         String firstName,
         String lastName,
         String email,
-        String nationalId) {
+        String nationalId,
+        String temporaryPassword) {
 }

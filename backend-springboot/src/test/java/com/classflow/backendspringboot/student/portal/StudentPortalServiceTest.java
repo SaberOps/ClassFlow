@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -66,6 +67,39 @@ class StudentPortalServiceTest {
 
         assertTrue(student.isMustChangePassword());
         verify(passwords, never()).encode("weakpassword");
+    }
+
+    @Test
+    void notificationCountAndReadMutationsAreScopedToCurrentUser() {
+        User student = student();
+        when(jdbc.queryForObject("SELECT COUNT(*) FROM notifications WHERE user_id=? AND read_flag=FALSE",
+                Integer.class, 1L)).thenReturn(3);
+        when(jdbc.update("UPDATE notifications SET read_flag=TRUE WHERE id=? AND user_id=?", 9L, 1L))
+                .thenReturn(1);
+
+        assertEquals(3, service.unreadCount(student).unread());
+        service.markRead(student, 9L);
+
+        verify(jdbc).queryForObject("SELECT COUNT(*) FROM notifications WHERE user_id=? AND read_flag=FALSE",
+                Integer.class, 1L);
+        verify(jdbc).update("UPDATE notifications SET read_flag=TRUE WHERE id=? AND user_id=?", 9L, 1L);
+    }
+
+    @Test
+    void cannotMarkAnotherUsersNotificationAsRead() {
+        when(jdbc.update("UPDATE notifications SET read_flag=TRUE WHERE id=? AND user_id=?", 9L, 1L))
+                .thenReturn(0);
+
+        assertThrows(com.classflow.backendspringboot.common.exception.NotFoundException.class,
+                () -> service.markRead(student(), 9L));
+    }
+
+    @Test
+    void markAllReadOnlyTouchesCurrentUsersUnreadRows() {
+        User student = student();
+        service.markAllRead(student);
+
+        verify(jdbc).update("UPDATE notifications SET read_flag=TRUE WHERE user_id=? AND read_flag=FALSE", 1L);
     }
 
     private static User student() {

@@ -18,6 +18,8 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     boolean existsByNationalIdIgnoreCaseAndIdNot(String nationalId, Long id);
 
+    long countByAcademicClass_Id(Long classId);
+
     @EntityGraph(attributePaths = "user")
     List<Student> findAllByAcademicClass_IdIn(Collection<Long> classIds);
 

@@ -76,6 +76,60 @@ class TeacherAttendanceServiceTest {
     }
 
     @Test
+    void firstAttendanceSaveRecordsEnrolledStudentAndTimestamp() {
+        User teacher = teacher(2L);
+        User student = new User();
+        student.setId(8L);
+        student.setFirstName("Ada");
+        student.setLastName("Lovelace");
+        Course course = new Course();
+        course.setId(4L);
+        course.setTeacher(teacher);
+        course.setTitle("Algorithms");
+        TimetableSession session = new TimetableSession();
+        ReflectionTestUtils.setField(session, "id", 12L);
+        session.setCourse(course);
+        session.setStartsAt(Instant.parse("2026-11-18T08:00:00Z"));
+        session.setEndsAt(Instant.parse("2026-11-18T09:00:00Z"));
+        Enrollment enrollment = new Enrollment();
+        enrollment.setStudent(student);
+        when(sessions.findOwnedByTeacher(12L, 2L)).thenReturn(Optional.of(session));
+        when(enrollments.findByCourseId(4L)).thenReturn(List.of(enrollment));
+        when(attendance.findBySessionIdAndStudentId(12L, 8L)).thenReturn(Optional.empty());
+        when(attendance.findBySessionId(12L)).thenReturn(List.of());
+
+        service.save(teacher, 12L, new TeacherAttendanceDtos.SaveAttendanceRequest(List.of(
+                new TeacherAttendanceDtos.AttendanceEntry(8L, AttendanceStatus.PRESENT, null))));
+
+        org.mockito.ArgumentCaptor<AttendanceRecord> captor = org.mockito.ArgumentCaptor.forClass(AttendanceRecord.class);
+        verify(attendance).save(captor.capture());
+        assertEquals(AttendanceStatus.PRESENT, captor.getValue().getStatus());
+        assertSame(session, captor.getValue().getSession());
+        assertSame(student, captor.getValue().getStudent());
+        assertNotNull(captor.getValue().getRecordedAt());
+        assertNull(captor.getValue().getUpdatedAt());
+    }
+
+    @Test
+    void teacherCannotMarkAttendanceForUnenrolledStudent() {
+        User teacher = teacher(2L);
+        Course course = new Course();
+        course.setId(4L);
+        course.setTeacher(teacher);
+        TimetableSession session = new TimetableSession();
+        ReflectionTestUtils.setField(session, "id", 12L);
+        session.setCourse(course);
+        when(sessions.findOwnedByTeacher(12L, 2L)).thenReturn(Optional.of(session));
+        when(enrollments.findByCourseId(4L)).thenReturn(List.of());
+
+        assertThrows(NotFoundException.class, () -> service.save(teacher, 12L,
+                new TeacherAttendanceDtos.SaveAttendanceRequest(List.of(
+                        new TeacherAttendanceDtos.AttendanceEntry(8L, AttendanceStatus.PRESENT, null)))));
+
+        verify(attendance, never()).save(any());
+    }
+
+    @Test
     void attendanceSessionMustBelongToSignedInTeacher() {
         when(sessions.findOwnedByTeacher(12L, 2L)).thenReturn(Optional.empty());
 

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -130,6 +131,10 @@ public class StudentAssignmentService {
                         s.getScore(),
                         s.getTeacherFeedback(),
                         s.getGradedAt()))
+                .sorted(Comparator.comparing(AssignmentDtos.GradeItem::courseTitle,
+                                String.CASE_INSENSITIVE_ORDER)
+                        .thenComparing(AssignmentDtos.GradeItem::gradedAt,
+                                Comparator.nullsLast(Comparator.reverseOrder())))
                 .toList();
     }
 }

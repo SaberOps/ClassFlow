@@ -77,6 +77,8 @@ describe('TeacherCreateComponent', () => {
       firstName: 'Grace',
       subjects: ['Computer science'],
     }));
+    expect(component.createdTeacher()?.temporaryPassword).toBe('one-time');
+    expect(component.teacherForm.pristine).toBeTrue();
     expect(academic.createStudent).not.toHaveBeenCalled();
   });
 });

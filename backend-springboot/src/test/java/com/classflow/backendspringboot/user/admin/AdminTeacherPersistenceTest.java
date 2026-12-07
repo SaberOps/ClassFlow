@@ -8,6 +8,7 @@ import com.classflow.backendspringboot.user.admin.dto.TeacherCreatedResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
@@ -52,5 +53,7 @@ class AdminTeacherPersistenceTest {
                 response.temporaryPassword(),
                 saved.getPasswordHash()
         );
+        assertTrue(new BCryptPasswordEncoder().matches(
+                response.temporaryPassword(), saved.getPasswordHash()));
     }
 }

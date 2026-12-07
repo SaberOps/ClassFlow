@@ -9,15 +9,12 @@ describe('RequestDocumentsComponent', () => {
   let api: jasmine.SpyObj<StudentApiService>;
 
   beforeEach(() => {
-    api = jasmine.createSpyObj<StudentApiService>('StudentApiService', ['resources']);
-    api.resources.and.returnValue(of([{
+    api = jasmine.createSpyObj<StudentApiService>('StudentApiService', ['requestDocuments']);
+    api.requestDocuments.and.returnValue(of([{
       id: 1,
-      courseId: 7,
-      courseTitle: 'Mathématiques',
-      courseCode: 'MAT-1',
-      title: 'Notes du chapitre',
-      resourceType: 'FILE',
-      fileName: 'chapitre.pdf',
+      title: 'Demande d’attestation',
+      description: 'Formulaire à remettre au secrétariat.',
+      fileName: 'attestation.pdf',
       fileUrl: '/api/files/1',
       publishedAt: '2026-11-17T10:00:00Z'
     }]));
@@ -32,9 +29,10 @@ describe('RequestDocumentsComponent', () => {
     fixture.detectChanges();
   });
 
-  it('searches and labels documents from enrolled courses', () => {
-    expect(api.resources).toHaveBeenCalledWith('chapitre');
-    expect(fixture.nativeElement.textContent).toContain('MAT-1 · Mathématiques');
-    expect(fixture.nativeElement.textContent).toContain('Seuls les documents de vos cours inscrits sont affichés.');
+  it('loads and labels administrative request documents', () => {
+    expect(api.requestDocuments).toHaveBeenCalled();
+    expect(fixture.nativeElement.textContent).toContain('Demande d’attestation');
+    expect(fixture.nativeElement.textContent).toContain('Formulaire à remettre au secrétariat.');
+    expect(fixture.nativeElement.textContent).toContain('DÉMARCHES ADMINISTRATIVES');
   });
 });

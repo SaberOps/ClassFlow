@@ -7,22 +7,13 @@
     @switch (requiredRole) {
 
       @case ('ADMIN') {
-        <header class="dashboard-header">
-          <div class="brand">
-            <span class="brand-icon">CF</span>
-            <span>ClassFlow</span>
+        <section class="welcome" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <h1 id="welcome-title">La vie du campus,<br>en un seul endroit.</h1>
+            <p>Pilotez les comptes, les parcours et les temps forts de votre établissement.</p>
+            <p class="user-email">Connecté en tant que <strong>{{ user.email }}</strong></p>
           </div>
-          <button type="button" class="logout-btn"
-            (click)="logout()" [disabled]="isLoggingOut">
-            {{ isLoggingOut ? 'Déconnexion...' : 'Se déconnecter' }}
-          </button>
-        </header>
-
-        <section class="welcome">
-          <p class="eyebrow">ESPACE ADMINISTRATION</p>
-          <h1>Bienvenue, Administrateur !</h1>
-          <p>Gérez les utilisateurs et les enseignants de votre plateforme ClassFlow.</p>
-          <p class="user-email">{{ user.email }}</p>
+          <div class="welcome-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="art-core">CF</span></div>
         </section>
 
         <section class="dashboard-content">
@@ -64,6 +55,24 @@
               <p>Planifiez les séances et publiez-les auprès des classes et des enseignants.</p>
               <a routerLink="/admin/timetable" class="action-link">
                 Gérer l’emploi du temps →
+              </a>
+            </article>
+
+            <article class="dashboard-card announcement-card">
+              <div class="card-icon" aria-hidden="true">04</div>
+              <h3>Annonces &amp; informations</h3>
+              <p>Partagez les informations importantes avec tout le campus, une filière ou une classe.</p>
+              <a routerLink="/admin/announcements" class="action-link">
+                Gérer les annonces →
+              </a>
+            </article>
+
+            <article class="dashboard-card">
+              <div class="card-icon" aria-hidden="true">05</div>
+              <h3>Documents de demandes</h3>
+              <p>Publiez les formulaires et modèles pour les démarches étudiantes.</p>
+              <a routerLink="/admin/request-documents" class="action-link">
+                Gérer les documents →
               </a>
             </article>
 

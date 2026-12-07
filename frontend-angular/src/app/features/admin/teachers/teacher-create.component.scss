@@ -1,38 +1,72 @@
 .teacher-create-page {
-  max-width: 1000px;
+  --teacher-ink: #17213b;
+  --teacher-muted: #66718a;
+  --teacher-accent: #6656d9;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 32px;
+  padding: clamp(20px, 4vw, 44px);
+  color: var(--teacher-ink);
+  background:
+    radial-gradient(ellipse at 90% 0%, rgb(118 103 232 / 10%), transparent 35%),
+    radial-gradient(ellipse at 5% 18%, rgb(67 132 206 / 8%), transparent 30%);
 }
 
 .page-header {
-  margin-bottom: 28px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: clamp(25px, 4vw, 40px);
+  border: 1px solid #d9d8f4;
+  border-radius: 24px;
+  background: linear-gradient(118deg, #f0efff 0%, #faf9ff 56%, #edf5ff 100%);
+  box-shadow: 0 16px 38px rgb(38 42 94 / 8%);
+}
+
+.page-header::after {
+  position: absolute;
+  z-index: -1;
+  top: -82px;
+  right: -55px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgb(102 86 217 / 18%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgb(102 86 217 / 4%), 0 0 0 50px rgb(102 86 217 / 3%);
+  content: '';
 }
 
 .eyebrow {
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 0 0 10px;
+  color: var(--teacher-accent);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #777;
 }
 
 h1 {
   margin: 0;
-  font-size: 32px;
+  max-width: 680px;
+  font-size: clamp(29px, 4vw, 42px);
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
 }
 
 .subtitle {
-  margin-top: 8px;
-  color: #666;
+  max-width: 620px;
+  margin: 12px 0 0;
+  color: var(--teacher-muted);
+  line-height: 1.65;
 }
 
 .form-card {
   background: #fff;
-  border: 1px solid #e5e5e5;
-  border-radius: 14px;
-  padding: 28px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e4e6f0;
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 30px);
+  box-shadow: 0 10px 28px rgb(32 39 75 / 6%);
 }
 
 .role-choice {
@@ -51,6 +85,12 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e3e4f0;
+  border-radius: 10px;
+  background: #fafaff;
+  cursor: pointer;
 }
 
 .form-section {
@@ -99,8 +139,8 @@ h1 {
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #888;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+  border-color: var(--teacher-accent);
+  box-shadow: 0 0 0 4px rgb(102 86 217 / 14%);
 }
 
 .form-group input.ng-invalid.ng-touched,
@@ -127,18 +167,23 @@ h1 {
 }
 
 .form-actions button {
-  border: none;
-  border-radius: 8px;
-  padding: 12px 22px;
+  min-height: 46px;
+  border: 1px solid #5645c4;
+  border-radius: 11px;
+  padding: 0 22px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  background: #222;
+  background: linear-gradient(135deg, #7062e8, #5141be);
   color: #fff;
+  box-shadow: 0 7px 16px rgb(82 65 190 / 23%);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
 }
 
 .form-actions button:hover:not(:disabled) {
-  opacity: 0.9;
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+  box-shadow: 0 10px 20px rgb(82 65 190 / 27%);
 }
 
 .form-actions button:disabled {
@@ -160,7 +205,7 @@ h1 {
 
 .alert-success {
   color: #155724;
-  background: #eaf7ee;
+  background: linear-gradient(135deg, #eaf8f1, #f4fbf7);
   border: 1px solid #b9e3c4;
 }
 
@@ -177,7 +222,7 @@ h1 {
   margin: 18px 0;
   padding: 15px;
   background: #fff;
-  border: 1px dashed #aaa;
+  border: 1px dashed #93a0c2;
   border-radius: 8px;
 }
 
@@ -199,7 +244,7 @@ h1 {
 
 @media (max-width: 700px) {
   .teacher-create-page {
-    padding: 20px;
+    padding: 18px 14px 28px;
   }
 
   .form-row {

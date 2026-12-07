@@ -40,4 +40,13 @@ describe('AuthService', () => {
 
     expect(response).toEqual({ email: 'student@classflow.test', role: 'STUDENT' });
   });
+
+  it('loads a CSRF token before invalidating the session', () => {
+    service.logout().subscribe();
+
+    httpTesting.expectOne('/api/auth/csrf').flush({});
+    const logoutRequest = httpTesting.expectOne('/api/auth/logout');
+    expect(logoutRequest.request.method).toBe('POST');
+    logoutRequest.flush(null);
+  });
 });

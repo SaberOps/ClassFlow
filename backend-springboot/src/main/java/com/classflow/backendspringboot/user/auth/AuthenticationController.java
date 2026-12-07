@@ -119,6 +119,8 @@ public class AuthenticationController {
         }
 
         Instant now = Instant.now();
+        jdbc.update("INSERT INTO login_attempts(user_id,attempted_email,succeeded) VALUES (?,?,FALSE)",
+                user.getId(), email.trim());
         if (user.isLoginLocked(now)) {
             return;
         }
@@ -131,7 +133,5 @@ public class AuthenticationController {
         }
 
         users.save(user);
-        jdbc.update("INSERT INTO login_attempts(user_id,attempted_email,succeeded) VALUES (?,?,FALSE)",
-                user.getId(), email.trim());
     }
 }

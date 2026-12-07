@@ -13,6 +13,7 @@ import java.util.Optional;
 public interface CourseRepository extends JpaRepository<Course, Long> {
     Optional<Course> findByIdAndActiveTrue(Long id);
     List<Course> findAllByActiveTrueOrderByTitleAsc();
+    List<Course> findAllByOrderByTitleAsc();
     List<Course> findByTeacherIdAndActiveTrueOrderByTitleAsc(Long teacherId);
     @Query("select c from Course c join c.academicClasses ac where ac.id = :classId and c.active = true")
     List<Course> findByAssignedClassIdAndActiveTrue(@Param("classId") Long academicClassId);

@@ -8,16 +8,20 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
+import java.net.URI;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 @Service
 @Transactional(readOnly = true)
 public class StudentPortalService {
+    private static final Pattern PHONE = Pattern.compile("^\\+?[0-9 ()-]{7,20}$");
     private final JdbcTemplate jdbc;
     private final UserRepository users;
     private final PasswordEncoder passwords;
@@ -33,11 +37,15 @@ public class StudentPortalService {
             "SELECT c.title FROM enrollments e JOIN courses c ON c.id=e.course_id WHERE e.student_id=? AND c.active=TRUE ORDER BY c.title",
             (rs, row) -> rs.getString(1), student.getId());
         return jdbc.queryForObject("""
-            SELECT u.id,u.first_name,u.last_name,u.email,sp.student_number, d.name AS department_name,
-                   cg.name AS class_name,sp.phone,sp.photo_url
+            SELECT u.id,u.first_name,u.last_name,u.email,sp.student_number,
+                   COALESCE(f.name,d.name) AS department_name,
+                   COALESCE(ac.name,cg.name) AS class_name,sp.phone,sp.photo_url
             FROM users u LEFT JOIN student_profiles sp ON sp.user_id=u.id
             LEFT JOIN departments d ON d.id=sp.department_id
             LEFT JOIN class_groups cg ON cg.id=sp.class_group_id
+            LEFT JOIN students st ON st.user_id=u.id
+            LEFT JOIN classes ac ON ac.id=st.class_id
+            LEFT JOIN filieres f ON f.id=ac.filiere_id
             WHERE u.id=? AND u.deleted_at IS NULL
             """, (rs, row) -> new ProfileDto(rs.getLong("id"), rs.getString("first_name"),
                 rs.getString("last_name"), rs.getString("email"), rs.getString("student_number"),
@@ -47,10 +55,18 @@ public class StudentPortalService {
 
     @Transactional
     public ProfileDto updateProfile(User student, ProfileUpdate request) {
+        String phone = blankToNull(request.phone());
+        String photoUrl = blankToNull(request.photoUrl());
+        if (phone != null && !PHONE.matcher(phone).matches()) {
+            throw new ConflictException("Phone number format is invalid");
+        }
+        if (photoUrl != null && !isWebUrl(photoUrl)) {
+            throw new ConflictException("Photo must use an http(s) URL");
+        }
         jdbc.update("""
             INSERT INTO student_profiles(user_id,phone,photo_url) VALUES (?,?,?)
             ON DUPLICATE KEY UPDATE phone=VALUES(phone), photo_url=VALUES(photo_url)
-            """, student.getId(), request.phone(), request.photoUrl());
+            """, student.getId(), phone, photoUrl);
         return profile(student);
     }
 
@@ -115,13 +131,29 @@ public class StudentPortalService {
                    GROUP_CONCAT(DISTINCT c.title ORDER BY c.title SEPARATOR '||') AS course_titles
             FROM enrollments e JOIN courses c ON c.id=e.course_id
             JOIN users u ON u.id=c.teacher_id
-            WHERE e.student_id=? AND c.active=TRUE AND u.deleted_at IS NULL
+            WHERE e.student_id=? AND c.active=TRUE AND u.enabled=TRUE
+              AND u.deleted_at IS NULL AND u.deactivated_at IS NULL
             GROUP BY u.id,u.first_name,u.last_name,u.email
             ORDER BY u.last_name,u.first_name
             """, (rs, row) -> new TeacherDto(rs.getLong("id"), rs.getString("first_name"),
                 rs.getString("last_name"), rs.getString("email"),
                 rs.getString("course_titles") == null || rs.getString("course_titles").isBlank()
                     ? List.of() : Arrays.asList(rs.getString("course_titles").split("\\|\\|"))), student.getId());
+    }
+
+    private static String blankToNull(String value) {
+        return StringUtils.hasText(value) ? value.trim() : null;
+    }
+
+    private static boolean isWebUrl(String value) {
+        if (value.length() > 500) return false;
+        try {
+            URI uri = URI.create(value.trim());
+            return uri.isAbsolute() && uri.getHost() != null
+                    && ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()));
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
     }
 
     public record ProfileDto(Long id, String firstName, String lastName, String email, String studentNumber,

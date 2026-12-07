@@ -2,7 +2,7 @@ package com.classflow.backendspringboot.user.admin;
 
 import java.security.SecureRandom;
 
-final class TemporaryPasswordGenerator {
+public final class TemporaryPasswordGenerator {
 
     private static final String UPPERCASE = "ABCDEFGHJKLMNPQRSTUVWXYZ";
     private static final String LOWERCASE = "abcdefghijkmnopqrstuvwxyz";
@@ -14,7 +14,7 @@ final class TemporaryPasswordGenerator {
     private TemporaryPasswordGenerator() {
     }
 
-    static String generate() {
+    public static String generate() {
         char[] password = new char[16];
         password[0] = randomCharacter(UPPERCASE);
         password[1] = randomCharacter(LOWERCASE);

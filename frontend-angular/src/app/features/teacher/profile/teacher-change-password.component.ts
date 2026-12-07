@@ -19,7 +19,7 @@ import { TeacherApiService } from '../../../core/services/teacher-api.service';
           <label>Mot de passe temporaire<input name="currentPassword" type="password" [(ngModel)]="currentPassword" autocomplete="current-password" required /></label>
           <label>Nouveau mot de passe<input name="newPassword" type="password" [(ngModel)]="newPassword" autocomplete="new-password" minlength="10" maxlength="72" required /></label>
           <div class="rules"><strong>Votre mot de passe doit comporter :</strong><span>10 à 72 caractères</span><span>Une majuscule et une minuscule</span><span>Au moins un chiffre</span></div>
-          <button type="submit" [disabled]="saving() || !currentPassword || !newPassword">{{ saving() ? 'Mise à jour…' : 'Mettre à jour et continuer' }}</button>
+          <button type="submit" [disabled]="saving() || !currentPassword || !isPasswordStrong()">{{ saving() ? 'Mise à jour…' : 'Mettre à jour et continuer' }}</button>
         </form>
       </section>
     </main>
@@ -36,8 +36,20 @@ export class TeacherChangePasswordComponent {
   currentPassword = '';
   newPassword = '';
 
+  isPasswordStrong(): boolean {
+    return this.newPassword.length >= 10
+      && this.newPassword.length <= 72
+      && /\p{Lu}/u.test(this.newPassword)
+      && /\p{Ll}/u.test(this.newPassword)
+      && /\d/.test(this.newPassword);
+  }
+
   submit() {
     if (this.saving()) return;
+    if (!this.isPasswordStrong()) {
+      this.error.set('Le mot de passe doit comporter 10 à 72 caractères, une majuscule, une minuscule et un chiffre.');
+      return;
+    }
     this.saving.set(true); this.error.set('');
     this.api.changePassword(this.currentPassword, this.newPassword).subscribe({
       next: () => void this.router.navigateByUrl('/teacher/dashboard'),

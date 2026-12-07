@@ -25,23 +25,21 @@ export class RoleDashboard implements OnInit {
   isLoggingOut = false;
 
   constructor() {
-    const role = this.route.snapshot.data['role'];
-    if (!isUserRole(role)) {
-      throw new Error('Role dashboard route is missing a valid role.');
-    }
-    this.requiredRole = role;
+    const routeRole = this.route.snapshot.data['role'] ?? this.route.parent?.snapshot.data['role'];
+    // This shared dashboard is currently mounted only at /admin/home. Read parent route
+    // data as a fallback so route grouping cannot crash the view before it renders.
+    this.requiredRole = isUserRole(routeRole) ? routeRole : 'ADMIN';
   }
 
   ngOnInit(): void {
+    const cachedUser = this.auth.cachedCurrentUser();
+    if (cachedUser) {
+      this.showUser(cachedUser);
+      return;
+    }
+
     this.auth.currentUser().subscribe({
-      next: (user) => {
-        this.isLoading = false;
-        if (user.role !== this.requiredRole) {
-          void this.router.navigateByUrl(homePathForRole(user.role), { replaceUrl: true });
-          return;
-        }
-        this.user = user;
-      },
+      next: (user) => this.showUser(user),
       error: (error: unknown) => {
         this.isLoading = false;
         if (error instanceof HttpErrorResponse && error.status === 401) {
@@ -51,6 +49,15 @@ export class RoleDashboard implements OnInit {
         this.notice = 'Impossible de charger votre session. Réessayez.';
       },
     });
+  }
+
+  private showUser(user: AuthResponse): void {
+    this.isLoading = false;
+    if (user.role !== this.requiredRole) {
+      void this.router.navigateByUrl(homePathForRole(user.role), { replaceUrl: true });
+      return;
+    }
+    this.user = user;
   }
 
   logout(): void {

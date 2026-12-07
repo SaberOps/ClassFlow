@@ -15,6 +15,60 @@
     </div>
   }
 
+  <section class="create-panel" aria-labelledby="catalog-title">
+    <div class="create-copy">
+      <p class="panel-kicker">CATALOGUE DES COURS</p>
+      <h2 id="catalog-title">Gérer les cours</h2>
+      <p>Créer un cours, choisir son enseignant et garder les informations du catalogue à jour.</p>
+    </div>
+    <form class="inline-form" (ngSubmit)="saveCatalogCourse()">
+      <label>
+        Enseignant
+        <select name="catalogTeacher" required [(ngModel)]="catalogTeacherId">
+          <option [ngValue]="null" disabled>Choisir un enseignant</option>
+          @for (teacher of assignmentTeachers(); track teacher.id) {
+            <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+          }
+        </select>
+      </label>
+      <label>
+        Nom du cours
+        <input name="catalogTitle" required maxlength="200" [(ngModel)]="catalogTitle" placeholder="Ex. Algorithmique" />
+      </label>
+      <label>
+        Description
+        <input name="catalogDescription" maxlength="5000" [(ngModel)]="catalogDescription" placeholder="Description facultative" />
+      </label>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" [disabled]="saving() || !catalogTeacherId || !catalogTitle.trim()">
+          {{ editingCourseId() ? 'Enregistrer' : 'Ajouter au catalogue' }}
+        </button>
+        @if (editingCourseId()) {
+          <button class="btn btn-secondary" type="button" (click)="cancelCatalogEdit()">Annuler</button>
+        }
+      </div>
+    </form>
+    <div class="assigned-list">
+      <h3>Cours du catalogue</h3>
+      @for (course of catalogCourses(); track course.id) {
+        <div class="assigned-row" [class.course-inactive]="!course.active">
+          <span>
+            <strong>{{ course.title }} <small>{{ course.code }}</small></strong>
+            <small>{{ course.teacherFirstName }} {{ course.teacherLastName }} · {{ course.active ? 'Actif' : 'Désactivé' }}</small>
+          </span>
+          @if (course.active) {
+            <div class="course-actions">
+              <button type="button" class="link" [disabled]="saving()" (click)="editCatalogCourse(course)">Modifier</button>
+              <button type="button" class="link danger-link" [disabled]="saving()" (click)="askDeactivateCourse(course)">Désactiver</button>
+            </div>
+          }
+        </div>
+      } @empty {
+        <p class="empty-state">Aucun cours dans le catalogue.</p>
+      }
+    </div>
+  </section>
+
   <section class="create-panel" aria-labelledby="assign-course-title">
     <div class="create-copy">
       <p class="panel-kicker">ATTRIBUTION DES COURS</p>
@@ -59,6 +113,32 @@
       </select>
       <button class="btn btn-primary" type="submit" [disabled]="saving() || !assignmentTeacherId || !assignmentCourseId || !assignmentClassId">
         Attribuer le cours
+      </button>
+    </form>
+    <form class="inline-form nested-form" (ngSubmit)="enrollIndividualStudent()">
+      <p class="panel-kicker">INSCRIPTION INDIVIDUELLE</p>
+      <select name="individualTeacher" required aria-label="Enseignant du cours"
+        [ngModel]="assignmentTeacherId" (ngModelChange)="selectAssignmentTeacher($event)">
+        <option [ngValue]="null" disabled>Choisir un enseignant</option>
+        @for (teacher of assignmentTeachers(); track teacher.id) {
+          <option [ngValue]="teacher.id">{{ teacher.firstName }} {{ teacher.lastName }}</option>
+        }
+      </select>
+      <select name="individualCourse" required aria-label="Cours pour l'inscription individuelle"
+        [(ngModel)]="assignmentCourseId" [disabled]="!assignmentTeacherId">
+        <option [ngValue]="null" disabled>Choisir un cours</option>
+        @for (course of coursesForTeacher(assignmentTeacherId); track course.id) {
+          <option [ngValue]="course.id">{{ course.title }} · {{ course.code }}</option>
+        }
+      </select>
+      <select name="individualStudent" required aria-label="Étudiant à inscrire" [(ngModel)]="individualStudentId">
+        <option [ngValue]="null" disabled>Choisir un étudiant</option>
+        @for (entry of allStudents(); track entry.student.id) {
+          <option [ngValue]="entry.student.id">{{ entry.student.firstName }} {{ entry.student.lastName }} · {{ entry.filiereName }} / {{ entry.className }}</option>
+        }
+      </select>
+      <button class="btn btn-primary" type="submit" [disabled]="saving() || !assignmentCourseId || !individualStudentId">
+        Inscrire cet étudiant
       </button>
     </form>
     <div class="assigned-list">
@@ -117,9 +197,14 @@
             </button>
           </header>
 
-          <form class="inline-form nested-form" (ngSubmit)="createClass(filiere.id, className)">
+          <form class="inline-form nested-form class-create-form"
+            (ngSubmit)="createClass(filiere.id, className, firstClassStudentFirst, firstClassStudentLast, firstClassStudentEmail, firstClassStudentNationalId)">
             <input #className name="className" required maxlength="120" placeholder="New class name" [attr.aria-label]="'New class in ' + filiere.name" />
-            <button class="btn" type="submit" [disabled]="saving()">Add class</button>
+            <input #firstClassStudentFirst name="firstClassStudentFirst" required maxlength="100" placeholder="First student's first name" [attr.aria-label]="'First student first name for ' + filiere.name" />
+            <input #firstClassStudentLast name="firstClassStudentLast" required maxlength="100" placeholder="First student's last name" [attr.aria-label]="'First student last name for ' + filiere.name" />
+            <input #firstClassStudentEmail name="firstClassStudentEmail" type="email" required maxlength="255" autocomplete="email" placeholder="Institutional email" [attr.aria-label]="'First student email for ' + filiere.name" />
+            <input #firstClassStudentNationalId name="firstClassStudentNationalId" required maxlength="40" autocomplete="off" placeholder="National ID" [attr.aria-label]="'First student national ID for ' + filiere.name" />
+            <button class="btn" type="submit" [disabled]="saving()">Add class &amp; student</button>
           </form>
 
           @for (academicClass of filiere.classes; track academicClass.id) {
@@ -149,12 +234,26 @@
                       <strong> {{ student.firstName }} {{ student.lastName }}</strong>
                       <small>  Email : {{ student.email ?? 'No login account' }}</small>
                     </span>
-                    <button
-                      type="button"
-                      class="text-danger"
-                      (click)="askDeleteStudent(student.id, student.firstName + ' ' + student.lastName)"
-                      [disabled]="saving()"
-                    >Delete</button>
+                    <div class="student-actions">
+                      <select #targetClass [attr.aria-label]="'Transfer ' + student.firstName + ' ' + student.lastName + ' to another class'"
+                        [disabled]="saving() || academicClass.students.length <= 1"
+                        [title]="academicClass.students.length <= 1 ? 'A class must keep at least one student.' : ''">
+                        <option value="">Choose class…</option>
+                        @for (option of assignmentClasses(); track option.id) {
+                          @if (option.id !== academicClass.id) {
+                            <option [value]="option.id">{{ option.filiereName }} / {{ option.name }}</option>
+                          }
+                        }
+                      </select>
+                      <button type="button" class="btn btn-transfer"
+                        (click)="askTransferStudent(student.id, student.firstName + ' ' + student.lastName, academicClass.name, targetClass.value)"
+                        [disabled]="saving() || !targetClass.value || academicClass.students.length <= 1"
+                        [title]="academicClass.students.length <= 1 ? 'Add another student before transferring this student.' : ''">Move</button>
+                      <button type="button" class="text-danger"
+                        (click)="askDeleteStudent(student.id, student.firstName + ' ' + student.lastName)"
+                        [disabled]="saving() || academicClass.students.length <= 1"
+                        [title]="academicClass.students.length <= 1 ? 'A class must keep at least one student.' : ''">Delete</button>
+                    </div>
                   </li>
                 } @empty {
                   <li class="muted">No students in this class.</li>
@@ -176,8 +275,8 @@
   <app-confirm-dialog
     [title]="deleteTitle()"
     [message]="deleteMessage()"
-    confirmLabel="Delete"
-    [danger]="true"
+    [confirmLabel]="pending()?.kind === 'transfer' ? 'Move student' : 'Delete'"
+    [danger]="pending()?.kind !== 'transfer'"
     [busy]="saving()"
     (confirmed)="confirmDelete()"
     (cancelled)="cancelDelete()"

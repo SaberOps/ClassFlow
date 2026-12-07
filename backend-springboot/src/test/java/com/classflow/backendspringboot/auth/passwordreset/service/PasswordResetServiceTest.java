@@ -96,6 +96,21 @@ class PasswordResetServiceTest {
     }
 
     @Test
+    void resetPasswordCannotReuseConsumedToken() {
+        User user = activeUser();
+        PasswordResetToken token = usableToken(user);
+        when(tokenRepository.findByTokenHashAndUsedFalse(any()))
+                .thenReturn(Optional.of(token), Optional.empty());
+        when(passwordEncoder.encode("new-password")).thenReturn("encoded-password");
+
+        service.resetPassword("raw-token", "new-password");
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.resetPassword("raw-token", "another-password"));
+        verify(userRepository).save(user);
+    }
+
+    @Test
     void resetPasswordRejectsExpiredToken() {
         PasswordResetToken token = usableToken(activeUser());
         token.setExpiresAt(Instant.now().minusSeconds(1));

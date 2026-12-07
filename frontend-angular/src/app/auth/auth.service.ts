@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable, switchMap } from 'rxjs';
+import { Observable, switchMap, tap } from 'rxjs';
 
 export type UserRole = 'ADMIN' | 'TEACHER' | 'STUDENT';
 
@@ -18,6 +18,7 @@ export function homePathForRole(role: UserRole): string {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
+  private currentUserValue: AuthResponse | null = null;
 
   login(email: string, password: string): Observable<AuthResponse> {
     return this.loadCsrfToken().pipe(
@@ -29,9 +30,18 @@ export class AuthService {
     return this.http.get<AuthResponse>('/api/auth/me');
   }
 
+  rememberCurrentUser(user: AuthResponse): void {
+    this.currentUserValue = user;
+  }
+
+  cachedCurrentUser(): AuthResponse | null {
+    return this.currentUserValue;
+  }
+
   logout(): Observable<void> {
     return this.loadCsrfToken().pipe(
       switchMap(() => this.http.post<void>('/api/auth/logout', {})),
+      tap(() => { this.currentUserValue = null; }),
     );
   }
 
