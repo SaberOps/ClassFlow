@@ -6,8 +6,11 @@ import com.classflow.backendspringboot.auth.passwordreset.repository.PasswordRes
 import com.classflow.backendspringboot.user.User;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.mail.MailException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -21,6 +24,7 @@ import java.util.HexFormat;
 @Service
 public class PasswordResetService {
 
+    private static final Logger log = LoggerFactory.getLogger(PasswordResetService.class);
     private static final Duration TOKEN_LIFETIME = Duration.ofMinutes(15);
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
@@ -63,7 +67,13 @@ public class PasswordResetService {
         tokenRepository.save(resetToken);
 
         String resetLink = frontendUrl.replaceAll("/+$", "") + "/reset-password?token=" + token;
-        emailService.sendResetEmail(user.getEmail(), resetLink);
+        try {
+            emailService.sendResetEmail(user.getEmail(), resetLink);
+        } catch (MailException exception) {
+            resetToken.markAsUsed();
+            tokenRepository.save(resetToken);
+            log.error("Password reset email could not be delivered", exception);
+        }
     }
 
     @Transactional
@@ -74,6 +84,9 @@ public class PasswordResetService {
 
         User user = resetToken.getUser();
         user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setMustChangePassword(false);
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
         userRepository.save(user);
 
         resetToken.markAsUsed();

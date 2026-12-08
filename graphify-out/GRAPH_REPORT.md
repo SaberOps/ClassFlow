@@ -1,17 +1,17 @@
-# Graph Report - ClassFlow  (2026-12-07)
+# Graph Report - ClassFlow  (2026-12-08)
 
 ## Corpus Check
-- 274 files · ~78,262 words
+- 274 files · ~80,584 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 29 file(s) not represented in the graph (top: .css 8, .scss 6, (none) 5)
+- Unclassified: 30 file(s) not represented in the graph (top: .css 9, .scss 6, (none) 5)
 
 ## Summary
-- 2549 nodes · 7899 edges · 129 communities (57 shown, 72 thin omitted)
-- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 1504 edges (avg confidence: 0.85)
+- 2564 nodes · 7936 edges · 146 communities (61 shown, 85 thin omitted)
+- Extraction: 81% EXTRACTED · 19% INFERRED · 0% AMBIGUOUS · INFERRED: 1509 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `04816264`
+- Built from commit: `82f716a9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,81 +25,84 @@
 - package.json
 - options
 - FiliereManagementComponent
-- TeacherChangePasswordComponent
-- org.springframework.security.access.prepost.PreAuthorize
+- .require
+- TimetableSessionRepository
 - StudentExtendedService
 - AdminAcademicService
-- AuthenticationAttemptPersistenceTest.java
+- org.junit.jupiter.api.Test
 - TeacherApiService
+- org.springframework.data.jpa.repository.Query
 - StudentCourseTaskCompletion
 - .create
-- User
 - AdminTimetableComponent
 - com.classflow.backendspringboot.user.User
 - UserRepository
 - .list
 - Submission
-- Course
+- EnrollmentRepository
 - with
-- org.junit.jupiter.api.BeforeEach
-- org.springframework.data.jpa.repository.JpaRepository
-- StudentApiService
-- com.classflow.backendspringboot.user.User
+- PasswordResetService.java
+- list
+- CoursesComponent
+- TeacherCourseServiceTest
 - TeacherNotificationsComponent
 - AdminTimetableServiceTest
 - TeacherAssignmentService
 - AdminRequestDocumentService
 - ClassGroup
-- TimetableDateRange
-- AttendanceStatus
-- User.java
+- StudentTimetableService
+- Course
+- PasswordResetToken
 - Assignment
 - org.junit.jupiter.api.Test
 - TeacherCoursesComponent
-- AdminTimetableService.java
-- org.springframework.web.bind.annotation.PostMapping
+- AdminTimetableService
+- notblank
 - filiere-management.component.ts
-- AdminAcademicServiceTest
+- .createStudent
+- org.springframework.stereotype.Service
 - TimetableSession
 - .updateStudentAccount
 - FileStorageService
-- org.springframework.stereotype.Service
-- org.junit.jupiter.api.extension.ExtendWith
-- CurrentStudent
+- UserListComponent
+- com.classflow.backendspringboot.user.User
+- org.springframework.security.access.prepost.PreAuthorize
 - TeacherTimetableComponent
-- com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository
+- Resource
 - TeacherAssignmentServiceTest
-- .assignCourse
+- TimetableDateRange
 - .setRole
 - AdminAnnouncementsComponent
-- AdminAcademicController.java
+- AdminAcademicServiceTest
+- teacher-create.component.ts
 - admin-timetable.component.ts
 - .options
-- jakarta.servlet.http.HttpServletRequest
+- AcademicClass
+- CourseTask
 - AttendanceComponent
-- org.springframework.transaction.annotation.Transactional
-- TeacherAssignmentServiceTest
+- TeacherMessageService
+- .list
 - NotificationType
-- instant
 - session
 - TeacherAttendanceComponent
 - application.yml
 - jpa
 - admin-timetable.service.ts
 - TimetableComponent
-- EnrollmentRepository
-- app.config.ts
+- @angular/router
 - spring
 - smtp
 - NotificationsComponent
 - ClassResponse
+- com.classflow.backendspringboot.user.UserRepository
 - Role
 - BackendSpringbootApplication.java
 - datasource
 - web
-- Login
-- AssignmentRepository
+- student-layout.component.ts
+- StudentSubmissionServiceTest.java
 - MessagesComponent
+- org.springframework.security.core.Authentication
 - ProfileComponent
 - instant
 - workspace.globals.yaml
@@ -107,34 +110,45 @@
 - TeacherPortalService
 - TeacherMessagesComponent
 - com.classflow:backend-springboot
-- TeacherLayoutComponent
+- EmailService
+- ResourceType
 - TeacherAssignmentsComponent
 - ApiExceptionHandler.java
 - CourseTask
+- UserEditDialogComponent
 - AssignmentAttachment
 - AdminAnnouncementService
+- TeacherCourseService
 - MustChangePasswordFilter.java
-- AuthenticationController.java
 - .correctionRetainsOriginalTimestampAndAddsModificationTimestamp
-- AdminLayoutComponent
+- StudentCourseServiceTest
+- AdminRequestDocumentService
 - CorsConfig.java
-- AdminUserController.java
+- AdminAcademicController
 - request-documents.component.ts
 - StudentLayoutComponent
+- AssignmentsComponent
+- DashboardComponent
 - cookie
-- TeacherProfileComponent
+- app.routes.ts
+- FeedComponent
 - ResetPasswordComponent
-- StudentChangePasswordComponent
+- TeachersComponent
+- .generate
+- TeacherProfileComponent
+- ConfirmDialogComponent
+- GradesComponent
+- TeacherChangePasswordComponent
 
 ## God Nodes (most connected - your core abstractions)
-1. `User` - 147 edges
+1. `User` - 146 edges
 2. `Course` - 72 edges
 3. `@angular/core` - 72 edges
 4. `TimetableSession` - 54 edges
 5. `AdminAcademicService` - 52 edges
 6. `StudentApiService` - 47 edges
 7. `TeacherApiService` - 43 edges
-8. `@angular/common` - 42 edges
+8. `@angular/common` - 43 edges
 9. `@angular/router` - 42 edges
 10. `NotFoundException` - 41 edges
 
@@ -143,145 +157,145 @@
   backend-springboot/src/main/java/com/classflow/backendspringboot/config/LocalDemoUserInitializer.java → backend-springboot/src/main/java/com/classflow/backendspringboot/user/Role.java
 - `AdminTimetableController` --references--> `AdminTimetableService`  [EXTRACTED]
   backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableController.java → backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableService.java
-- `AdminTimetableService` --references--> `ScheduleChangeNotificationService`  [EXTRACTED]
-  backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableService.java → backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/ScheduleChangeNotificationService.java
 - `AdminTimetableServiceTest` --references--> `AdminTimetableService`  [EXTRACTED]
   backend-springboot/src/test/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableServiceTest.java → backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableService.java
 - `AdminTimetableServiceTest` --references--> `ScheduleChangeNotificationService`  [EXTRACTED]
   backend-springboot/src/test/java/com/classflow/backendspringboot/admin/timetable/AdminTimetableServiceTest.java → backend-springboot/src/main/java/com/classflow/backendspringboot/admin/timetable/ScheduleChangeNotificationService.java
+- `Assignment` --references--> `Course`  [EXTRACTED]
+  backend-springboot/src/main/java/com/classflow/backendspringboot/student/assignment/Assignment.java → backend-springboot/src/main/java/com/classflow/backendspringboot/student/course/Course.java
 
 ## Import Cycles
 - None detected.
 
-## Communities (129 total, 72 thin omitted)
+## Communities (146 total, 85 thin omitted)
 
 ### Community 1 - "@angular/core"
-Cohesion: 0.08
-Nodes (23): AssignmentsComponent, GradesComponent, CourseDetailComponent, DashboardComponent, FeedComponent, TeachersComponent, AbsenceJustification, AssignmentDetail (+15 more)
+Cohesion: 0.07
+Nodes (18): StudentApiService, CourseDetailComponent, AbsenceJustification, AssignmentDetail, AssignmentListItem, AssignmentStatus, AttendanceOverview, AttendanceStatus (+10 more)
 
 ### Community 2 - ".detail"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (7): CourseDtos, AssignmentBrief, CourseDetail, CourseSummary, ResourceBrief, TaskBrief, TeacherInfo
 
 ### Community 3 - "user-list.component.ts"
-Cohesion: 0.07
-Nodes (15): AdminUserService, apiErrorMessage(), UserEditDialogComponent, PendingAction, StatusFilter, UserListComponent, AdminUser, AdminUserProfile (+7 more)
+Cohesion: 0.14
+Nodes (12): AdminUserService, apiErrorMessage(), PendingAction, StatusFilter, AdminUserProfile, PageResponse, Role, ROLE_LABELS (+4 more)
 
 ### Community 4 - "StudentPortalService"
-Cohesion: 0.09
+Cohesion: 0.10
 Nodes (12): StudentPortalController, PasswordRequest, ProfileRequest, StudentPortalService, NotificationDto, PasswordUpdate, ProfileDto, ProfileUpdate (+4 more)
 
 ### Community 5 - "@angular/core"
-Cohesion: 0.09
-Nodes (22): AuthResponse, AuthService, homePathForRole(), UserRole, adminGuard(), runGuard(), studentGuard(), runGuard() (+14 more)
+Cohesion: 0.10
+Nodes (15): AuthResponse, AuthService, homePathForRole(), UserRole, adminGuard(), runGuard(), studentGuard(), runGuard() (+7 more)
 
 ### Community 6 - "package.json"
-Cohesion: 0.05
-Nodes (48): dependencies, @angular/common@^19.2.0, @angular/compiler@^19.2.0, @angular/core@^19.2.0, @angular/forms@^19.2.0, @angular/platform-browser@^19.2.0, @angular/platform-browser-dynamic@^19.2.0, @angular/router@^19.2.0 (+40 more)
+Cohesion: 0.06
+Nodes (42): dependencies, @angular/common@^19.2.0, @angular/compiler@^19.2.0, @angular/core@^19.2.0, @angular/forms@^19.2.0, @angular/platform-browser@^19.2.0, @angular/platform-browser-dynamic@^19.2.0, @angular/router@^19.2.0 (+34 more)
 
 ### Community 8 - "options"
 Cohesion: 0.05
 Nodes (46): build, extract-i18n, serve, test, builder, configurations, defaultConfiguration, options (+38 more)
 
-### Community 11 - "org.springframework.security.access.prepost.PreAuthorize"
-Cohesion: 0.12
-Nodes (3): CreateNameRequest, CurrentTeacher, TeacherAttendanceController
+### Community 10 - ".require"
+Cohesion: 0.18
+Nodes (4): TeacherCourseController, ContentRequest, CreateCourseRequest, ResourceItem
+
+### Community 11 - "TimetableSessionRepository"
+Cohesion: 0.14
+Nodes (7): StudentTimetableService, TimetableSessionRepository, TeacherAttendanceController, TeacherAttendanceDtos, RosterEntry, SessionRoster, TeacherAttendanceService
 
 ### Community 12 - "StudentExtendedService"
-Cohesion: 0.11
-Nodes (8): StudentAssignmentController, StudentExtendedController, JustificationRequest, MessageRequest, FeedItemDto, JustificationDto, MessageDto, ResourceItem
+Cohesion: 0.15
+Nodes (9): StudentExtendedController, JustificationRequest, MessageRequest, StudentExtendedService, FeedItemDto, JustificationDto, JustificationRequest, MessageDto (+1 more)
 
 ### Community 13 - "AdminAcademicService"
 Cohesion: 0.15
-Nodes (10): AdminAcademicService, AcademicClassOption, AdminCourseItem, AdminCourseRequest, AssignedClassOption, CourseAssignmentOptions, CourseOption, TeacherOption (+2 more)
+Nodes (11): AdminCourseRequest, AdminAcademicService, AcademicClassOption, AdminCourseItem, AdminCourseRequest, AssignedClassOption, CourseAssignmentOptions, CourseAssignmentResponse (+3 more)
 
-### Community 14 - "AuthenticationAttemptPersistenceTest.java"
+### Community 14 - "org.junit.jupiter.api.Test"
 Cohesion: 0.11
 Nodes (4): AdminAcademicControllerTest, AdminAnnouncementControllerTest, FileStorageServiceTest, AdminTeacherControllerTest
 
-### Community 15 - "TeacherApiService"
-Cohesion: 0.05
-Nodes (18): TeacherApiService, TeacherAssignment, TeacherAssignmentDetail, TeacherCourse, TeacherCourseStudent, TeacherCourseTask, TeacherMessage, TeacherNotification (+10 more)
-
 ### Community 18 - ".create"
-Cohesion: 0.14
-Nodes (6): AdminTeacherService, AdminUserRepository, CreateTeacherRequest, AdminTeacherPersistenceTest, AdminTeacherServiceTest, AdminUserPersistenceTest
+Cohesion: 0.11
+Nodes (7): AdminTeacherService, AdminUserRepository, CreateTeacherRequest, BackendSpringbootApplicationTests, AdminTeacherPersistenceTest, AdminTeacherServiceTest, AdminUserPersistenceTest
 
 ### Community 22 - "UserRepository"
-Cohesion: 0.12
+Cohesion: 0.09
 Nodes (6): LocalDemoUserInitializer, DemoUser, ClassFlowUserDetailsService, UserRepository, LocalDemoUserInitializerTest, ClassFlowUserDetailsServiceTest
 
-### Community 25 - "Course"
+### Community 25 - "EnrollmentRepository"
 Cohesion: 0.15
-Nodes (4): CourseAssignmentRequest, Course, TimetableSessionRepository, StudentTimetableServiceTest
+Nodes (14): EnrollmentRepository, AssignmentAttachmentRepository, AssignmentRepository, StudentAssignmentService, AttendanceRecordRepository, StudentAttendanceService, StudentCourseService, CourseTaskRepository (+6 more)
 
 ### Community 26 - "with"
 Cohesion: 0.08
 Nodes (29): defaults, name, runs-on, steps, run, defaults, name, runs-on (+21 more)
 
-### Community 30 - "com.classflow.backendspringboot.user.User"
-Cohesion: 0.05
-Nodes (20): ResourceType, EXERCISE, FILE, LINK, OTHER, PDF, PRESENTATION, TEXT (+12 more)
-
 ### Community 33 - "TeacherAssignmentService"
-Cohesion: 0.18
+Cohesion: 0.15
 Nodes (10): TeacherAssignmentController, AssignmentRequest, AttachmentRequest, TeacherAssignmentService, AssignmentDetail, AssignmentItem, AssignmentRequest, AttachmentItem (+2 more)
 
 ### Community 34 - "AdminRequestDocumentService"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (6): AdminRequestDocumentController, RequestDocumentRequest, AdminRequestDocumentService, Content, RequestDocumentItem, RequestDocumentRequest
 
-### Community 36 - "TimetableDateRange"
-Cohesion: 0.08
-Nodes (10): StudentTimetableController, StudentTimetableService, TimetableDateRange, TimetableDtos, RangeResponse, SessionItem, WeekResponse, TeacherTimetableController (+2 more)
+### Community 36 - "StudentTimetableService"
+Cohesion: 0.10
+Nodes (6): StudentTimetableController, TimetableDtos, RangeResponse, SessionItem, WeekResponse, TeacherTimetableController
 
-### Community 37 - "AttendanceStatus"
-Cohesion: 0.19
-Nodes (9): AttendanceStatus, ABSENT, LATE, PRESENT, AttendanceDtos, AttendanceItem, AttendanceOverview, CourseAttendanceSummary (+1 more)
+### Community 37 - "Course"
+Cohesion: 0.15
+Nodes (6): CourseAssignmentRequest, AttendanceDtos, AttendanceItem, AttendanceOverview, CourseAttendanceSummary, Course
 
-### Community 38 - "User.java"
-Cohesion: 0.05
-Nodes (9): AcademicClass, Filiere, PasswordResetToken, PasswordResetTokenRepository, PasswordResetUserRepository, EmailService, PasswordResetService, TemporaryPasswordGenerator (+1 more)
+### Community 38 - "PasswordResetToken"
+Cohesion: 0.14
+Nodes (3): PasswordResetToken, PasswordResetTokenRepository, PasswordResetServiceTest
 
 ### Community 40 - "org.junit.jupiter.api.Test"
-Cohesion: 0.14
+Cohesion: 0.12
 Nodes (4): AdminUserService, UpdateUserRequest, UserResponse, AdminUserServiceTest
 
-### Community 43 - "org.springframework.web.bind.annotation.PostMapping"
-Cohesion: 0.27
-Nodes (4): AuthController, ForgotPasswordRequest, ResetPasswordRequest, AuthControllerTest
+### Community 43 - "notblank"
+Cohesion: 0.09
+Nodes (6): CreateNameRequest, ForgotPasswordRequest, CurrentTeacher, UpdateStatusRequest, LoginRequest, AuthControllerTest
 
 ### Community 44 - "filiere-management.component.ts"
-Cohesion: 0.07
-Nodes (14): AcademicAdminService, CourseAssignmentClass, CourseAssignmentCourse, CourseAssignmentTeacher, AcademicClass, AcademicStudent, Filiere, PendingAction (+6 more)
+Cohesion: 0.09
+Nodes (9): AcademicAdminService, AdminCatalogCourse, CourseAssignmentClass, CourseAssignmentCourse, CourseAssignmentTeacher, AcademicClass, AcademicStudent, Filiere (+1 more)
 
-### Community 45 - "AdminAcademicServiceTest"
-Cohesion: 0.20
-Nodes (4): CreateClassRequest, CreateStudentRequest, StudentRepository, AdminAcademicServiceTest
+### Community 46 - "org.springframework.stereotype.Service"
+Cohesion: 0.09
+Nodes (3): ConflictException, StudentNotificationScheduler, StudentNotificationSchedulerTest
+
+### Community 48 - ".updateStudentAccount"
+Cohesion: 0.14
+Nodes (3): TransferStudentClassRequest, UpdateStudentLoginRequest, Student
 
 ### Community 49 - "FileStorageService"
-Cohesion: 0.17
+Cohesion: 0.20
 Nodes (4): FileController, FileStorageService, FileDownload, StoredFile
 
-### Community 51 - "org.junit.jupiter.api.extension.ExtendWith"
-Cohesion: 0.16
-Nodes (4): ScheduleChangeNotificationServiceTest, StudentNotificationSchedulerTest, StudentResourceServiceTest, TeacherTimetableServiceTest
+### Community 51 - "com.classflow.backendspringboot.user.User"
+Cohesion: 0.12
+Nodes (4): ScheduleChangeNotificationServiceTest, StudentResourceServiceTest, StudentTimetableServiceTest, TeacherTimetableServiceTest
 
-### Community 52 - "CurrentStudent"
+### Community 52 - "org.springframework.security.access.prepost.PreAuthorize"
 Cohesion: 0.14
-Nodes (6): CurrentStudent, StudentCourseController, StudentCourseTaskController, CompletionRequest, CompletionResponse, StudentResourceController
+Nodes (7): CurrentStudent, StudentAttendanceController, StudentCourseController, StudentCourseTaskController, CompletionRequest, CompletionResponse, StudentResourceController
 
-### Community 55 - "com.classflow.backendspringboot.academic.enrollment.EnrollmentRepository"
-Cohesion: 0.17
-Nodes (5): StudentSubmissionService, SubmissionRepository, FileAccessPersistenceTest, StudentCourseServiceTest, StudentSubmissionServiceTest
+### Community 57 - "TimetableDateRange"
+Cohesion: 0.16
+Nodes (3): TimetableDateRange, TeacherTimetableService, TimetableDateRangeTest
 
 ### Community 58 - ".setRole"
-Cohesion: 0.22
-Nodes (4): AuthenticationConfig, LoginRequest, AuthenticationConfigTest, AuthenticationAttemptPersistenceTest
+Cohesion: 0.16
+Nodes (6): AuthenticationConfig, User, FileAccessPersistenceTest, AuthenticationConfigTest, AuthenticationAttemptPersistenceTest, MustChangePasswordFilterTest
 
-### Community 60 - "AdminAcademicController.java"
-Cohesion: 0.18
-Nodes (4): AdminAcademicController, AdminCourseRequest, IndividualEnrollmentRequest, TransferStudentClassRequest
+### Community 61 - "teacher-create.component.ts"
+Cohesion: 0.23
+Nodes (5): AdminTeacherService, teacherApiErrorMessage(), TeacherCreateComponent, CreateTeacherRequest, TeacherCreatedResponse
 
 ### Community 62 - "admin-timetable.component.ts"
 Cohesion: 0.23
@@ -291,9 +305,9 @@ Nodes (14): DayGroup, emptyDraft(), MAX_SESSION_INSTANT, MIN_SESSION_INSTANT, Se
 Cohesion: 0.21
 Nodes (10): AdminTimetableDtos, ClassOption, CourseOption, FiliereOption, OptionsResponse, RangeResponse, SessionItem, SessionRequest (+2 more)
 
-### Community 68 - "org.springframework.transaction.annotation.Transactional"
-Cohesion: 0.12
-Nodes (9): ConflictException, StudentExtendedService, JustificationRequest, MessageRequest, StudentNotificationScheduler, TeacherMessageController, ReplyRequest, TeacherMessageService (+1 more)
+### Community 68 - "TeacherMessageService"
+Cohesion: 0.25
+Nodes (4): TeacherMessageController, ReplyRequest, TeacherMessageService, MessageDto
 
 ### Community 71 - "NotificationType"
 Cohesion: 0.20
@@ -315,13 +329,9 @@ Nodes (8): ddl-auto, jdbc, time_zone, hibernate, open-in-view, properties, hiber
 Cohesion: 0.13
 Nodes (7): AdminTimetableOptions, AdminTimetableService, TimetableClassOption, TimetableCourseOption, TimetableFiliereOption, TimetableSessionPayload, TimetableTeacherOption
 
-### Community 79 - "EnrollmentRepository"
-Cohesion: 0.19
-Nodes (7): EnrollmentRepository, StudentAttendanceService, StudentCourseService, StudentCourseTaskCompletionRepository, StudentCourseTaskService, ResourceRepository, StudentResourceService
-
-### Community 80 - "app.config.ts"
-Cohesion: 0.27
-Nodes (5): AppComponent, appConfig, routes, csrfInterceptor(), readCookie()
+### Community 80 - "@angular/router"
+Cohesion: 0.11
+Nodes (9): AppComponent, appConfig, routes, csrfInterceptor(), readCookie(), ADMIN_USERS_ROUTES, StudentChangePasswordComponent, AdminLayoutComponent (+1 more)
 
 ### Community 81 - "spring"
 Cohesion: 0.33
@@ -336,8 +346,8 @@ Cohesion: 0.33
 Nodes (3): ClassResponse, FiliereResponse, StudentResponse
 
 ### Community 86 - "Role"
-Cohesion: 0.13
-Nodes (8): AdminUserProfileResponse, TeacherCreatedResponse, AuthResponse, Role, ADMIN, STUDENT, TEACHER, BackendSpringbootApplicationTests
+Cohesion: 0.14
+Nodes (7): AdminUserProfileResponse, TeacherCreatedResponse, AuthResponse, Role, ADMIN, STUDENT, TEACHER
 
 ### Community 88 - "datasource"
 Cohesion: 0.40
@@ -347,61 +357,81 @@ Nodes (5): driver-class-name, password, url, username, datasource
 Cohesion: 0.40
 Nodes (5): web, include, management, endpoints, exposure
 
-### Community 91 - "AssignmentRepository"
-Cohesion: 0.11
-Nodes (5): AssignmentAttachmentRepository, AssignmentRepository, StudentAssignmentService, SubmissionDtos, SubmissionDto
+### Community 90 - "student-layout.component.ts"
+Cohesion: 0.20
+Nodes (3): TeacherLayoutComponent, CfIconComponent, CfIconName
+
+### Community 91 - "StudentSubmissionServiceTest.java"
+Cohesion: 0.35
+Nodes (3): StudentSubmissionService, SubmissionRepository, StudentSubmissionServiceTest
 
 ### Community 100 - "instant"
-Cohesion: 0.19
-Nodes (12): AssignmentStatus, GRADED, IN_REVIEW, LATE, SUBMITTED, TODO, AssignmentDtos, AssignmentDetail (+4 more)
+Cohesion: 0.12
+Nodes (14): AssignmentStatus, GRADED, IN_REVIEW, LATE, SUBMITTED, TODO, AssignmentDtos, AssignmentDetail (+6 more)
 
 ### Community 103 - "TeacherPortalService"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (9): TeacherPortalController, PasswordRequest, ProfileRequest, TeacherPortalService, NotificationDto, PasswordUpdate, ProfileDto, ProfileUpdate (+1 more)
 
+### Community 104 - "TeacherMessagesComponent"
+Cohesion: 0.15
+Nodes (7): scripts, build, ng, start, test, watch, TeacherMessagesComponent
+
+### Community 107 - "ResourceType"
+Cohesion: 0.17
+Nodes (9): ResourceType, EXERCISE, FILE, LINK, OTHER, PDF, PRESENTATION, TEXT (+1 more)
+
 ### Community 110 - "CourseTask"
-Cohesion: 0.10
-Nodes (7): NotFoundException, CourseTask, CourseTaskRepository, TeacherCourseTaskController, TaskRequest, TeacherCourseTaskService, TaskItem
+Cohesion: 0.15
+Nodes (5): NotFoundException, TeacherCourseTaskController, TaskRequest, TeacherCourseTaskService, TaskItem
 
 ### Community 113 - "AdminAnnouncementService"
 Cohesion: 0.16
 Nodes (4): AdminAnnouncementController, AnnouncementRequest, AdminAnnouncementService, AnnouncementSummary
 
-### Community 118 - ".correctionRetainsOriginalTimestampAndAddsModificationTimestamp"
-Cohesion: 0.12
-Nodes (8): AttendanceRecord, TeacherAttendanceDtos, AttendanceEntry, RosterEntry, SaveAttendanceRequest, SessionRoster, TeacherAttendanceService, TeacherAttendanceServiceTest
+### Community 114 - "TeacherCourseService"
+Cohesion: 0.18
+Nodes (4): TeacherCourseService, CourseItem, CourseRequest, StudentItem
 
-### Community 126 - "AdminUserController.java"
-Cohesion: 0.16
-Nodes (6): AdminTimetableController, StudentAttendanceController, AdminTeacherController, AdminUserController, TemporaryPasswordResponse, UpdateStatusRequest
+### Community 118 - ".correctionRetainsOriginalTimestampAndAddsModificationTimestamp"
+Cohesion: 0.11
+Nodes (8): AttendanceStatus, ABSENT, LATE, PRESENT, AttendanceRecord, AttendanceEntry, SaveAttendanceRequest, TeacherAttendanceServiceTest
+
+### Community 126 - "AdminAcademicController"
+Cohesion: 0.09
+Nodes (9): AdminAcademicController, CourseAssignmentRequest, IndividualEnrollmentRequest, AdminTimetableController, AuthController, ResetPasswordRequest, AdminTeacherController, AdminUserController (+1 more)
 
 ### Community 127 - "request-documents.component.ts"
-Cohesion: 0.09
-Nodes (6): AdminRequestDocumentService, RequestDocumentRequest, AdminRequestDocumentsComponent, RequestDocumentsComponent, RequestDocument, validateUploadFile()
+Cohesion: 0.16
+Nodes (3): AdminRequestDocumentsComponent, RequestDocumentsComponent, RequestDocument
 
 ### Community 131 - "cookie"
 Cohesion: 0.50
 Nodes (4): http-only, same-site, secure, cookie
 
+### Community 132 - "app.routes.ts"
+Cohesion: 0.10
+Nodes (23): TeacherAssignmentDetail, TeacherCourse, TeacherCourseStudent, TeacherCourseTask, TeacherMessage, TeacherNotification, TeacherProfile, TeacherResource (+15 more)
+
 ## Knowledge Gaps
 - **27 isolated node(s):** `GRADED`, `IN_REVIEW`, `LATE`, `SUBMITTED`, `TODO` (+22 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 571 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **72 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 567 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **85 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `.detail`, `StudentPortalService`, `org.springframework.security.access.prepost.PreAuthorize`, `StudentExtendedService`, `StudentCourseTaskCompletion`, `.create`, `UserRepository`, `.list`, `Submission`, `Course`, `org.springframework.data.jpa.repository.JpaRepository`, `com.classflow.backendspringboot.user.User`, `TeacherAssignmentService`, `AttendanceStatus`, `User.java`, `org.junit.jupiter.api.Test`, `TeacherAssignmentService.java`, `TimetableSession`, `org.springframework.stereotype.Service`, `org.junit.jupiter.api.extension.ExtendWith`, `TeacherAssignmentServiceTest`, `.setRole`, `org.springframework.transaction.annotation.Transactional`, `TeacherAssignmentServiceTest`, `instant`, `EnrollmentRepository`, `.disabledOrDeletedAccountCannotAccessFilesByReusedEmail`, `Role`, `TeacherPortalService`, `CourseTask`, `AdminAnnouncementService`, `.correctionRetainsOriginalTimestampAndAddsModificationTimestamp`, `AuthenticationControllerTest.java`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+- **Why does `User` connect `.setRole` to `.detail`, `StudentPortalService`, `TimetableSessionRepository`, `StudentExtendedService`, `org.springframework.data.jpa.repository.Query`, `StudentCourseTaskCompletion`, `.listByCourse`, `.create`, `User`, `UserRepository`, `.list`, `Submission`, `EnrollmentRepository`, `list`, `AdminTimetableServiceTest`, `TeacherAssignmentService`, `Course`, `PasswordResetToken`, `org.junit.jupiter.api.Test`, `notblank`, `.createStudent`, `org.springframework.stereotype.Service`, `TimetableSession`, `.updateStudentAccount`, `com.classflow.backendspringboot.user.User`, `Resource`, `TeacherAssignmentServiceTest`, `AcademicClass`, `TeacherMessageService`, `instant`, `.toDto`, `Role`, `org.springframework.security.core.Authentication`, `instant`, `TeacherPortalService`, `CourseTask`, `AdminAnnouncementService`, `.correctionRetainsOriginalTimestampAndAddsModificationTimestamp`, `AuthenticationControllerTest.java`?**
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
 - **What connects `GRADED`, `IN_REVIEW`, `LATE` to the rest of the system?**
   _27 weakly-connected nodes found - possible missing edges._
 - **Should `@angular/core` be split into smaller, more focused modules?**
-  _Cohesion score 0.08081632653061224 - nodes in this community are weakly interconnected._
-- **Why does `Course` connect `Course` to `.detail`, `AdminAcademicService`, `User`, `com.classflow.backendspringboot.user.User`, `AdminTimetableServiceTest`, `TeacherAssignmentService`, `ClassGroup`, `AttendanceStatus`, `User.java`, `Assignment`, `AdminAcademicServiceTest`, `TeacherAssignmentService.java`, `TimetableSession`, `TeacherAssignmentServiceTest`, `.assignCourse`, `AdminAcademicController.java`, `instant`, `EnrollmentRepository`, `CourseTask`, `AssignmentAttachment`, `.correctionRetainsOriginalTimestampAndAddsModificationTimestamp`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+  _Cohesion score 0.06810035842293907 - nodes in this community are weakly interconnected._
+- **Why does `@angular/core` connect `app.routes.ts` to `@angular/core`, `user-list.component.ts`, `@angular/core`, `package.json`, `filiere-management.component.ts`, `admin-timetable.service.ts`, `ConfirmDialogComponent`, `@angular/router`, `CoursesComponent`, `student-layout.component.ts`, `teacher-create.component.ts`, `admin-timetable.component.ts`, `request-documents.component.ts`?**
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._
 - **Should `user-list.component.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.06721215663354763 - nodes in this community are weakly interconnected._
-- **Why does `@angular/core` connect `@angular/core` to `@angular/core`, `user-list.component.ts`, `package.json`, `filiere-management.component.ts`, `admin-timetable.service.ts`, `TeacherApiService`, `app.config.ts`, `StudentApiService`, `admin-timetable.component.ts`, `request-documents.component.ts`?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Why does `Course` connect `Course` to `.detail`, `.enrollInClassCourses`, `AdminAcademicService`, `TeacherCourseServiceTest`, `AdminTimetableServiceTest`, `TeacherAssignmentService`, `ClassGroup`, `Assignment`, `.createStudent`, `org.springframework.stereotype.Service`, `TimetableSession`, `com.classflow.backendspringboot.user.User`, `Resource`, `TeacherAssignmentServiceTest`, `.setRole`, `AdminAcademicServiceTest`, `AcademicClass`, `CourseTask`, `instant`, `.toDto`, `CourseTask`, `TeacherCourseService`, `.correctionRetainsOriginalTimestampAndAddsModificationTimestamp`, `StudentCourseServiceTest`?**
   _High betweenness centrality (0.022) - this node is a cross-community bridge._
 - **Should `StudentPortalService` be split into smaller, more focused modules?**
-  _Cohesion score 0.08880666049953746 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09634551495016612 - nodes in this community are weakly interconnected._

@@ -1,5 +1,6 @@
 @import './app/features/teacher/courses/teacher-courses.workspace.css';
 @import './app/shared/timetable/admin-timetable-calendar.css';
+@import './app/features/student/student-feature-polish.css';
 
 @font-face {
   font-family: "Onest";

@@ -1,0 +1,233 @@
+/* Shared student-area floor for type, controls, and keyboard access. */
+app-dashboard .quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+app-dashboard .quick-links > a {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--cf-line, #e4e7ec);
+  border-radius: 13px;
+  color: inherit;
+  background: var(--cf-surface, #fff);
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+app-dashboard .quick-links > a:hover {
+  transform: translateY(-1px);
+  border-color: #b2ccf3;
+  background: #f8faff;
+}
+
+app-dashboard .quick-links > a > cf-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--cf-primary, #175cd3);
+}
+
+app-dashboard .quick-links > a > span:nth-child(2) {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+  flex: 1;
+}
+
+app-dashboard .quick-links strong {
+  overflow: hidden;
+  color: var(--cf-ink, #182230);
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+app-dashboard .quick-links small {
+  overflow: hidden;
+  color: var(--cf-muted, #667085);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+app-dashboard .quick-arrow { color: var(--cf-muted, #667085); font-size: 17px; }
+
+@media (max-width: 720px) {
+  app-dashboard .quick-links { grid-template-columns: 1fr; gap: 8px; }
+  app-dashboard .quick-links > a { min-height: 64px; }
+}
+
+/* Bring the older student communication and attendance screens onto the same visual system. */
+:is(app-attendance, app-student-feed, app-student-messages, app-notifications) {
+  display: block !important;
+  width: 100%;
+  max-width: 1100px !important;
+  margin: 0 auto !important;
+  color: var(--cf-ink, #182230) !important;
+  font-family: "Onest", "Segoe UI", sans-serif !important;
+}
+
+:is(app-attendance, app-student-feed, app-student-messages, app-notifications) > header {
+  margin: 0 0 22px !important;
+}
+
+:is(app-attendance, app-student-feed, app-student-messages, app-notifications) h1 {
+  margin: 0 !important;
+  color: var(--cf-ink, #182230) !important;
+  font-size: clamp(27px, 3vw, 34px) !important;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+:is(app-attendance, app-student-feed, app-student-messages, app-notifications) .eyebrow {
+  margin: 0 0 7px !important;
+  color: var(--cf-primary, #175cd3) !important;
+  font-size: 11px !important;
+  font-weight: 800;
+  letter-spacing: .09em !important;
+}
+
+:is(app-attendance, app-student-feed, app-student-messages, app-notifications) > header p:last-child {
+  margin: 8px 0 0;
+  color: #475467 !important;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+app-attendance :is(.course-attendance, .panel),
+app-student-feed .feed article,
+app-student-feed .empty,
+app-student-messages .chat,
+app-notifications .list article,
+app-notifications .empty {
+  border: 1px solid var(--cf-line, #e4e7ec) !important;
+  border-radius: 14px !important;
+  background: var(--cf-surface, #fff) !important;
+  box-shadow: 0 2px 8px rgb(16 24 40 / 4%);
+}
+
+app-attendance .course-attendance { padding: 18px !important; }
+app-attendance .panel { padding: 18px !important; }
+app-attendance .rate { color: var(--cf-primary, #175cd3) !important; }
+app-attendance .history { border-color: #eaecf0 !important; }
+app-attendance .history button,
+app-attendance .form-panel button:not(.secondary),
+app-student-messages .chat button:not(:disabled),
+app-notifications > header button:not(:disabled) {
+  min-height: 44px;
+  border: 1px solid var(--cf-primary, #175cd3) !important;
+  border-radius: 9px !important;
+  color: #fff !important;
+  background: var(--cf-primary, #175cd3) !important;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+app-student-feed .feed article { gap: 16px; }
+app-student-feed .body h2 { color: var(--cf-ink, #182230); line-height: 1.35; }
+app-student-feed .body a,
+app-notifications .content a { color: var(--cf-primary, #175cd3) !important; }
+app-student-messages .chat { padding: 20px !important; }
+app-student-messages .messages { background: #f5f7fb !important; }
+app-student-messages .messages article { border-color: var(--cf-line, #e4e7ec) !important; }
+app-notifications .list article.unread { border-left: 4px solid var(--cf-primary, #175cd3) !important; background: #f8faff !important; }
+app-notifications .content p { color: #475467 !important; line-height: 1.55; }
+
+@media (max-width: 600px) {
+  app-student-messages .chat { padding: 15px !important; }
+  app-attendance .course-attendance,
+  app-attendance .panel { padding: 15px !important; }
+}
+
+:is(
+  app-dashboard,
+  app-courses,
+  app-course-detail,
+  app-assignments,
+  app-assignment-detail,
+  app-grades,
+  app-attendance,
+  app-timetable,
+  app-request-documents,
+  app-notifications,
+  app-teachers,
+  app-student-messages,
+  app-student-feed,
+  app-profile
+) {
+  color: var(--cf-ink, #182230);
+  font-family: "Onest", "Segoe UI", sans-serif;
+}
+
+:is(
+  app-dashboard,
+  app-courses,
+  app-course-detail,
+  app-assignments,
+  app-assignment-detail,
+  app-grades,
+  app-attendance,
+  app-timetable,
+  app-request-documents,
+  app-notifications,
+  app-teachers,
+  app-student-messages,
+  app-student-feed,
+  app-profile
+) :is(button, input, select, textarea) {
+  min-height: 44px !important;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+:is(
+  app-dashboard,
+  app-courses,
+  app-course-detail,
+  app-assignments,
+  app-assignment-detail,
+  app-grades,
+  app-attendance,
+  app-timetable,
+  app-request-documents,
+  app-notifications,
+  app-teachers,
+  app-student-messages,
+  app-student-feed,
+  app-profile
+) :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--cf-focus, #84adff);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  :is(
+    app-dashboard,
+    app-courses,
+    app-course-detail,
+    app-assignments,
+    app-assignment-detail,
+    app-grades,
+    app-attendance,
+    app-timetable,
+    app-request-documents,
+    app-notifications,
+    app-teachers,
+    app-student-messages,
+    app-student-feed,
+    app-profile
+  ) {
+    width: 100%;
+    min-width: 0;
+  }
+}

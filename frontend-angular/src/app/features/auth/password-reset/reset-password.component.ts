@@ -17,18 +17,24 @@ export class ResetPasswordComponent {
   protected readonly token = inject(ActivatedRoute).snapshot.queryParamMap.get('token') ?? '';
 
   protected readonly form = this.formBuilder.nonNullable.group({
-    newPassword: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
+    newPassword: ['', [
+      Validators.required,
+      Validators.minLength(10),
+      Validators.maxLength(72),
+      Validators.pattern(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+/),
+    ]],
     confirmPassword: ['', Validators.required],
   });
   protected loading = false;
+  protected completed = false;
   protected message = '';
-  protected errorMessage = this.token ? '' : 'This password reset link is invalid.';
+  protected errorMessage = this.token ? '' : 'Le lien de réinitialisation est invalide.';
 
   protected submit(): void {
     this.message = '';
     this.errorMessage = '';
     if (!this.token) {
-      this.errorMessage = 'This password reset link is invalid.';
+      this.errorMessage = 'Le lien de réinitialisation est invalide.';
       return;
     }
     if (this.form.invalid) {
@@ -38,7 +44,7 @@ export class ResetPasswordComponent {
 
     const { newPassword, confirmPassword } = this.form.getRawValue();
     if (newPassword !== confirmPassword) {
-      this.errorMessage = 'The passwords do not match.';
+      this.errorMessage = 'Les mots de passe ne correspondent pas.';
       return;
     }
 
@@ -46,6 +52,7 @@ export class ResetPasswordComponent {
     this.passwordReset.resetPassword(this.token, newPassword).subscribe({
       next: (response) => {
         this.message = response.message;
+        this.completed = true;
         this.loading = false;
       },
       error: (error: unknown) => {
@@ -59,8 +66,8 @@ export class ResetPasswordComponent {
     if (error instanceof HttpErrorResponse) {
       const message = error.error?.message;
       if (typeof message === 'string') return message;
-      if (error.status === 0) return 'The server could not be reached. Please try again later.';
+      if (error.status === 0) return 'Le serveur est injoignable. Réessayez plus tard.';
     }
-    return 'The reset link is invalid or has expired.';
+    return 'Le lien de réinitialisation est invalide ou expiré.';
   }
 }

@@ -44,8 +44,8 @@ export class ForgotPasswordComponent {
 
   private getErrorMessage(error: unknown): string {
     if (error instanceof HttpErrorResponse && error.status === 0) {
-      return 'The server could not be reached. Please try again later.';
+      return 'Le serveur est injoignable. Réessayez plus tard.';
     }
-    return 'We could not send reset instructions. Please try again later.';
+    return 'Nous ne pouvons pas envoyer les instructions pour le moment. Réessayez plus tard.';
   }
 }

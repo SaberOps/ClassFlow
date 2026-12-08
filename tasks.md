@@ -189,3 +189,15 @@ Legend: `[ ]` not started · `[-]` in progress · `[x]` implemented and verified
 - [x] Scoped class and department announcement notices to students matching the selected audience and the active teachers of courses assigned to those classes; course announcements also reach the course teacher.
 - [x] Last-minute session notices remain class-filtered for students and now also reach only the active teacher assigned to that session/course; duplicate reference keys are preserved.
 - [x] Forced backend clean compile passed with tests skipped. No tests were run as requested.
+
+## Password recovery repair (2026-12-07)
+- [x] Added local-profile fallback: when SMTP credentials are absent, a known-account reset link is written to backend logs; configured SMTP continues to send email. The public response remains neutral, and delivery failures consume the token and are logged.
+- [x] Reset requests now use the same 10–72 character, uppercase/lowercase/digit policy as account password changes. Successful recovery clears the temporary-password gate and login lock state.
+- [x] Updated recovery screens and validation feedback in French; a completed token cannot be submitted twice from the page.
+- [x] Angular production build passed and backend main sources are compiled; no tests were run. SMTP delivery and full authenticated recovery still need manual verification.
+
+## Student dashboard and module UX refinement (2026-12-07)
+- [x] Reorganized the student dashboard into a welcome area, next deadline, course/task/notification indicators, upcoming work, and recent updates, with loading, empty, retry, and accessible announcement states.
+- [x] Refined student assignments, grades, teacher contacts, and profile screens with clearer hierarchy, responsive layouts, status labels, validation feedback, and explicit loading/error/empty/success states.
+- [x] Added a shared student feature baseline for Onest typography, keyboard focus visibility, mobile sizing, and 44px controls; fixed Angular template escaping in the teachers empty state.
+- [x] Angular production build passed; no tests were run per instruction. Browser review and manual interaction verification remain for the user.

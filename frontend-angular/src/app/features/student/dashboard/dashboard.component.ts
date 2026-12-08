@@ -1,137 +1,78 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { StudentApiService } from '../../../core/services/student-api.service';
 import { AssignmentListItem, CourseSummary, NotificationItem, Profile } from '../../../shared/models/student.model';
+import { CfIconComponent } from '../../../shared/icon/cf-icon.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, CfIconComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="dashboard">
-      <section class="welcome" aria-labelledby="student-welcome-title">
-        <div class="hero-watermark" aria-hidden="true">FST</div>
+      <header class="welcome" aria-labelledby="student-welcome-title">
         <div class="welcome-copy">
-          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>FST · VOTRE CAMPUS, EN MOUVEMENT</p>
-          <h1 id="student-welcome-title">
-            Bonjour, <span class="student-name">{{ profile()?.firstName || 'étudiant' }}</span>
-            <span class="wave" aria-hidden="true">✦</span>
-          </h1>
-          <p>Vos cours, vos échéances et la vie du campus réunis dans un même espace.</p>
-          <a class="hero-action" routerLink="/student/courses">
-            <span class="action-icon" aria-hidden="true">▤</span>
-            <span>Consulter mes cours</span>
-            <span class="action-arrow" aria-hidden="true">→</span>
-          </a>
+          <p class="eyebrow">ESPACE ÉTUDIANT</p>
+          <h1 id="student-welcome-title">Bonjour{{ profile()?.firstName ? ',' : '' }} <span>{{ profile()?.firstName || 'et bienvenue' }}</span></h1>
+          <p>Retrouvez vos cours, vos échéances et les informations importantes de votre parcours.</p>
+          <a class="hero-action" routerLink="/student/courses"><cf-icon name="book"/> Accéder à mes cours <span aria-hidden="true">→</span></a>
         </div>
-
-        <aside class="welcome-card" aria-label="Votre prochaine étape">
-          <div class="welcome-card-top">
-            <span class="card-symbol" aria-hidden="true">✧</span>
-            <span>CAP SUR LA RÉUSSITE</span>
-          </div>
+        <aside class="next-up" aria-label="Prochaine échéance">
+          <p class="eyebrow">À NE PAS MANQUER</p>
           @if (loading()) {
-            <p class="next-label">VOTRE ESPACE</p>
-            <h2>On prépare votre journée…</h2>
+            <p class="next-title" role="status">Chargement de vos échéances…</p>
           } @else if (upcoming().length > 0) {
-            <p class="next-label">PROCHAINE ÉCHÉANCE</p>
-            <h2>{{ upcoming()[0].title }}</h2>
-            <p class="hero-due">{{ upcoming()[0].dueAt | date:'EEEE d MMMM · HH:mm' }}</p>
+            <p class="next-title">{{ upcoming()[0].title }}</p>
+            <p class="next-meta">{{ upcoming()[0].courseTitle }}</p>
+            <time [attr.datetime]="upcoming()[0].dueAt">À rendre le {{ upcoming()[0].dueAt | date:'d MMMM yyyy à HH:mm' }}</time>
           } @else {
-            <p class="next-label">VOTRE ESPACE</p>
-            <h2>Tout est prêt pour avancer.</h2>
-            <p class="hero-due">{{ courses().length }} cours dans votre parcours</p>
+            <p class="next-title">Aucune échéance urgente</p>
+            <p class="next-meta">Vous êtes à jour sur vos travaux à rendre.</p>
           }
-          <div class="welcome-card-footer">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span>Votre espace, en un seul endroit</span>
-          </div>
+          <a routerLink="/student/assignments">Voir mes devoirs <span aria-hidden="true">→</span></a>
         </aside>
-      </section>
+      </header>
 
-      @if (error()) { <div class="alert" role="alert">{{ error() }}</div> }
-      @if (loading()) {
-        <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span>Chargement de votre espace…</div>
-      }
+      @if (error()) { <div class="alert" role="alert"><span>{{ error() }}</span><button type="button" (click)="load()">Réessayer</button></div> }
 
       <section class="stats" aria-label="Résumé de votre activité">
-        <article class="stat-card stat-courses">
-          <span class="stat-icon" aria-hidden="true">▤</span>
-          <div class="stat-copy"><span>Cours suivis</span><small>Votre parcours actuel</small></div>
-          <strong>{{ loading() ? '…' : courses().length }}</strong>
-        </article>
-        <article class="stat-card stat-work">
-          <span class="stat-icon" aria-hidden="true">✦</span>
-          <div class="stat-copy"><span>Travaux à rendre</span><small>À préparer ou à déposer</small></div>
-          <strong>{{ loading() ? '…' : todo() }}</strong>
-        </article>
-        <article class="stat-card stat-notifications">
-          <span class="stat-icon" aria-hidden="true">◇</span>
-          <div class="stat-copy"><span>Notifications non lues</span><small>Les dernières nouvelles</small></div>
-          <strong>{{ loading() ? '…' : unread() }}</strong>
-        </article>
+        <a class="stat-card" routerLink="/student/courses"><span class="stat-icon"><cf-icon name="book"/></span><span class="stat-copy"><strong>{{ loading() ? '—' : courses().length }}</strong><span>Cours suivis</span></span><span class="stat-arrow" aria-hidden="true">→</span></a>
+        <a class="stat-card" routerLink="/student/assignments"><span class="stat-icon"><cf-icon name="checklist"/></span><span class="stat-copy"><strong>{{ loading() ? '—' : todo() }}</strong><span>Travaux à rendre</span></span><span class="stat-arrow" aria-hidden="true">→</span></a>
+        <a class="stat-card" routerLink="/student/notifications"><span class="stat-icon"><cf-icon name="bell"/></span><span class="stat-copy"><strong>{{ loading() ? '—' : unread() }}</strong><span>Notifications non lues</span></span><span class="stat-arrow" aria-hidden="true">→</span></a>
       </section>
+
+      <nav class="quick-links" aria-label="Accès rapide">
+        <a routerLink="/student/timetable"><cf-icon name="calendar"/><span><strong>Emploi du temps</strong><small>Retrouver vos prochaines séances</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+        <a routerLink="/student/grades"><cf-icon name="grades"/><span><strong>Mes notes</strong><small>Consulter vos résultats</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+        <a routerLink="/student/attendance"><cf-icon name="attendance"/><span><strong>Présences</strong><small>Suivre votre assiduité</small></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+      </nav>
 
       <div class="columns">
         <section class="panel" aria-labelledby="deadlines-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">ORGANISEZ-VOUS</p>
-              <h2 id="deadlines-title">Prochaines échéances</h2>
-            </div>
-            <a routerLink="/student/assignments">Tout voir <span aria-hidden="true">↗</span></a>
-          </div>
-          @if (!loading() && upcoming().length === 0) {
-            <div class="empty">
-              <span class="empty-icon" aria-hidden="true">✧</span>
-              <p>Aucune échéance à venir.</p>
-              <small>Profitez-en pour prendre de l’avance sur vos cours.</small>
-            </div>
-          }
-          @for (a of upcoming(); track a.id) {
-            <a class="assignment" [routerLink]="['/student/assignments', a.id]">
-              <span class="assignment-mark" aria-hidden="true">↗</span>
-              <span class="assignment-info">
-                <strong>{{ a.title }}</strong>
-                <small>{{ a.courseTitle }}</small>
-              </span>
-              <time class="due" [attr.datetime]="a.dueAt">
-                <span class="due-day">{{ a.dueAt | date:'d' }}</span>
-                <span class="due-meta">{{ a.dueAt | date:'MMM · HH:mm' }}</span>
-              </time>
-            </a>
-          }
+          <div class="section-heading"><div><p class="eyebrow">PLANIFIER</p><h2 id="deadlines-title">Prochaines échéances</h2></div><a routerLink="/student/assignments">Tous les devoirs <span aria-hidden="true">→</span></a></div>
+          @if (loading()) { <p class="panel-status" role="status">Chargement des échéances…</p> }
+          @else if (upcoming().length === 0) { <div class="empty"><span class="empty-icon"><cf-icon name="checklist"/></span><h3>Aucun travail à rendre</h3><p>Vos devoirs à venir apparaîtront ici.</p></div> }
+          @else { <div class="assignment-list">
+            @for (a of upcoming(); track a.id) {
+              <a class="assignment" [routerLink]="['/student/assignments', a.id]">
+                <span class="assignment-mark"><cf-icon name="document"/></span><span class="assignment-info"><strong>{{ a.title }}</strong><small>{{ a.courseTitle }}</small></span>
+                <time [attr.datetime]="a.dueAt"><span>{{ a.dueAt | date:'d MMM' }}</span><small>{{ a.dueAt | date:'HH:mm' }}</small></time>
+              </a>
+            }
+          </div> }
         </section>
 
         <section class="panel" aria-labelledby="notifications-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">RESTEZ INFORMÉ</p>
-              <h2 id="notifications-title">Actualités</h2>
-            </div>
-            <a routerLink="/student/notifications">Tout voir <span aria-hidden="true">↗</span></a>
-          </div>
-          @if (!loading() && notes().length === 0) {
-            <div class="empty">
-              <span class="empty-icon" aria-hidden="true">◇</span>
-              <p>Vous êtes à jour.</p>
-              <small>Les informations importantes apparaîtront ici.</small>
-            </div>
-          }
-          @for (n of notes(); track n.id) {
-            <article class="notice" [class.is-unread]="!n.read">
-              <span class="notice-dot" [class.unread]="!n.read" aria-hidden="true"></span>
-              <div class="notice-content">
-                <div class="notice-heading">
-                  <strong>{{ n.title }}</strong>
-                  @if (!n.read) { <span class="new-badge">Nouveau</span> }
-                </div>
-                <p>{{ n.body || 'Consultez cette notification pour en savoir plus.' }}</p>
-                <small>{{ n.createdAt | date:'d MMM · HH:mm' }}</small>
-              </div>
-            </article>
-          }
+          <div class="section-heading"><div><p class="eyebrow">À LA UNE</p><h2 id="notifications-title">Actualités récentes</h2></div><a routerLink="/student/notifications">Tout voir <span aria-hidden="true">→</span></a></div>
+          @if (loading()) { <p class="panel-status" role="status">Chargement des actualités…</p> }
+          @else if (notes().length === 0) { <div class="empty"><span class="empty-icon"><cf-icon name="bell"/></span><h3>Vous êtes à jour</h3><p>Les nouvelles de vos cours apparaîtront ici.</p></div> }
+          @else { <div class="notice-list">
+            @for (n of notes(); track n.id) {
+              <article class="notice" [class.is-unread]="!n.read"><span class="notice-dot" [class.unread]="!n.read" aria-hidden="true"></span><div class="notice-content"><div class="notice-heading"><strong>{{ n.title }}</strong>@if (!n.read) { <span class="new-badge">Non lue</span> }</div><p>{{ n.body || 'Ouvrez la notification pour en savoir plus.' }}</p><small>{{ n.createdAt | date:'d MMM yyyy · HH:mm' }}</small></div></article>
+            }
+          </div> }
         </section>
       </div>
     </div>
@@ -150,22 +91,29 @@ export class DashboardComponent implements OnInit {
   readonly error = signal('');
 
   ngOnInit() {
+    this.load();
+  }
+
+  load(): void {
     let completed = 0;
+    this.loading.set(true);
+    this.error.set('');
     const finish = () => { completed += 1; if (completed === 4) this.loading.set(false); };
-    this.api.profile().subscribe({ next: p => this.profile.set(p), error: () => { this.error.set('Impossible de charger votre profil.'); finish(); }, complete: finish });
-    this.api.courses().subscribe({ next: c => this.courses.set(c), error: () => { this.error.set('Impossible de charger vos cours.'); finish(); }, complete: finish });
+    const fail = (message: string) => { if (!this.error()) this.error.set(message); finish(); };
+    this.api.profile().subscribe({ next: p => this.profile.set(p), error: () => fail('Impossible de charger votre profil.') , complete: finish });
+    this.api.courses().subscribe({ next: c => this.courses.set(c), error: () => fail('Impossible de charger vos cours.'), complete: finish });
     this.api.assignments().subscribe({
       next: list => {
         const pending = list.filter(a => a.status === 'TODO' || a.status === 'LATE');
         this.todo.set(pending.length);
-        this.upcoming.set(pending.slice(0, 5));
+        this.upcoming.set(pending.sort((a, b) => Date.parse(a.dueAt) - Date.parse(b.dueAt)).slice(0, 5));
       },
-      error: () => { this.error.set('Impossible de charger vos échéances.'); finish(); },
+      error: () => fail('Impossible de charger vos échéances.'),
       complete: finish
     });
     this.api.notifications().subscribe({
       next: list => { this.notes.set(list.slice(0, 5)); this.unread.set(list.filter(n => !n.read).length); },
-      error: () => { this.error.set('Impossible de charger vos notifications.'); finish(); },
+      error: () => fail('Impossible de charger vos notifications.'),
       complete: finish
     });
   }

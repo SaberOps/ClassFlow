@@ -168,10 +168,10 @@
     "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/controller/AuthController.java": {
-    "mtime": 1794940394.7277563,
-    "seen": 1795966231.8476696,
-    "ast_hash": "63a60f7143dd86b7d1e515ea941ad57e",
-    "semantic_hash": "63a60f7143dd86b7d1e515ea941ad57e"
+    "mtime": 1796675631.964695,
+    "seen": 1796675705.9648426,
+    "ast_hash": "5c490e6b080eaeaf6b4563d387a30c50",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/dto/ForgotPasswordRequest.java": {
     "mtime": 1794940394.7297554,
@@ -180,10 +180,10 @@
     "semantic_hash": "f9b6c72be531de0508782215e56f51dd"
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/dto/ResetPasswordRequest.java": {
-    "mtime": 1794940394.7317553,
-    "seen": 1795966231.8495371,
-    "ast_hash": "6665cc5c84e4acac3cd74b31bc3df257",
-    "semantic_hash": "6665cc5c84e4acac3cd74b31bc3df257"
+    "mtime": 1796675501.6616974,
+    "seen": 1796675705.965205,
+    "ast_hash": "7aaa0bd5fd45e43add3f49d0d4367da6",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/entity/PasswordResetToken.java": {
     "mtime": 1794940394.7337556,
@@ -204,16 +204,16 @@
     "semantic_hash": "03fed0ec9d60c3b33a81347e67abbad0"
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/service/EmailService.java": {
-    "mtime": 1794940394.7397523,
-    "seen": 1795966231.8529394,
-    "ast_hash": "e7aaa916d4952c2874d18fc51ec460e4",
-    "semantic_hash": "e7aaa916d4952c2874d18fc51ec460e4"
+    "mtime": 1796675473.813622,
+    "seen": 1796675705.9663315,
+    "ast_hash": "134c1541a0f0632a944dbae7e0e68395",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/auth/passwordreset/service/PasswordResetService.java": {
-    "mtime": 1794940394.740752,
-    "seen": 1795966231.853758,
-    "ast_hash": "8275b4f53d1ef094424361367e63e179",
-    "semantic_hash": "8275b4f53d1ef094424361367e63e179"
+    "mtime": 1796675528.188303,
+    "seen": 1796675705.9663365,
+    "ast_hash": "f0e1f2f62fb10b212c9505b9c18fc451",
+    "semantic_hash": ""
   },
   "backend-springboot/src/main/java/com/classflow/backendspringboot/common/AssignmentStatus.java": {
     "mtime": 1794940394.7427547,
@@ -1105,10 +1105,10 @@
     "semantic_hash": "b4bd2dbdd4fa6a9ee6575d7032d35905"
   },
   "frontend-angular/src/app/features/auth/password-reset/forgot-password.component.ts": {
-    "mtime": 1794940395.0978405,
-    "seen": 1795966231.9938788,
-    "ast_hash": "65671399e6da6a5658f2bccdeede4d32",
-    "semantic_hash": "65671399e6da6a5658f2bccdeede4d32"
+    "mtime": 1796675610.4194486,
+    "seen": 1796675706.0269089,
+    "ast_hash": "3190a7a55b7cac151e76889b1bb93334",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/auth/password-reset/password-reset.service.ts": {
     "mtime": 1794940395.103356,
@@ -1117,10 +1117,10 @@
     "semantic_hash": "5813adca21cd1c749f4b566669589e7b"
   },
   "frontend-angular/src/app/features/auth/password-reset/reset-password.component.ts": {
-    "mtime": 1794940395.1073847,
-    "seen": 1795966231.9955401,
-    "ast_hash": "5a42150cdd7af8d60674a60e5cde8391",
-    "semantic_hash": "5a42150cdd7af8d60674a60e5cde8391"
+    "mtime": 1796675633.0064034,
+    "seen": 1796675706.0272334,
+    "ast_hash": "1cfbc14c6068684df5e4fe9586054cfd",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/assignments/assignment-detail.component.ts": {
     "mtime": 1796663982.2037456,
@@ -1129,16 +1129,16 @@
     "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/assignments/assignments.component.ts": {
-    "mtime": 1794940395.1123796,
-    "seen": 1795966231.997241,
-    "ast_hash": "6b8795ff6fe860ff8d120df25135720f",
-    "semantic_hash": "6b8795ff6fe860ff8d120df25135720f"
+    "mtime": 1796676698.6763566,
+    "seen": 1796677060.6547444,
+    "ast_hash": "3cbd89cbd3a2ecde8d7aaf262f92e461",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/assignments/grades.component.ts": {
-    "mtime": 1794940395.1153722,
-    "seen": 1795966231.9980903,
-    "ast_hash": "639034449dc8dcf3b6d1a6bd62a77af7",
-    "semantic_hash": "639034449dc8dcf3b6d1a6bd62a77af7"
+    "mtime": 1796676753.7003524,
+    "seen": 1796677060.6547585,
+    "ast_hash": "fd78c30267b152134806377a22f08f16",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/attendance/attendance.component.ts": {
     "mtime": 1795964766.9344094,
@@ -1165,10 +1165,10 @@
     "semantic_hash": "ed8b49b0ac1284fb3dac2b0a94e818c2"
   },
   "frontend-angular/src/app/features/student/dashboard/dashboard.component.ts": {
-    "mtime": 1794940395.1293817,
-    "seen": 1795966232.0022528,
-    "ast_hash": "ad93eab6f7bd76eea7149da89b875042",
-    "semantic_hash": "ad93eab6f7bd76eea7149da89b875042"
+    "mtime": 1796711230.6323824,
+    "seen": 1796711344.9987054,
+    "ast_hash": "13a7574544914f5e1a4ac7ea74923a3a",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/feed/feed.component.ts": {
     "mtime": 1795966482.3295672,
@@ -1183,10 +1183,10 @@
     "semantic_hash": "8ec43f70d38534e911c79537419ab473"
   },
   "frontend-angular/src/app/features/student/messaging/teachers.component.ts": {
-    "mtime": 1794940395.134373,
-    "seen": 1795966232.0046291,
-    "ast_hash": "a8f66759ccd172da3ae833401597f601",
-    "semantic_hash": "a8f66759ccd172da3ae833401597f601"
+    "mtime": 1796677074.2085268,
+    "seen": 1796711344.9993827,
+    "ast_hash": "73a3185899aff1b398af26ba85115e1a",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/notifications/notifications.component.ts": {
     "mtime": 1794940395.1363702,
@@ -1195,10 +1195,10 @@
     "semantic_hash": "03ebdb72f12f3ad0d2910b4cb3a97869"
   },
   "frontend-angular/src/app/features/student/profile/profile.component.ts": {
-    "mtime": 1794940395.1383717,
-    "seen": 1795966232.006219,
-    "ast_hash": "fa5b7fc57584263ebc347589f7cda9fb",
-    "semantic_hash": "fa5b7fc57584263ebc347589f7cda9fb"
+    "mtime": 1796676875.5428827,
+    "seen": 1796677060.662235,
+    "ast_hash": "b17c02e0b42304078a7010e8c0daa24f",
+    "semantic_hash": ""
   },
   "frontend-angular/src/app/features/student/profile/student-change-password.component.ts": {
     "mtime": 1794940395.1393726,
@@ -1396,9 +1396,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796671433.2938268,
-    "seen": 1796672538.5356095,
-    "ast_hash": "58f1702870815e5c8536189ee5a41286",
+    "mtime": 1796675180.5759764,
+    "seen": 1796675706.043165,
+    "ast_hash": "fde2d5ed2b847e6d413d457fc7d6d0fb",
     "semantic_hash": ""
   },
   "docs/USER_STORIES_V1.md": {
@@ -1438,15 +1438,15 @@
     "semantic_hash": ""
   },
   "frontend-angular/src/app/features/auth/password-reset/forgot-password.component.html": {
-    "mtime": 1794940395.0948415,
-    "seen": 1795978125.5085907,
-    "ast_hash": "7acb73151276e74fe557137ab0e16463",
+    "mtime": 1796675611.331778,
+    "seen": 1796675706.0453916,
+    "ast_hash": "7b07735b7e61563974c6d8c1d454e936",
     "semantic_hash": ""
   },
   "frontend-angular/src/app/features/auth/password-reset/reset-password.component.html": {
-    "mtime": 1794940395.1053843,
-    "seen": 1795978125.5085979,
-    "ast_hash": "42b26580abbbf225c0281621e866671c",
+    "mtime": 1796675634.0423336,
+    "seen": 1796675706.0453966,
+    "ast_hash": "b93b039304c6e371cc321a9b94a55e9a",
     "semantic_hash": ""
   },
   "frontend-angular/src/app/login/login.html": {
@@ -1474,9 +1474,9 @@
     "semantic_hash": ""
   },
   "tasks.md": {
-    "mtime": 1796674035.0755715,
-    "seen": 1796674042.1985426,
-    "ast_hash": "7b4d34159cc9187728c497ec8a02204e",
+    "mtime": 1796677064.4037716,
+    "seen": 1796711345.0158656,
+    "ast_hash": "11474e3dabcf641472ab1228d0809842",
     "semantic_hash": ""
   },
   "frontend-angular/public/logos/FST_logo.png": {
@@ -1600,9 +1600,9 @@
     "semantic_hash": ""
   },
   "backend-springboot/src/test/java/com/classflow/backendspringboot/auth/passwordreset/controller/AuthControllerTest.java": {
-    "mtime": 1796657297.3458087,
-    "seen": 1796657421.4829109,
-    "ast_hash": "b7f2cb2f7e0f463635dcacd6c2d4cb70",
+    "mtime": 1796675530.2671251,
+    "seen": 1796675706.0021956,
+    "ast_hash": "438c11aa3423d0224d878a75a1f681cf",
     "semantic_hash": ""
   },
   "backend-springboot/src/test/java/com/classflow/backendspringboot/user/admin/AdminUserPersistenceTest.java": {

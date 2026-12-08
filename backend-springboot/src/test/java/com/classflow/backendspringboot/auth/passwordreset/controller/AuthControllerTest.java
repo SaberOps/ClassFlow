@@ -20,7 +20,8 @@ class AuthControllerTest {
 
         assertEquals(200, firstResponse.getStatusCode().value());
         assertEquals(firstResponse.getBody(), secondResponse.getBody());
-        assertEquals("If that email matches an active account, you will receive reset instructions.",
+        assertEquals("Si cette adresse correspond à un compte actif, vous recevrez un lien de réinitialisation. "
+                        + "En développement local sans SMTP, consultez les journaux du backend.",
                 firstResponse.getBody().get("message"));
         verify(service).forgotPassword("known@example.com");
         verify(service).forgotPassword("unknown@example.com");
