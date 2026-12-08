@@ -15,9 +15,14 @@ export interface TeacherMessage {
   id: number; courseId: number; senderId: number; senderName: string;
   body: string; sentAt: string; readAt?: string | null;
 }
+export interface TeacherConversationSummary {
+  studentId: number; firstName: string; lastName: string; email: string;
+  lastMessage: string; lastMessageAt: string; messageCount: number;
+}
 export interface TeacherResource {
   id: number; courseId: number; title: string; resourceType: TeacherResourceType;
   contentBody?: string; fileName: string; fileUrl: string; publishedAt: string; updatedAt?: string;
+  availableAt?: string;
 }
 export interface TeacherAssignment {
   id: number; courseId: number; courseTitle: string; title: string; instructions?: string;
@@ -72,6 +77,9 @@ export class TeacherApiService {
       .set('studentId', String(studentId));
     return this.http.get<TeacherMessage[]>(`${this.base}/messages`, { params });
   }
+  teacherMessageHistory(courseId: number) {
+    return this.http.get<TeacherConversationSummary[]>(`${this.base}/messages/history`, { params: { courseId } });
+  }
   replyToStudent(body: { courseId: number; studentId: number; body: string }) {
     return this.http.post<TeacherMessage>(`${this.base}/messages`, body);
   }
@@ -113,6 +121,7 @@ export class TeacherApiService {
   assignment(id: number) {
     return this.http.get<TeacherAssignmentDetail>(`${this.base}/assignments/${id}`);
   }
+  exportGrades(id: number) { return this.http.get(`${this.base}/assignments/${id}/grades.csv`, { responseType: 'blob' }); }
   grade(assignmentId: number, submissionId: number, score: number, feedback: string) {
     return this.http.put<TeacherWork>(
       `${this.base}/assignments/${assignmentId}/submissions/${submissionId}/grade`, { score, feedback });
@@ -123,6 +132,7 @@ export class TeacherApiService {
       params: new HttpParams().set('start', start)
     });
   }
+  exportTimetable(from: string, to: string) { return this.http.get(`${this.base}/timetable/export.ics`, { params: { from, to }, responseType: 'blob' }); }
   timetableRange(from: string, to: string) {
     return this.http.get<{ from: string; to: string; sessions: TeacherSession[] }>(
       `${this.base}/timetable/range`, { params: { from, to } });

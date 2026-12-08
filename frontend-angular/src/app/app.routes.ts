@@ -44,6 +44,7 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/teachers/teacher-create.component')
           .then(m => m.TeacherCreateComponent),
       },
+      { path: 'users/import', loadComponent: () => import('./features/admin/account-import/admin-account-import.component').then(m => m.AdminAccountImportComponent) },
       {
         path: 'users',
         loadChildren: () => import('./features/admin/users/admin-users.routes').then(m => m.ADMIN_USERS_ROUTES),
@@ -63,6 +64,9 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/request-documents/admin-request-documents.component')
           .then(m => m.AdminRequestDocumentsComponent),
       },
+      { path: 'requests', loadComponent: () => import('./features/admin/student-workflows/admin-student-workflows.component').then(m => m.AdminStudentWorkflowsComponent) },
+      { path: 'analytics/attendance', loadComponent: () => import('./features/admin/analytics/admin-attendance-analytics.component').then(m => m.AdminAttendanceAnalyticsComponent) },
+      { path: 'settings', loadComponent: () => import('./features/account/account-preferences.component').then(m => m.AccountPreferencesComponent) },
       {
         path: 'timetable',
         loadComponent: () => import('./features/admin/timetable/admin-timetable.component')
@@ -94,6 +98,7 @@ export const routes: Routes = [
       { path: 'attendance', loadComponent: () => import('./features/teacher/attendance/teacher-attendance.component').then(m => m.TeacherAttendanceComponent) },
       { path: 'notifications', loadComponent: () => import('./features/teacher/notifications/teacher-notifications.component').then(m => m.TeacherNotificationsComponent) },
       { path: 'profile', loadComponent: () => import('./features/teacher/profile/teacher-profile.component').then(m => m.TeacherProfileComponent) },
+      { path: 'settings', loadComponent: () => import('./features/account/account-preferences.component').then(m => m.AccountPreferencesComponent) },
       { path: 'change-password', loadComponent: () => import('./features/teacher/profile/teacher-change-password.component').then(m => m.TeacherChangePasswordComponent) }
     ]
   },
@@ -113,11 +118,13 @@ export const routes: Routes = [
       { path: 'timetable', loadComponent: () => import('./features/student/timetable/timetable.component').then(m => m.TimetableComponent) },
       { path: 'attendance', loadComponent: () => import('./features/student/attendance/attendance.component').then(m => m.AttendanceComponent) },
       { path: 'request-documents', loadComponent: () => import('./features/student/resources/request-documents.component').then(m => m.RequestDocumentsComponent) },
+      { path: 'requests', loadComponent: () => import('./features/student/requests/student-requests.component').then(m => m.StudentRequestsComponent) },
       { path: 'notifications', loadComponent: () => import('./features/student/notifications/notifications.component').then(m => m.NotificationsComponent) },
       { path: 'teachers', loadComponent: () => import('./features/student/messaging/teachers.component').then(m => m.TeachersComponent) },
       { path: 'messages', loadComponent: () => import('./features/student/messaging/messages.component').then(m => m.MessagesComponent) },
       { path: 'feed', loadComponent: () => import('./features/student/feed/feed.component').then(m => m.FeedComponent) },
-      { path: 'profile', loadComponent: () => import('./features/student/profile/profile.component').then(m => m.ProfileComponent) }
+      { path: 'profile', loadComponent: () => import('./features/student/profile/profile.component').then(m => m.ProfileComponent) },
+      { path: 'settings', loadComponent: () => import('./features/account/account-preferences.component').then(m => m.AccountPreferencesComponent) }
     ]
   },
   { path: '', pathMatch: 'full', redirectTo: 'login' },

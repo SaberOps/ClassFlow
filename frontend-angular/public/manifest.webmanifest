@@ -1,0 +1,11 @@
+{
+  "name": "ClassFlow – espace pédagogique",
+  "short_name": "ClassFlow",
+  "description": "Cours, emploi du temps et suivi pédagogique ClassFlow.",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#175CD3",
+  "icons": [{ "src": "/classflow-logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

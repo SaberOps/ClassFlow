@@ -28,6 +28,8 @@ export class Login implements OnInit {
 
   email = '';
   password = '';
+  twoFactorCode = '';
+  awaitingTwoFactor = false;
   passwordVisible = false;
   isSubmitting = false;
   notice = '';
@@ -62,8 +64,16 @@ export class Login implements OnInit {
 
     this.isSubmitting = true;
     this.notice = '';
-    this.auth.login(this.email, this.password).subscribe({
+    this.auth.login(this.email, this.password, this.twoFactorCode || undefined).subscribe({
       next: (user) => {
+        if (user.twoFactorRequired) {
+          this.awaitingTwoFactor = true;
+          this.isSubmitting = false;
+          this.notice = 'Un code à usage unique a été envoyé à votre adresse e-mail.';
+          return;
+        }
+        this.awaitingTwoFactor = false;
+        this.twoFactorCode = '';
         this.password = '';
         const passwordChangePath = user.role === 'STUDENT'
           ? '/student/change-password'

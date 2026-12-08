@@ -17,6 +17,17 @@
         </section>
 
         <section class="dashboard-content">
+          <section class="admin-metrics" aria-labelledby="metrics-title">
+            <div class="metrics-heading"><div><h2 id="metrics-title">Indicateurs de la plateforme</h2><p class="section-description">Données actualisées à l’ouverture du tableau de bord.</p></div>
+              <div class="metric-filters">
+                <label>Filière <select [ngModel]="selectedFiliere()" (ngModelChange)="selectedFiliere.set($event ? +$event : null); selectedClass.set(null); loadMetrics()"><option [ngValue]="null">Toutes</option>@for (f of filieres(); track f.id) { <option [ngValue]="f.id">{{ f.name }}</option> }</select></label>
+                <label>Classe <select [ngModel]="selectedClass()" (ngModelChange)="selectedClass.set($event ? +$event : null); loadMetrics()"><option [ngValue]="null">Toutes</option>@for (c of filteredClasses; track c.id) { <option [ngValue]="c.id">{{ c.name }}</option> }</select></label>
+              </div>
+            </div>
+            @if (metrics(); as m) { <div class="metric-grid"><article><span>Étudiants</span><strong>{{ m.students }}</strong></article><article><span>Enseignants</span><strong>{{ m.teachers }}</strong></article><article><span>Classes</span><strong>{{ m.classes }}</strong></article><article><span>Taux d’absence global</span><strong>{{ m.absenceRate | number:'1.0-1' }} %</strong></article></div> }
+            @else { <p role="status">Chargement des indicateurs…</p> }
+          </section>
+
           <h2>Gestion de la plateforme</h2>
           <p class="section-description">Accédez rapidement aux fonctionnalités administratives.</p>
 
@@ -29,6 +40,7 @@
               <a routerLink="/admin/users/new" class="action-link">
                 + Créer un compte
               </a>
+              <a routerLink="/admin/users/import" class="action-link">Importer un fichier CSV</a>
             </article>
 
             <article class="dashboard-card">
@@ -74,6 +86,19 @@
               <a routerLink="/admin/request-documents" class="action-link">
                 Gérer les documents →
               </a>
+            </article>
+
+            <article class="dashboard-card">
+              <div class="card-icon" aria-hidden="true">06</div>
+              <h3>Demandes et justificatifs</h3>
+              <p>Traitez les demandes des étudiants et leurs justificatifs d’absence.</p>
+              <a routerLink="/admin/requests" class="action-link">Ouvrir les dossiers →</a>
+            </article>
+            <article class="dashboard-card">
+              <div class="card-icon" aria-hidden="true">07</div>
+              <h3>Statistiques d’absence</h3>
+              <p>Analysez les absences par classe et matière, avec export CSV.</p>
+              <a routerLink="/admin/analytics/attendance" class="action-link">Consulter les statistiques →</a>
             </article>
 
           </div>

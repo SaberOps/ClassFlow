@@ -48,7 +48,7 @@ import { validateUploadFile } from '../../../shared/validation/file-upload.valid
             @if (detailLoading()) { <p class="loading" role="status">Chargement des rendus…</p> }
             @else {
               @if (detail(); as current) {
-              <header class="detail-head"><div><p class="eyebrow">{{ current.assignment.courseTitle }}</p><h2>{{ current.assignment.title }}</h2><p>{{ current.assignment.dueAt | date:'EEEE d MMMM y · HH:mm' }} <span>·</span> Barème {{ current.assignment.maxScore }}</p></div><button type="button" class="secondary" (click)="editAssignment(current.assignment)">Modifier</button></header>
+              <header class="detail-head"><div><p class="eyebrow">{{ current.assignment.courseTitle }}</p><h2>{{ current.assignment.title }}</h2><p>{{ current.assignment.dueAt | date:'EEEE d MMMM y · HH:mm' }} <span>·</span> Barème {{ current.assignment.maxScore }}</p></div><div class="head-actions"><button type="button" class="secondary" (click)="exportGrades(current.assignment.id)">Exporter CSV</button><button type="button" class="secondary" (click)="editAssignment(current.assignment)">Modifier</button></div></header>
               <div class="counts"><span><b>{{ current.submittedCount }}</b> Rendus</span><span><b>{{ current.missingCount }}</b> Non rendus</span></div>
               @if (current.submissions.length === 0) { <div class="empty compact"><h3>Aucun étudiant inscrit</h3><p>Les inscrits apparaîtront ici.</p></div> }
               @for (work of current.submissions; track work.studentId) {
@@ -190,6 +190,13 @@ export class TeacherAssignmentsComponent implements OnInit {
         : null);
     }
   }
+  exportGrades(assignmentId: number) {
+    this.api.exportGrades(assignmentId).subscribe({ next: blob => {
+      const url = URL.createObjectURL(blob); const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = `notes-devoir-${assignmentId}.csv`; anchor.click(); URL.revokeObjectURL(url);
+    }, error: () => this.error.set('L’export CSV a échoué.') });
+  }
+
   grade(assignmentId: number, work: TeacherWork) {
     if (work.submissionId == null || work.score == null) return;
     this.gradingId.set(work.submissionId); this.error.set('');

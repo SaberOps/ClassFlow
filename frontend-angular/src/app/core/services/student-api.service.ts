@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import {
   AssignmentDetail, AssignmentListItem, AttendanceOverview, CourseDetail, CourseSummary,
   GradeItem, NotificationItem, Profile, RequestDocument, SessionItem, TeacherContact, StudentMessage, StudentFeedItem, AbsenceJustification,
-  CourseResource
+  CourseResource, StudentMessageSummary
 } from '../../shared/models/student.model';
 
 @Injectable({ providedIn: 'root' })
@@ -37,6 +37,7 @@ export class StudentApiService {
     return this.http.post(`${this.base}/assignments/${id}/submissions`, body);
   }
   grades() { return this.http.get<GradeItem[]>(`${this.base}/assignments/grades`); }
+  gradeAverages() { return this.http.get<{ courseTitle: string; percentage: number; publishedGradeCount: number }[]>(`${this.base}/assignments/grades/averages`); }
   attendance() { return this.http.get<AttendanceOverview>(`${this.base}/attendance`); }
   timetableWeek(start: string) {
     return this.http.get<{ sessions: SessionItem[] }>(`${this.base}/timetable/week`, { params: { start } });
@@ -45,6 +46,7 @@ export class StudentApiService {
     return this.http.get<{ from: string; to: string; sessions: SessionItem[] }>(
       `${this.base}/timetable/range`, { params: { from, to } });
   }
+  exportTimetable(from: string, to: string) { return this.http.get(`${this.base}/timetable/export.ics`, { params: { from, to }, responseType: 'blob' }); }
   notifications() { return this.http.get<NotificationItem[]>(`${this.base}/notifications`); }
   unreadCount() { return this.http.get<{ unread: number }>(`${this.base}/notifications/unread-count`); }
   markRead(id: number) { return this.http.post<void>(`${this.base}/notifications/${id}/read`, {}); }
@@ -63,6 +65,7 @@ export class StudentApiService {
   teachers() { return this.http.get<TeacherContact[]>(`${this.base}/teachers`); }
   feed() { return this.http.get<StudentFeedItem[]>(`${this.base}/feed`); }
   messages(courseId: number) { return this.http.get<StudentMessage[]>(`${this.base}/messages`, { params: { courseId } }); }
+  messageHistory() { return this.http.get<StudentMessageSummary[]>(`${this.base}/messages/history`); }
   sendMessage(body: { courseId: number; body: string }) { return this.http.post<StudentMessage>(`${this.base}/messages`, body); }
   justifications() { return this.http.get<AbsenceJustification[]>(`${this.base}/attendance/justifications`); }
   submitJustification(body: { attendanceRecordId: number; fileName: string; fileUrl: string; comment?: string }) {

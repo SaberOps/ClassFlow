@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage } from '../../../core/services/teacher-api.service';
+import { TeacherApiService, TeacherConversationSummary, TeacherCourse, TeacherCourseStudent, TeacherMessage } from '../../../core/services/teacher-api.service';
 
 @Component({
   selector: 'app-teacher-messages',
@@ -42,22 +42,28 @@ import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage 
         <section class="messaging-shell" aria-label="Messagerie enseignant">
           <aside class="students-panel" aria-label="Étudiants du cours sélectionné">
             <header class="panel-header">
-              <div><p class="eyebrow">VOTRE CLASSE</p><h2>Conversations</h2></div>
-              <span class="count">{{ students().length }}</span>
+              <div><p class="eyebrow">VOTRE CLASSE</p><h2>{{ mode() === 'history' ? 'Historique' : 'Nouvelle discussion' }}</h2></div>
+              <span class="count">{{ mode() === 'history' ? history().length : newStudents().length }}</span>
             </header>
+            <nav class="message-tabs" aria-label="Navigation des messages">
+              <button type="button" [class.active]="mode() === 'history'" (click)="setMode('history')">Historique</button>
+              <button type="button" [class.active]="mode() === 'new'" (click)="setMode('new')">＋ Nouvelle discussion</button>
+            </nav>
             @if (loadingStudents()) {
               <p class="panel-state" role="status"><span class="loader small" aria-hidden="true"></span>Chargement…</p>
-            } @else if (!students().length) {
-              <p class="panel-state">Aucun étudiant n’est inscrit à ce cours.</p>
+            } @else if (mode() === 'history' && !history().length) {
+              <div class="panel-state panel-empty"><strong>Aucun échange pour l’instant</strong><span>Choisissez « Nouvelle discussion » pour écrire à un étudiant.</span></div>
+            } @else if (mode() === 'new' && !newStudents().length) {
+              <p class="panel-state">Tous les étudiants ont déjà un fil de discussion.</p>
             } @else {
               <ul class="student-list">
-                @for (student of students(); track student.id) {
+                @for (student of visibleStudents(); track student.id) {
                   <li>
                     <button type="button" class="student-button" [class.selected]="selectedStudentId() === student.id"
                       [attr.aria-current]="selectedStudentId() === student.id ? 'true' : null"
                       (click)="selectStudent(student.id)">
                       <span class="avatar" aria-hidden="true">{{ initials(student) }}</span>
-                      <span class="student-copy"><strong>{{ student.firstName }} {{ student.lastName }}</strong><small>{{ student.email }}</small></span>
+                      <span class="student-copy"><strong>{{ student.firstName }} {{ student.lastName }}</strong><small>{{ mode() === 'history' ? historyPreview(student.id) : student.email }}</small></span>
                       <span class="student-arrow" aria-hidden="true">›</span>
                     </button>
                   </li>
@@ -70,7 +76,7 @@ import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage 
             @if (selectedStudent(); as student) {
               <header class="conversation-header">
                 <span class="avatar large" aria-hidden="true">{{ initials(student) }}</span>
-                <div><p class="eyebrow">CONVERSATION</p><h2>{{ student.firstName }} {{ student.lastName }}</h2><span>{{ student.email }}</span></div>
+                <div><p class="eyebrow">{{ messages().length ? 'HISTORIQUE DES ÉCHANGES' : 'NOUVELLE DISCUSSION' }}</p><h2>{{ student.firstName }} {{ student.lastName }}</h2><span>{{ student.email }}</span></div>
               </header>
 
               <div class="message-list" aria-live="polite">
@@ -102,7 +108,7 @@ import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage 
             } @else {
               <div class="conversation-state no-selection">
                 <span class="empty-icon" aria-hidden="true">✉</span>
-                <p>{{ loadingStudents() ? 'Chargement des étudiants…' : 'Choisissez un étudiant pour ouvrir la conversation.' }}</p>
+                <p>{{ loadingStudents() ? 'Chargement des étudiants…' : mode() === 'history' ? 'Sélectionnez une conversation dans votre historique.' : 'Choisissez un étudiant pour démarrer votre échange.' }}</p>
               </div>
             }
           </section>
@@ -128,6 +134,12 @@ import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage 
     .panel-header h2,.conversation-header h2{margin:0;color:#36344f;font-size:15px;letter-spacing:-.2px}
     .count{display:grid;width:27px;height:27px;place-items:center;border:1px solid #e8e5f3;border-radius:8px;color:#625ba5;background:#f5f3fc;font-size:10px;font-weight:800}
     .student-list{display:grid;gap:4px;margin:0;padding:8px;list-style:none}
+    .message-tabs{display:grid;grid-template-columns:1fr 1.2fr;gap:5px;padding:9px;border-bottom:1px solid #eeedf5}
+    .message-tabs button{min-height:38px;padding:7px;border:1px solid transparent;border-radius:9px;color:#667085;background:transparent;font-size:10px;font-weight:750;cursor:pointer}
+    .message-tabs button.active{border-color:#dbe7fb;color:#175cd3;background:#eaf2ff}
+    .message-tabs button:focus-visible{outline:3px solid #84adff;outline-offset:2px}
+    .panel-empty{display:grid;align-content:center;gap:7px;padding:22px;line-height:1.5}
+    .panel-empty strong{color:#475467;font-size:11px}.panel-empty span{font-size:10px}
     .student-button{display:flex;width:100%;min-width:0;align-items:center;gap:10px;padding:10px;border:1px solid transparent;border-radius:10px;color:inherit;background:transparent;text-align:left;cursor:pointer;transition:background .15s ease,border-color .15s ease}
     .student-button:hover{border-color:#e9e6f3;background:#fff}
     .student-button.selected{border-color:#dcd8f0;background:#f0effb;box-shadow:inset 2px 0 #7068b5}
@@ -173,6 +185,7 @@ import { TeacherApiService, TeacherCourse, TeacherCourseStudent, TeacherMessage 
     .loader.small{width:13px;height:13px}
     @keyframes spin{to{transform:rotate(360deg)}}
     .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    :host{color:var(--cf-ink)}.messaging-shell{border-color:var(--cf-line);box-shadow:var(--cf-shadow-sm)}.eyebrow{color:var(--cf-primary)}.student-button.selected{border-color:#c8dbff;background:var(--cf-primary-soft)}.avatar{color:var(--cf-primary);background:var(--cf-primary-soft)}.message.own-message{background:var(--cf-accent-soft)}.send-button{background:var(--cf-primary)}.send-button:hover{background:var(--cf-primary-strong)}
     @media(max-width:850px){.messaging-shell{grid-template-columns:240px minmax(0,1fr)}.message-list{max-height:calc(100vh - 280px)}}
     @media(max-width:620px){.page-header{align-items:stretch;flex-direction:column;gap:13px}.course-picker{min-width:0}.course-picker select{max-width:none}.messaging-shell{min-height:0;grid-template-columns:1fr}.students-panel{border-right:0;border-bottom:1px solid #eeedf5}.student-list{display:flex;overflow-x:auto}.student-list li{min-width:190px;flex:0 0 auto}.conversation-panel{min-height:470px}.message-list{min-height:250px;max-height:50vh;padding:12px}.message{max-width:90%}}
     @media(prefers-reduced-motion:reduce){.loader{animation-duration:2s}.student-button,.send-button{transition:none}}
@@ -184,6 +197,8 @@ export class TeacherMessagesComponent implements OnInit {
   readonly courses = signal<TeacherCourse[]>([]);
   readonly students = signal<TeacherCourseStudent[]>([]);
   readonly messages = signal<TeacherMessage[]>([]);
+  readonly history = signal<TeacherConversationSummary[]>([]);
+  readonly mode = signal<'history' | 'new'>('history');
   readonly selectedCourseId = signal<number | null>(null);
   readonly selectedStudentId = signal<number | null>(null);
   readonly loadingCourses = signal(true);
@@ -211,6 +226,26 @@ export class TeacherMessagesComponent implements OnInit {
     return this.students().find(student => student.id === this.selectedStudentId()) ?? null;
   }
 
+  visibleStudents() {
+    const ids = this.mode() === 'history' ? new Set(this.history().map(item => item.studentId)) : new Set(this.newStudents().map(item => item.id));
+    return this.students().filter(student => ids.has(student.id));
+  }
+  newStudents() {
+    const active = new Set(this.history().map(item => item.studentId));
+    return this.students().filter(student => !active.has(student.id));
+  }
+  historyPreview(studentId: number) {
+    return this.history().find(item => item.studentId === studentId)?.lastMessage ?? 'Conversation';
+  }
+  setMode(mode: 'history' | 'new') {
+    this.mode.set(mode);
+    const choices = this.visibleStudents();
+    if (!choices.some(student => student.id === this.selectedStudentId())) {
+      if (choices.length) this.selectStudent(choices[0].id);
+      else { this.selectedStudentId.set(null); this.messages.set([]); this.draft = ''; }
+    }
+  }
+
   initials(student: TeacherCourseStudent) {
     return `${student.firstName.charAt(0)}${student.lastName.charAt(0)}`.toLocaleUpperCase('fr');
   }
@@ -230,7 +265,16 @@ export class TeacherMessagesComponent implements OnInit {
       next: students => {
         if (this.selectedCourseId() !== id) return;
         this.students.set(students);
-        if (students.length) this.selectStudent(students[0].id);
+        this.api.teacherMessageHistory(id).subscribe({
+          next: history => {
+            if (this.selectedCourseId() !== id) return;
+            this.history.set(history);
+            const target = history[0]?.studentId;
+            if (target != null) { this.mode.set('history'); this.selectStudent(target); }
+            else { this.mode.set('new'); if (students.length) this.selectStudent(students[0].id); }
+          },
+          error: () => { if (this.selectedCourseId() === id) this.error.set('Impossible de charger l’historique des échanges.'); }
+        });
       },
       error: () => {
         if (this.selectedCourseId() === id) this.error.set('Impossible de charger les étudiants de ce cours.');
@@ -280,6 +324,8 @@ export class TeacherMessagesComponent implements OnInit {
         if (this.selectedCourseId() === courseId && this.selectedStudentId() === studentId) {
           this.messages.update(messages => [...messages, message]);
           this.draft = '';
+          this.api.teacherMessageHistory(courseId).subscribe({ next: history => this.history.set(history) });
+          this.mode.set('history');
         }
       },
       error: () => {

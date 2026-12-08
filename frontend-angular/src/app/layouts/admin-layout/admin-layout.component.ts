@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
+import { LocaleService } from '../../core/i18n/locale.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="admin-shell" [class.mobile-more-open]="mobileMoreOpen()">
@@ -45,6 +47,8 @@ import { AuthService } from '../../auth/auth.service';
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1ZM14 3.5v4h4M8 12h8M8 16h8"/></svg>
             <span>Documents de demandes</span>
           </a>
+          <a routerLink="/admin/requests" routerLinkActive="active"><span>Demandes étudiantes</span></a>
+          <a routerLink="/admin/settings" routerLinkActive="active"><span>{{'nav.settings'|translate}}</span></a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -86,6 +90,8 @@ import { AuthService } from '../../auth/auth.service';
         <nav id="admin-mobile-more" class="mobile-secondary" aria-label="Autres fonctionnalités" [attr.hidden]="!mobileMoreOpen() ? '' : null">
           <a routerLink="/admin/announcements" routerLinkActive="active">Annonces</a>
           <a routerLink="/admin/request-documents" routerLinkActive="active">Documents</a>
+          <a routerLink="/admin/requests" routerLinkActive="active">Demandes</a>
+          <a routerLink="/admin/settings" routerLinkActive="active">{{'nav.settings'|translate}}</a>
         </nav>
 
         <main class="content"><router-outlet /></main>
@@ -126,9 +132,12 @@ import { AuthService } from '../../auth/auth.service';
 })
 export class AdminLayoutComponent {
   private readonly auth = inject(AuthService);
+  private readonly locale = inject(LocaleService);
   private readonly router = inject(Router);
   readonly mobileMoreOpen = signal(false);
   readonly logoutError = signal('');
+
+  constructor() { this.locale.loadPreferences(); }
 
   pageTitle(): string {
     const path = this.router.url.split('?')[0];
@@ -137,6 +146,7 @@ export class AdminLayoutComponent {
     if (path.includes('/timetable')) return 'Emploi du temps';
     if (path.includes('/announcements')) return 'Annonces';
     if (path.includes('/request-documents')) return 'Documents de demandes';
+    if (path.includes('/requests')) return 'Demandes étudiantes';
     return 'Vue d’ensemble';
   }
 

@@ -6,11 +6,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../auth/auth.service';
 import { StudentApiService } from '../../core/services/student-api.service';
 import { CfIconComponent } from '../../shared/icon/cf-icon.component';
+import { LocaleService } from '../../core/i18n/locale.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-student-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, CfIconComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, FormsModule, CfIconComponent, TranslatePipe],
   template: `
     <div class="layout" [class.more-open]="mobileMoreOpen()">
       <aside aria-label="Espace étudiant">
@@ -20,11 +22,11 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
         </a>
         <p class="nav-label">MENU PRINCIPAL</p>
         <nav class="primary-nav" aria-label="Navigation principale étudiant">
-          <a routerLink="/student/dashboard" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }"><cf-icon name="dashboard"/>Tableau de bord</a>
-          <a routerLink="/student/courses" routerLinkActive="on"><cf-icon name="book"/>Cours</a>
-          <a routerLink="/student/assignments" routerLinkActive="on"><cf-icon name="checklist"/>Devoirs</a>
-          <a routerLink="/student/timetable" routerLinkActive="on"><cf-icon name="calendar"/>Emploi du temps</a>
-          <a routerLink="/student/attendance" routerLinkActive="on"><cf-icon name="attendance"/>Présences</a>
+          <a routerLink="/student/dashboard" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }"><cf-icon name="dashboard"/>{{'nav.dashboard'|translate}}</a>
+          <a routerLink="/student/courses" routerLinkActive="on"><cf-icon name="book"/>{{'nav.courses'|translate}}</a>
+          <a routerLink="/student/assignments" routerLinkActive="on"><cf-icon name="checklist"/>{{'nav.assignments'|translate}}</a>
+          <a routerLink="/student/timetable" routerLinkActive="on"><cf-icon name="calendar"/>{{'nav.timetable'|translate}}</a>
+          <a routerLink="/student/attendance" routerLinkActive="on"><cf-icon name="attendance"/>{{'nav.attendance'|translate}}</a>
         </nav>
         <button class="more-toggle" type="button" (click)="toggleMobileMore()"
           [attr.aria-expanded]="mobileMoreOpen()" aria-controls="student-secondary-nav">
@@ -32,7 +34,8 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
         </button>
         <nav id="student-secondary-nav" class="secondary-nav" aria-label="Autres fonctionnalités étudiant"
           [attr.hidden]="!mobileMoreOpen() ? '' : null">
-          <a routerLink="/student/grades" routerLinkActive="on"><cf-icon name="grades"/>Notes</a>
+          <a routerLink="/student/grades" routerLinkActive="on"><cf-icon name="grades"/>{{'nav.grades'|translate}}</a>
+          <a routerLink="/student/requests" routerLinkActive="on">{{'nav.requests'|translate}}</a>
           <a routerLink="/student/request-documents" routerLinkActive="on"><cf-icon name="document"/>Documents</a>
           <a routerLink="/student/notifications" routerLinkActive="on"><cf-icon name="bell"/>Notifications <b>{{ unread() }}</b></a>
           <a routerLink="/student/teachers" routerLinkActive="on"><cf-icon name="users"/>Enseignants</a>
@@ -41,6 +44,7 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
         </nav>
         <div class="bottom">
           <a routerLink="/student/profile" routerLinkActive="on"><cf-icon name="profile"/>Mon profil</a>
+          <a routerLink="/student/settings" routerLinkActive="on">Préférences</a>
           <button type="button" (click)="logout()"><cf-icon name="logout"/>Déconnexion</button>
         </div>
       </aside>
@@ -218,6 +222,7 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
 })
 export class StudentLayoutComponent implements OnInit {
   private readonly api = inject(StudentApiService);
+  private readonly locale = inject(LocaleService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -245,6 +250,7 @@ export class StudentLayoutComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.locale.loadPreferences();
     this.refreshUnread();
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       this.workspaceQuery = params.get('q') ?? '';

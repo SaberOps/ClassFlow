@@ -88,3 +88,5 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+@media print{body{background:#fff!important;color:#111!important}aside,.topbar,.workspace-toolbar,.mobile-brand,.mobile-primary,.mobile-secondary,.calendar-toolbar,.export-actions,button{display:none!important}.timetable-page{max-width:none!important;margin:0!important;padding:0!important}.calendar-panel{overflow:visible!important;border:0!important;box-shadow:none!important}.month-calendar{break-inside:avoid}.agenda-day,.session-card{break-inside:avoid!important;color:#111!important;background:#fff!important}@page{size:landscape;margin:12mm}}
+.export-actions{display:flex;flex-wrap:wrap;gap:8px}.export-actions button{min-height:42px;padding:0 12px;border:1px solid #dcdfee;border-radius:8px;background:white;color:#4e488e;font:inherit;font-size:.76rem;font-weight:750;cursor:pointer}@media(max-width:600px){.page-heading{display:grid;gap:12px}.export-actions{width:100%}.export-actions button{flex:1}}

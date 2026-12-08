@@ -47,8 +47,14 @@
           </button>
         </div>
 
+        @if (awaitingTwoFactor) {
+          <label for="two-factor-code">Code de sécurité</label>
+          <input id="two-factor-code" name="twoFactorCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" [(ngModel)]="twoFactorCode" required aria-describedby="two-factor-help" />
+          <small id="two-factor-help">Saisissez le code reçu par e-mail ou un code de secours.</small>
+        }
+
         <button class="submit-button" type="submit" [disabled]="isSubmitting">
-          {{ isSubmitting ? 'Connexion…' : 'Se connecter' }} <span aria-hidden="true">→</span>
+          {{ isSubmitting ? 'Connexion…' : (awaitingTwoFactor ? 'Vérifier le code' : 'Se connecter') }} <span aria-hidden="true">→</span>
         </button>
         @if (notice) {
           <p class="form-notice" role="status">{{ notice }}</p>

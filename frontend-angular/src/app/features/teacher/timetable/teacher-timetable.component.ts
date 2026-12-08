@@ -21,6 +21,7 @@ import {
       <header class="page-heading">
         <div><p class="eyebrow">ORGANISATION</p><h1>Emploi du temps</h1>
           <p>Toutes vos séances, pour l’ensemble de vos classes.</p></div>
+        <div class="export-actions"><button type="button" (click)="printSchedule()">Exporter en PDF</button><button type="button" (click)="exportIcal()">Ajouter au calendrier</button></div>
       </header>
 
       <section class="calendar-panel" aria-label="Calendrier des séances enseignées">
@@ -154,6 +155,15 @@ export class TeacherTimetableComponent implements OnInit, OnDestroy {
     this.anchorDate.set(date);
     this.view.set('day');
     this.load();
+  }
+
+  printSchedule(): void { window.print(); }
+  exportIcal(): void {
+    const dates=calendarDates(this.anchorDate(),this.view());
+    this.api.exportTimetable(localDateKey(dates[0]),localDateKey(dates[dates.length-1])).subscribe({
+      next: blob => { const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='classflow-timetable.ics';link.click();URL.revokeObjectURL(url); },
+      error: () => this.error.set('Impossible de créer le fichier calendrier.')
+    });
   }
 
   dayKey(date: Date): string { return localDateKey(date); }

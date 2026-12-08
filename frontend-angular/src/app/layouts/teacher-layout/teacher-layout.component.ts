@@ -3,11 +3,13 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { AuthService } from '../../auth/auth.service';
 import { TeacherApiService } from '../../core/services/teacher-api.service';
 import { CfIconComponent } from '../../shared/icon/cf-icon.component';
+import { LocaleService } from '../../core/i18n/locale.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-teacher-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CfIconComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CfIconComponent, TranslatePipe],
   template: `
     <div class="layout">
       <aside aria-label="Espace enseignant">
@@ -27,10 +29,12 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
         <nav class="secondary-nav" [hidden]="!mobileMoreOpen()" aria-label="Autres fonctionnalités">
           <a routerLink="/teacher/messages" routerLinkActive="on"><cf-icon name="chat"/><span class="nav-text">Messages</span></a>
           <a routerLink="/teacher/notifications" routerLinkActive="on"><cf-icon name="bell"/><span class="nav-text">Notifications</span><b>{{ unread() }}</b></a>
+          <a routerLink="/teacher/settings" routerLinkActive="on"><span class="nav-text">{{'nav.settings'|translate}}</span></a>
         </nav>
         <div class="bottom">
           @if (logoutError()) { <p class="logout-error" role="alert">{{ logoutError() }}</p> }
           <a routerLink="/teacher/profile" routerLinkActive="on"><cf-icon name="profile"/> Mon profil</a>
+          <a routerLink="/teacher/settings" routerLinkActive="on">{{'nav.settings'|translate}}</a>
           <button type="button" (click)="logout()"><cf-icon name="logout"/> Déconnexion</button>
         </div>
       </aside>
@@ -71,6 +75,7 @@ import { CfIconComponent } from '../../shared/icon/cf-icon.component';
 export class TeacherLayoutComponent implements OnInit {
   private readonly api = inject(TeacherApiService);
   private readonly auth = inject(AuthService);
+  private readonly locale = inject(LocaleService);
   private readonly router = inject(Router);
   readonly unread = signal(0);
   readonly mobileMoreOpen = signal(false);
@@ -79,6 +84,7 @@ export class TeacherLayoutComponent implements OnInit {
   toggleMobileMore(): void { this.mobileMoreOpen.update(open => !open); }
 
   ngOnInit() {
+    this.locale.loadPreferences();
     this.api.unreadCount().subscribe({ next: count => this.unread.set(count.unread), error: () => this.unread.set(0) });
   }
 

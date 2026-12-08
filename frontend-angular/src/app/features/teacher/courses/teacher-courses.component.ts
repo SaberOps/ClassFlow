@@ -173,6 +173,9 @@ interface ClassSpace {
                     <input id="resource-link" name="fileUrl" type="url" [(ngModel)]="fileUrl" maxlength="500" required [disabled]="saving()" placeholder="https://…" />
                   </label>
                 }
+                <label for="resource-publish-at">Publication programmée (facultatif)
+                  <input id="resource-publish-at" name="publishAt" type="datetime-local" [(ngModel)]="publishAt" [disabled]="saving()" />
+                </label>
                 <div class="actions">
                   <button class="primary" type="submit" [disabled]="saving() || !formCourseId">{{ saving() ? 'Publication…' : (editingId() ? 'Enregistrer' : 'Publier dans ce cours') }}</button>
                   <button type="button" class="secondary" [disabled]="saving()" (click)="closeForm()">Annuler</button>
@@ -196,7 +199,7 @@ interface ClassSpace {
                     <div class="title-row"><h3>{{ resource.title }}</h3><span class="type">{{ typeLabel(resource.resourceType) }}</span></div>
                     @if (resource.resourceType === 'TEXT') { <p class="body">{{ resource.contentBody }}</p> }
                     @if (resource.resourceType !== 'TEXT') { <a class="file-link" [href]="resource.fileUrl" target="_blank" rel="noopener noreferrer">{{ resource.fileName || resource.fileUrl }} ↗</a> }
-                    <small>Publié le {{ resource.publishedAt | date:'d MMM y · HH:mm' }}@if (resource.updatedAt) { <span> · Modifié le {{ resource.updatedAt | date:'d MMM y · HH:mm' }}</span> }</small>
+                    <small>@if (isScheduled(resource)) { Programmé pour {{ resource.availableAt | date:'d MMM y · HH:mm' }} } @else { Publié le {{ resource.publishedAt | date:'d MMM y · HH:mm' }} }@if (resource.updatedAt) { <span> · Modifié le {{ resource.updatedAt | date:'d MMM y · HH:mm' }}</span> }</small>
                   </div>
                   <div class="resource-actions"><button type="button" (click)="editResource(resource)">Modifier</button><button type="button" class="delete" (click)="deleteResource(resource)">Supprimer</button></div>
                 </article>
@@ -372,6 +375,7 @@ export class TeacherCoursesComponent implements OnInit {
   contentBody = '';
   fileName = '';
   fileUrl = '';
+  publishAt = '';
   selectedFile: File | null = null;
   courseTitle = '';
   courseDescription = '';
@@ -627,10 +631,13 @@ export class TeacherCoursesComponent implements OnInit {
     this.contentBody = resource.contentBody ?? '';
     this.fileName = resource.fileName ?? '';
     this.fileUrl = resource.fileUrl ?? '';
+    this.publishAt = this.toLocalDateTime(resource.availableAt ?? resource.publishedAt);
     this.formOpen.set(true);
     this.notice.set('');
     this.error.set('');
   }
+
+  isScheduled(resource: TeacherResource): boolean { return !!resource.availableAt && new Date(resource.availableAt).getTime() > Date.now(); }
 
   closeForm() { this.formOpen.set(false); this.resetForm(); }
 
@@ -644,6 +651,7 @@ export class TeacherCoursesComponent implements OnInit {
     this.contentBody = '';
     this.fileName = '';
     this.fileUrl = '';
+    this.publishAt = '';
     this.selectedFile = null;
   }
 
@@ -676,7 +684,8 @@ export class TeacherCoursesComponent implements OnInit {
         title: this.title, resourceType: this.resourceType,
         contentBody: this.resourceType === 'TEXT' ? this.contentBody : '',
         fileName: this.resourceType === 'FILE' ? fileName : this.title,
-        fileUrl: this.resourceType === 'TEXT' ? '' : fileUrl
+        fileUrl: this.resourceType === 'TEXT' ? '' : fileUrl,
+        publishAt: this.publishAt ? new Date(this.publishAt).toISOString() : null
       };
       const edit = this.editingId();
       const request = edit ? this.api.updateResource(edit, body) : this.api.createResource(courseId, body);

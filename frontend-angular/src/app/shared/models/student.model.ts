@@ -58,6 +58,7 @@ export interface StudentMessage {
   id: number; courseId: number; senderId: number; senderName: string;
   body: string; sentAt: string; readAt?: string | null;
 }
+export interface StudentMessageSummary { courseId: number; lastMessage: string; lastMessageAt: string; messageCount: number; }
 export interface StudentFeedItem {
   type: 'ANNOUNCEMENT' | 'SESSION' | 'ASSIGNMENT'; id: number;
   title: string; description?: string; courseTitle?: string; date: string; link: string;
